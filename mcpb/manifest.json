@@ -1,0 +1,50 @@
+{
+  "manifest_version": "0.3",
+  "name": "costnative-cli",
+  "display_name": "Costnative",
+  "version": "0.0.0",
+  "description": "Read and manage your Costnative cloud costs, reports, budgets, anomalies and savings.",
+  "author": {
+    "name": "Costnative",
+    "url": "https://costnative.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/costnative/costnative-cli"
+  },
+  "homepage": "https://costnative.com",
+  "documentation": "https://docs.costnative.com/developers/mcp",
+  "license": "Apache-2.0",
+  "keywords": ["cloud costs", "finops", "budgets", "anomalies"],
+  "server": {
+    "type": "binary",
+    "entry_point": "server/darwin/costnative",
+    "mcp_config": {
+      "command": "${__dirname}/server/darwin/costnative",
+      "args": ["mcp", "serve"],
+      "env": {
+        "COSTNATIVE_API_TOKEN": "${user_config.api_token}"
+      },
+      "platform_overrides": {
+        "linux": {
+          "command": "${__dirname}/server/linux/costnative"
+        },
+        "win32": {
+          "command": "${__dirname}/server/win32/costnative.exe"
+        }
+      }
+    }
+  },
+  "user_config": {
+    "api_token": {
+      "type": "string",
+      "title": "API token",
+      "description": "A Costnative API token, best from the Read only preset under Settings, API tokens.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "compatibility": {
+    "platforms": ["darwin", "linux", "win32"]
+  }
+}

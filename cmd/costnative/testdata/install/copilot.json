@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "costnative": {
+      "type": "stdio",
+      "command": "/opt/costnative/bin/costnative",
+      "args": [
+        "mcp",
+        "serve"
+      ],
+      "env": {
+        "COSTNATIVE_API_TOKEN": "${COSTNATIVE_API_TOKEN}"
+      },
+      "tools": [
+        "*"
+      ]
+    }
+  }
+}

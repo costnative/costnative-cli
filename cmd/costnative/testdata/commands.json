@@ -1,0 +1,1483 @@
+{
+  "commands": [
+    {
+      "name": "login",
+      "flags": [
+        "insecure-storage",
+        "no-browser",
+        "timeout"
+      ]
+    },
+    {
+      "name": "logout"
+    },
+    {
+      "name": "whoami"
+    },
+    {
+      "name": "cost-estimate submit",
+      "writes": true,
+      "flags": [
+        "commit",
+        "fail-above",
+        "fail-on-outage",
+        "infracost-json",
+        "infracost-version",
+        "output",
+        "pull-request",
+        "repository",
+        "savings-findings",
+        "terraform-plan-json",
+        "url",
+        "workspace-id"
+      ]
+    },
+    {
+      "name": "cost-estimate apply",
+      "writes": true,
+      "flags": [
+        "fail-on-outage",
+        "output",
+        "pull-request",
+        "repository",
+        "terraform-plan-json",
+        "terraform-state-json",
+        "workspace-id"
+      ]
+    },
+    {
+      "name": "mcp install",
+      "flags": [
+        "client",
+        "embed-token",
+        "force",
+        "project",
+        "write"
+      ]
+    },
+    {
+      "name": "mcp serve"
+    },
+    {
+      "name": "help"
+    },
+    {
+      "name": "version"
+    },
+    {
+      "name": "workspace context",
+      "tool": "get_workspace_context",
+      "flags": [
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "search",
+      "tool": "search_saved_objects",
+      "flags": [
+        "search",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "workspace list",
+      "tool": "list_workspaces",
+      "flags": [
+        "limit",
+        "page",
+        "output"
+      ]
+    },
+    {
+      "name": "cost query",
+      "tool": "query_costs",
+      "flags": [
+        "cost-basis",
+        "count-of",
+        "date-range",
+        "end-date",
+        "filter",
+        "granularity",
+        "group-by",
+        "limit",
+        "measure",
+        "page",
+        "start-date",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "cost get-summary",
+      "tool": "get_cost_summary",
+      "flags": [
+        "cost-basis",
+        "date-range",
+        "end-date",
+        "filter",
+        "start-date",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "cost get-forecast",
+      "tool": "get_cost_forecast",
+      "flags": [
+        "cost-basis",
+        "include-accuracy",
+        "month-count",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "cost list-dimension-values",
+      "tool": "list_dimension_values",
+      "flags": [
+        "dimension",
+        "cost-basis",
+        "end-date",
+        "filter",
+        "limit",
+        "page",
+        "search",
+        "start-date",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "billed-resource list",
+      "tool": "list_billed_resources",
+      "flags": [
+        "filter",
+        "limit",
+        "page",
+        "search",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "cost get-change",
+      "tool": "get_cost_change",
+      "flags": [
+        "month",
+        "cost-basis",
+        "group-by",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "cost get-change-tree",
+      "tool": "get_cost_change_tree",
+      "flags": [
+        "group-by",
+        "comparison-mode",
+        "cost-basis",
+        "cost-report-id",
+        "end-date",
+        "filter",
+        "start-date",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "cost suggest-group-by",
+      "tool": "suggest_group_by",
+      "flags": [
+        "month",
+        "cost-basis",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "anomaly list",
+      "tool": "list_anomalies",
+      "flags": [
+        "anomaly-id",
+        "connection-ids",
+        "end-date",
+        "limit",
+        "page",
+        "severities",
+        "start-date",
+        "statuses",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "anomaly update",
+      "tool": "update_anomaly",
+      "writes": true,
+      "flags": [
+        "anomaly-id",
+        "ignore-reason",
+        "status",
+        "output"
+      ]
+    },
+    {
+      "name": "cost-report list",
+      "tool": "list_cost_reports",
+      "flags": [
+        "cost-report-id",
+        "limit",
+        "page",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "cost-report get-data",
+      "tool": "get_cost_report_data",
+      "flags": [
+        "cost-report-id",
+        "output"
+      ]
+    },
+    {
+      "name": "cost-report get-sql",
+      "tool": "get_cost_report_sql",
+      "flags": [
+        "cost-report-id",
+        "dialect",
+        "output"
+      ]
+    },
+    {
+      "name": "cost-report list-recorded-months",
+      "tool": "list_cost_report_recorded_months",
+      "flags": [
+        "cost-report-id",
+        "limit",
+        "month",
+        "page",
+        "output"
+      ]
+    },
+    {
+      "name": "cost-report preview",
+      "tool": "preview_cost_report",
+      "flags": [
+        "chart-type",
+        "comparison-mode",
+        "cost-basis",
+        "count-of",
+        "date-range",
+        "end-date",
+        "filter",
+        "granularity",
+        "group-by",
+        "include-credits",
+        "include-refunds",
+        "include-tax",
+        "measure",
+        "saved-filter-id",
+        "shared-cost-display",
+        "show-estimates",
+        "show-forecast",
+        "start-date",
+        "unit-cost-business-metric-id",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "cost-report create",
+      "tool": "create_cost_report",
+      "writes": true,
+      "flags": [
+        "name",
+        "chart-type",
+        "comparison-mode",
+        "cost-basis",
+        "count-of",
+        "date-range",
+        "end-date",
+        "filter",
+        "folder-id",
+        "granularity",
+        "group-by",
+        "include-credits",
+        "include-refunds",
+        "include-tax",
+        "measure",
+        "saved-filter-id",
+        "shared-cost-display",
+        "show-estimates",
+        "show-forecast",
+        "start-date",
+        "unit-cost-business-metric-id",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "cost-report update",
+      "tool": "update_cost_report",
+      "writes": true,
+      "flags": [
+        "cost-report-id",
+        "chart-type",
+        "clear",
+        "comparison-mode",
+        "cost-basis",
+        "count-of",
+        "date-range",
+        "end-date",
+        "filter",
+        "folder-id",
+        "granularity",
+        "group-by",
+        "include-credits",
+        "include-refunds",
+        "include-tax",
+        "measure",
+        "name",
+        "saved-filter-id",
+        "shared-cost-display",
+        "show-estimates",
+        "show-forecast",
+        "start-date",
+        "unit-cost-business-metric-id",
+        "output"
+      ]
+    },
+    {
+      "name": "saved-filter list",
+      "tool": "list_saved_filters",
+      "flags": [
+        "limit",
+        "page",
+        "saved-filter-id",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "saved-filter create",
+      "tool": "create_saved_filter",
+      "writes": true,
+      "flags": [
+        "filter",
+        "name",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "saved-filter update",
+      "tool": "update_saved_filter",
+      "writes": true,
+      "flags": [
+        "saved-filter-id",
+        "filter",
+        "name",
+        "output"
+      ]
+    },
+    {
+      "name": "folder create",
+      "tool": "create_folder",
+      "writes": true,
+      "flags": [
+        "name",
+        "parent-folder-id",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "folder update",
+      "tool": "update_folder",
+      "writes": true,
+      "flags": [
+        "folder-id",
+        "clear",
+        "name",
+        "parent-folder-id",
+        "saved-filter-id",
+        "output"
+      ]
+    },
+    {
+      "name": "calculation list",
+      "tool": "list_calculations",
+      "flags": [
+        "calculation-id",
+        "limit",
+        "page",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "cost-report get-calculation-data",
+      "tool": "get_calculation_data",
+      "flags": [
+        "calculation-id",
+        "cost-report-id",
+        "output"
+      ]
+    },
+    {
+      "name": "dashboard list",
+      "tool": "list_dashboards",
+      "flags": [
+        "dashboard-id",
+        "limit",
+        "page",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "dashboard get-widget-data",
+      "tool": "get_dashboard_widget_data",
+      "flags": [
+        "dashboard-id",
+        "widget-id",
+        "output"
+      ]
+    },
+    {
+      "name": "dashboard create",
+      "tool": "create_dashboard",
+      "writes": true,
+      "flags": [
+        "name",
+        "comparison-mode",
+        "cost-basis",
+        "date-range",
+        "description",
+        "end-date",
+        "filter",
+        "granularity",
+        "group-by",
+        "owner-user-id",
+        "start-date",
+        "tags",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "dashboard update",
+      "tool": "update_dashboard",
+      "writes": true,
+      "flags": [
+        "dashboard-id",
+        "clear",
+        "comparison-mode",
+        "cost-basis",
+        "date-range",
+        "description",
+        "end-date",
+        "filter",
+        "granularity",
+        "group-by",
+        "name",
+        "owner-user-id",
+        "saved-filter-id",
+        "start-date",
+        "tags",
+        "output"
+      ]
+    },
+    {
+      "name": "dashboard create-widget",
+      "tool": "create_dashboard_widget",
+      "writes": true,
+      "flags": [
+        "dashboard-id",
+        "title",
+        "budget-id",
+        "changes-direction",
+        "changes-group-by",
+        "changes-layout",
+        "changes-limit",
+        "changes-min-amount",
+        "changes-min-percent",
+        "chart-limit",
+        "chart-show-legend",
+        "cost-report-id",
+        "display",
+        "kpi-calculation-id",
+        "kpi-figure",
+        "palette",
+        "position-height",
+        "position-width",
+        "position-x",
+        "position-y",
+        "range-comparison-mode",
+        "range-date-range",
+        "range-end-date",
+        "range-granularity",
+        "range-start-date",
+        "savings-view-id",
+        "table-decimals",
+        "table-hide-empty-rows",
+        "table-limit",
+        "table-show-change",
+        "table-show-change-percent",
+        "table-show-previous-cost",
+        "table-sort",
+        "table-sort-direction",
+        "table-view",
+        "text-content",
+        "use-dashboard-grouping",
+        "output"
+      ]
+    },
+    {
+      "name": "dashboard update-widget",
+      "tool": "update_dashboard_widget",
+      "writes": true,
+      "flags": [
+        "dashboard-id",
+        "widget-id",
+        "changes-direction",
+        "changes-group-by",
+        "changes-layout",
+        "changes-limit",
+        "changes-min-amount",
+        "changes-min-percent",
+        "chart-limit",
+        "chart-show-legend",
+        "display",
+        "kpi-calculation-id",
+        "kpi-figure",
+        "palette",
+        "position-height",
+        "position-width",
+        "position-x",
+        "position-y",
+        "range-comparison-mode",
+        "range-date-range",
+        "range-end-date",
+        "range-granularity",
+        "range-start-date",
+        "table-decimals",
+        "table-hide-empty-rows",
+        "table-limit",
+        "table-show-change",
+        "table-show-change-percent",
+        "table-show-previous-cost",
+        "table-sort",
+        "table-sort-direction",
+        "table-view",
+        "text-content",
+        "title",
+        "use-dashboard-grouping",
+        "output"
+      ]
+    },
+    {
+      "name": "dashboard set-team-default",
+      "tool": "set_team_default_dashboard",
+      "writes": true,
+      "flags": [
+        "team-id",
+        "clear",
+        "dashboard-id",
+        "output"
+      ]
+    },
+    {
+      "name": "report-schedule list",
+      "tool": "list_report_schedules",
+      "flags": [
+        "cost-report-id",
+        "dashboard-id",
+        "limit",
+        "page",
+        "report-schedule-id",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "report-schedule list-runs",
+      "tool": "list_report_schedule_runs",
+      "flags": [
+        "report-schedule-id",
+        "channel-type",
+        "language",
+        "limit",
+        "page",
+        "run-id",
+        "output"
+      ]
+    },
+    {
+      "name": "report-schedule preview",
+      "tool": "preview_report_schedule",
+      "flags": [
+        "cost-report-id",
+        "frequency",
+        "blocks",
+        "channel-type",
+        "language",
+        "name",
+        "time-zone",
+        "output"
+      ]
+    },
+    {
+      "name": "report-schedule create",
+      "tool": "create_report_schedule",
+      "writes": true,
+      "flags": [
+        "channel-ids",
+        "frequency",
+        "name",
+        "blocks",
+        "cost-report-id",
+        "dashboard-id",
+        "day-of-month",
+        "day-of-week",
+        "delivery-hour",
+        "time-zone",
+        "week-of-month",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "report-schedule update",
+      "tool": "update_report_schedule",
+      "writes": true,
+      "flags": [
+        "report-schedule-id",
+        "add-channel-ids",
+        "blocks",
+        "clear",
+        "day-of-month",
+        "day-of-week",
+        "delivery-hour",
+        "frequency",
+        "is-enabled",
+        "name",
+        "time-zone",
+        "week-of-month",
+        "output"
+      ]
+    },
+    {
+      "name": "report-schedule send",
+      "tool": "send_report_schedule",
+      "writes": true,
+      "flags": [
+        "report-schedule-id",
+        "channel-ids",
+        "run-id",
+        "output"
+      ]
+    },
+    {
+      "name": "notification-channel list",
+      "tool": "list_notification_channels",
+      "flags": [
+        "limit",
+        "page",
+        "output"
+      ]
+    },
+    {
+      "name": "note list",
+      "tool": "list_notes",
+      "flags": [
+        "categories",
+        "cost-report-id",
+        "end-date",
+        "include-resolved",
+        "limit",
+        "note-id",
+        "page",
+        "search",
+        "sources",
+        "start-date",
+        "tags",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "note create",
+      "tool": "create_note",
+      "writes": true,
+      "flags": [
+        "text",
+        "category",
+        "context",
+        "cost-report-ids",
+        "end-date",
+        "filter",
+        "occurred-at",
+        "start-date",
+        "tags",
+        "url",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "note update",
+      "tool": "update_note",
+      "writes": true,
+      "flags": [
+        "note-id",
+        "category",
+        "clear",
+        "cost-report-ids",
+        "end-date",
+        "is-resolved",
+        "start-date",
+        "text",
+        "output"
+      ]
+    },
+    {
+      "name": "change-event list",
+      "tool": "list_change_events",
+      "flags": [
+        "end-date",
+        "start-date",
+        "limit",
+        "page",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "budget list",
+      "tool": "list_budgets",
+      "flags": [
+        "budget-id",
+        "limit",
+        "page",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "budget get-grid",
+      "tool": "get_budget_grid",
+      "flags": [
+        "budget-id",
+        "budget-version-id",
+        "period-count",
+        "start-date",
+        "output"
+      ]
+    },
+    {
+      "name": "budget create",
+      "tool": "create_budget",
+      "writes": true,
+      "flags": [
+        "amount",
+        "name",
+        "alert-thresholds",
+        "channel-ids",
+        "cost-basis",
+        "cost-report-id",
+        "currency",
+        "interval-count",
+        "interval-unit",
+        "measure",
+        "message-note",
+        "notify-user-id",
+        "segment-id",
+        "send-weekly-summary",
+        "start-date",
+        "usage-unit",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "budget update",
+      "tool": "update_budget",
+      "writes": true,
+      "flags": [
+        "budget-id",
+        "add-alert-thresholds",
+        "amount",
+        "change-alert-thresholds",
+        "clear",
+        "cost-basis",
+        "cost-report-id",
+        "message-note",
+        "name",
+        "notify-user-id",
+        "segment-id",
+        "send-weekly-summary",
+        "output"
+      ]
+    },
+    {
+      "name": "cost-alert list",
+      "tool": "list_cost_alerts",
+      "flags": [
+        "cost-alert-id",
+        "include-archived",
+        "limit",
+        "page",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "cost-alert list-firings",
+      "tool": "list_cost_alert_firings",
+      "flags": [
+        "cost-alert-id",
+        "limit",
+        "page",
+        "output"
+      ]
+    },
+    {
+      "name": "cost-alert preview",
+      "tool": "preview_cost_alert",
+      "flags": [
+        "type",
+        "channel-type",
+        "comparison-filter",
+        "comparison-mode",
+        "connection-ids",
+        "consecutive-days",
+        "cost-basis",
+        "day-count",
+        "days-of-week",
+        "direction",
+        "filter",
+        "group-by",
+        "include-unsettled-days",
+        "measure",
+        "message-date",
+        "min-amount",
+        "min-spend",
+        "name",
+        "new-value-days",
+        "period-to-date",
+        "rolling-days",
+        "saved-filter-id",
+        "severity",
+        "shift-days",
+        "threshold-amount",
+        "threshold-percent",
+        "threshold-percentage-points",
+        "unit-cost-business-metric-id",
+        "unit-cost-label-filter",
+        "unit-cost-scale",
+        "usage-unit",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "cost-alert create",
+      "tool": "create_cost_alert",
+      "writes": true,
+      "flags": [
+        "name",
+        "type",
+        "blocks",
+        "channel-ids",
+        "comparison-filter",
+        "comparison-mode",
+        "connection-ids",
+        "consecutive-days",
+        "cost-basis",
+        "days-of-week",
+        "direction",
+        "evaluation-interval-minutes",
+        "filter",
+        "group-by",
+        "include-unsettled-days",
+        "measure",
+        "min-amount",
+        "min-spend",
+        "new-value-days",
+        "notify-on-recovery",
+        "period-to-date",
+        "rolling-days",
+        "saved-filter-id",
+        "severity",
+        "shift-days",
+        "threshold-amount",
+        "threshold-percent",
+        "threshold-percentage-points",
+        "unit-cost-business-metric-id",
+        "unit-cost-label-filter",
+        "unit-cost-scale",
+        "usage-unit",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "cost-alert update",
+      "tool": "update_cost_alert",
+      "writes": true,
+      "flags": [
+        "cost-alert-id",
+        "add-channel-ids",
+        "blocks",
+        "clear",
+        "comparison-filter",
+        "comparison-mode",
+        "connection-ids",
+        "consecutive-days",
+        "cost-basis",
+        "days-of-week",
+        "direction",
+        "evaluation-interval-minutes",
+        "filter",
+        "group-by",
+        "include-unsettled-days",
+        "is-archived",
+        "is-enabled",
+        "measure",
+        "min-amount",
+        "min-spend",
+        "name",
+        "new-value-days",
+        "notify-on-recovery",
+        "period-to-date",
+        "resumes-at",
+        "rolling-days",
+        "saved-filter-id",
+        "severity",
+        "shift-days",
+        "threshold-amount",
+        "threshold-percent",
+        "threshold-percentage-points",
+        "type",
+        "unit-cost-business-metric-id",
+        "unit-cost-label-filter",
+        "unit-cost-scale",
+        "usage-unit",
+        "output"
+      ]
+    },
+    {
+      "name": "cost-alert send-test",
+      "tool": "send_cost_alert_test",
+      "writes": true,
+      "flags": [
+        "cost-alert-id",
+        "output"
+      ]
+    },
+    {
+      "name": "cost-alert mark-firing-expected",
+      "tool": "mark_cost_alert_firing_expected",
+      "writes": true,
+      "flags": [
+        "cost-alert-firing-id",
+        "cost-alert-id",
+        "expected-until-date",
+        "note",
+        "output"
+      ]
+    },
+    {
+      "name": "savings-finding list",
+      "tool": "list_savings_findings",
+      "flags": [
+        "account-ids",
+        "connection-ids",
+        "cost-estimate-id",
+        "efforts",
+        "end-date",
+        "found-within-days",
+        "limit",
+        "min-monthly-saving",
+        "owner-name",
+        "owner-segment-id",
+        "page",
+        "regions",
+        "savings-finding-id",
+        "sort",
+        "sources",
+        "stages",
+        "start-date",
+        "types",
+        "without-owner",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "savings-finding get-remediation",
+      "tool": "get_savings_finding_remediation",
+      "flags": [
+        "savings-finding-id",
+        "output"
+      ]
+    },
+    {
+      "name": "savings-finding set-status",
+      "tool": "set_savings_finding_status",
+      "writes": true,
+      "flags": [
+        "savings-finding-id",
+        "status",
+        "implemented-date",
+        "reason",
+        "output"
+      ]
+    },
+    {
+      "name": "savings-finding update",
+      "tool": "update_savings_finding",
+      "writes": true,
+      "flags": [
+        "savings-finding-id",
+        "clear",
+        "owner-name",
+        "output"
+      ]
+    },
+    {
+      "name": "cost-estimate list",
+      "tool": "list_cost_estimates",
+      "flags": [
+        "cost-estimate-id",
+        "limit",
+        "page",
+        "repository",
+        "statuses",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "commitment list",
+      "tool": "list_commitments",
+      "flags": [
+        "account-ids",
+        "limit",
+        "page",
+        "payment-options",
+        "providers",
+        "regions",
+        "service-names",
+        "statuses",
+        "term-years",
+        "types",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "commitment get-coverage",
+      "tool": "get_commitment_coverage",
+      "flags": [
+        "end-date",
+        "start-date",
+        "filter",
+        "granularity",
+        "group-by",
+        "on-demand-scope",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "kubernetes get-efficiency",
+      "tool": "get_kubernetes_efficiency",
+      "flags": [
+        "end-date",
+        "group-by",
+        "start-date",
+        "filter",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "bigquery list-jobs",
+      "tool": "list_bigquery_jobs",
+      "flags": [
+        "end-date",
+        "start-date",
+        "group-by",
+        "limit",
+        "page",
+        "sort",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "bigquery get-job",
+      "tool": "get_bigquery_job",
+      "flags": [
+        "job-id",
+        "location",
+        "project-id",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "segment list",
+      "tool": "list_segments",
+      "flags": [
+        "limit",
+        "page",
+        "segment-id",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "segment create",
+      "tool": "create_segment",
+      "writes": true,
+      "flags": [
+        "cost-center",
+        "is-shared",
+        "name",
+        "product",
+        "split-method",
+        "split-targets",
+        "team-id",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "segment update",
+      "tool": "update_segment",
+      "writes": true,
+      "flags": [
+        "segment-id",
+        "cost-center",
+        "name",
+        "product",
+        "split-method",
+        "split-targets",
+        "team-id",
+        "output"
+      ]
+    },
+    {
+      "name": "allocation-rule list",
+      "tool": "list_allocation_rules",
+      "flags": [
+        "allocation-rule-id",
+        "limit",
+        "page",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "allocation-rule create",
+      "tool": "create_allocation_rule",
+      "writes": true,
+      "flags": [
+        "filter",
+        "name",
+        "segment-id",
+        "is-enabled",
+        "priority",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "allocation-rule update",
+      "tool": "update_allocation_rule",
+      "writes": true,
+      "flags": [
+        "allocation-rule-id",
+        "filter",
+        "is-enabled",
+        "name",
+        "priority",
+        "segment-id",
+        "output"
+      ]
+    },
+    {
+      "name": "allocation-rule preview",
+      "tool": "preview_allocation_rule",
+      "flags": [
+        "end-date",
+        "filter",
+        "segment-id",
+        "start-date",
+        "allocation-rule-id",
+        "priority",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "lookup-table list",
+      "tool": "list_lookup_tables",
+      "flags": [
+        "limit",
+        "lookup-table-id",
+        "page",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "allocation get-coverage",
+      "tool": "get_allocation_coverage",
+      "flags": [
+        "end-date",
+        "start-date",
+        "cost-basis",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "allocation trace-cost-line",
+      "tool": "trace_cost_line",
+      "flags": [
+        "billing-account-id",
+        "candidate-rule-filter",
+        "candidate-rule-priority",
+        "candidate-rule-segment-id",
+        "charge-category",
+        "charge-date",
+        "cluster",
+        "draft-virtual-tag-id",
+        "namespace",
+        "provider",
+        "region",
+        "resource-group",
+        "service-category",
+        "service-name",
+        "sub-account-id",
+        "tags",
+        "usage-unit",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "virtual-tag list",
+      "tool": "list_virtual_tags",
+      "flags": [
+        "limit",
+        "page",
+        "virtual-tag-id",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "virtual-tag preview",
+      "tool": "preview_virtual_tag",
+      "flags": [
+        "key",
+        "end-date",
+        "provider-tag-keys",
+        "rules",
+        "start-date",
+        "value-mappings",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "virtual-tag create",
+      "tool": "create_virtual_tag",
+      "writes": true,
+      "flags": [
+        "key",
+        "default-value",
+        "description",
+        "provider-tag-keys",
+        "rules",
+        "value-mappings",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "virtual-tag update",
+      "tool": "update_virtual_tag",
+      "writes": true,
+      "flags": [
+        "virtual-tag-id",
+        "add-rules",
+        "default-value",
+        "description",
+        "key",
+        "provider-tag-keys",
+        "output"
+      ]
+    },
+    {
+      "name": "tag-key list",
+      "tool": "list_tag_keys",
+      "flags": [
+        "limit",
+        "page",
+        "output"
+      ]
+    },
+    {
+      "name": "workspace get-tag-policy",
+      "tool": "get_tag_policy",
+      "flags": [
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "business-metric list",
+      "tool": "list_business_metrics",
+      "flags": [
+        "business-metric-id",
+        "limit",
+        "page",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "business-metric list-values",
+      "tool": "list_business_metric_values",
+      "flags": [
+        "business-metric-id",
+        "end-date",
+        "granularity",
+        "limit",
+        "page",
+        "start-date",
+        "output"
+      ]
+    },
+    {
+      "name": "business-metric create",
+      "tool": "create_business_metric",
+      "writes": true,
+      "flags": [
+        "name",
+        "unit",
+        "gap-fill",
+        "granularity",
+        "label-columns",
+        "roll-up",
+        "workspace-id",
+        "output"
+      ]
+    },
+    {
+      "name": "business-metric update",
+      "tool": "update_business_metric",
+      "writes": true,
+      "flags": [
+        "business-metric-id",
+        "gap-fill",
+        "name",
+        "roll-up",
+        "unit",
+        "output"
+      ]
+    },
+    {
+      "name": "business-metric import-values",
+      "tool": "import_business_metric_values",
+      "writes": true,
+      "flags": [
+        "business-metric-id",
+        "values",
+        "output"
+      ]
+    },
+    {
+      "name": "connection list",
+      "tool": "list_connections",
+      "flags": [
+        "connection-id",
+        "limit",
+        "page",
+        "output"
+      ]
+    },
+    {
+      "name": "connection list-collection-status",
+      "tool": "list_collection_status",
+      "flags": [
+        "connection-id",
+        "limit",
+        "page",
+        "output"
+      ]
+    },
+    {
+      "name": "cost-adjustment list",
+      "tool": "list_cost_adjustments",
+      "flags": [
+        "limit",
+        "page",
+        "output"
+      ]
+    },
+    {
+      "name": "team list",
+      "tool": "list_teams",
+      "flags": [
+        "limit",
+        "page",
+        "output"
+      ]
+    },
+    {
+      "name": "plan usage",
+      "tool": "get_plan_usage",
+      "flags": [
+        "output"
+      ]
+    },
+    {
+      "name": "docs search",
+      "tool": "search_docs",
+      "flags": [
+        "search",
+        "language",
+        "limit",
+        "output"
+      ]
+    },
+    {
+      "name": "docs read",
+      "tool": "get_doc_page",
+      "flags": [
+        "url",
+        "output"
+      ]
+    },
+    {
+      "name": "skill read",
+      "tool": "get_skill",
+      "flags": [
+        "skill",
+        "file",
+        "output"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "other"
+    },
+    {
+      "type": "promptString",
+      "id": "costnative-api-token",
+      "description": "Costnative API token",
+      "password": true
+    }
+  ],
+  "servers": {
+    "db": {
+      "command": "db-mcp"
+    },
+    "costnative": {
+      "type": "stdio",
+      "command": "/opt/costnative/bin/costnative",
+      "args": [
+        "mcp",
+        "serve"
+      ],
+      "env": {
+        "COSTNATIVE_API_TOKEN": "${input:costnative-api-token}"
+      }
+    }
+  }
+}

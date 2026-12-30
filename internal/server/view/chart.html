@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cost chart</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --c1: light-dark(#1868db, #3987e5);
+    --c2: light-dark(#eb6834, #d95926);
+    --c3: light-dark(#1baf7a, #199e70);
+    --c4: light-dark(#eda100, #c98500);
+    --c5: light-dark(#e87ba4, #d55181);
+    --c6: #008300;
+    --c7: light-dark(#6250d6, #9085e9);
+    --c8: light-dark(#e34948, #e66767);
+    --text: var(--color-text-primary, light-dark(#171717, #f5f5f5));
+    --muted: var(--color-text-secondary, light-dark(#5c5c5c, #b3b3b3));
+    --grid: var(--color-border-secondary, light-dark(#e2e2e2, #3d3d3d));
+  }
+  body {
+    margin: 0;
+    padding: 12px;
+    background: var(--color-background-primary, transparent);
+    color: var(--text);
+    font: 13px/1.5 var(--font-sans, system-ui, sans-serif);
+  }
+  figure { margin: 0 0 16px; }
+  figcaption { margin-bottom: 8px; font-weight: 600; }
+  svg { display: block; width: 100%; }
+  svg text { fill: var(--muted); font-size: 11px; }
+  .grid { stroke: var(--grid); }
+  .line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 0; padding: 0; list-style: none; }
+  .legend li { overflow-wrap: anywhere; }
+  .legend li::before {
+    display: inline-block; width: 10px; height: 10px; margin-right: 6px; border-radius: 2px;
+    background: var(--series); content: "";
+  }
+  .bars { display: grid; grid-template-columns: minmax(80px, 2fr) 3fr auto; gap: 6px 12px; align-items: center; }
+  .name { overflow-wrap: anywhere; }
+  .track { position: relative; height: 14px; }
+  .bar { position: absolute; top: 0; height: 100%; min-width: 1px; border-radius: 2px; background: var(--series); }
+  .amount { text-align: right; font-variant-numeric: tabular-nums; }
+  [role="status"] { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+  .unseen {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+<main></main>
+<p role="status"></p>
+<script>
+'use strict'
+;(() => {
+  const PROTOCOL = '2026-01-26'
+  const INITIALIZE = 1
+  const LARGEST = 8
+  const HEIGHT = 220
+  const PAD = { top: 8, right: 12, bottom: 24, left: 56 }
+  const SVG = 'http://www.w3.org/2000/svg'
+  const MEASURES = { cost: 'Cost', usage: 'Usage', normalizedUsage: 'Normalized usage', count: 'Count' }
+  // The names a report gives the IDs it is grouped by. A connection's key is no ID anyone knows.
+  const NAMES = {
+    resourceId: 'resourceNames',
+    subAccount: 'accountNames',
+    billingAccount: 'accountNames',
+    cluster: 'clusterNames',
+    commitmentId: 'commitmentNames',
+    connection: 'connectionNames',
+  }
+
+  const main = document.querySelector('main')
+  const status = document.querySelector('[role="status"]')
+  let drawn = null
+  let drawnWidth = 0
+  let told = 0
+
+  // Everything the answer says goes through here as text or an attribute, never as HTML.
+  function element(name, attributes, ...children) {
+    const made = document.createElement(name)
+    return filled(made, attributes, children)
+  }
+  function shape(name, attributes, ...children) {
+    return filled(document.createElementNS(SVG, name), attributes, children)
+  }
+  function filled(made, attributes, children) {
+    for (const [key, value] of Object.entries(attributes)) made.setAttribute(key, String(value))
+    made.append(...children)
+    return made
+  }
+
+  function day(date, options) {
+    const at = new Date(date.length === 10 ? date + 'T00:00:00Z' : date)
+    return Number.isNaN(at.getTime()) ? date : at.toLocaleDateString('en-US', { timeZone: 'UTC', ...options })
+  }
+  function dateLabel(date) {
+    return day(date, { year: 'numeric', month: 'short', day: 'numeric' })
+  }
+  function pointLabel(at, granularity) {
+    if (granularity === 'hour') return dateLabel(at) + ', ' + at.slice(11, 16) + ' UTC'
+    if (granularity === 'month') return day(at, { year: 'numeric', month: 'short' })
+    if (granularity === 'quarter') return 'Q' + Math.ceil(Number(at.slice(5, 7)) / 3) + ' ' + at.slice(0, 4)
+    if (granularity === 'week') return 'Week of ' + dateLabel(at)
+    return dateLabel(at)
+  }
+  function tickLabel(at, granularity, isOneDay) {
+    if (granularity === 'hour') return (isOneDay ? '' : day(at, { month: 'short', day: 'numeric' }) + ', ') + at.slice(11, 16)
+    if (granularity === 'month' || granularity === 'quarter') return pointLabel(at, granularity)
+    return day(at, { month: 'short', day: 'numeric' })
+  }
+
+  function amount(value, chart, compact) {
+    const small = value !== 0 && Math.abs(value) < 0.01
+    const options = compact
+      ? { notation: 'compact', maximumSignificantDigits: 3 }
+      : small
+        ? { maximumSignificantDigits: 2 }
+        : { maximumFractionDigits: 2 }
+    if (!compact && chart.isCost && /^[A-Z]{3}$/.test(chart.unit)) {
+      options.style = 'currency'
+      options.currency = chart.unit
+      if (!small) options.minimumFractionDigits = 2
+    }
+    return new Intl.NumberFormat('en-US', options).format(value)
+  }
+
+  function groupLabel(values, grouping, answer) {
+    if (values.length === 0) return 'Total'
+    return values
+      .map((value, slot) => {
+        const dimension = grouping[slot]?.dimension
+        const names = answer[NAMES[dimension]] ?? {}
+        const name = Object.hasOwn(names, value) ? names[value] : ''
+        if (!name) return value || 'No value'
+        return dimension === 'connection' ? name : name + ' (' + value + ')'
+      })
+      .join(' / ')
+  }
+
+  function rowValues(row, grouping) {
+    const dimensions = row.dimensions ?? {}
+    const named = grouping.map((slot) => (slot.key ? slot.dimension + ':' + slot.key : slot.dimension))
+    return named.length > 0 && named.every((name) => name in dimensions)
+      ? named.map((name) => dimensions[name])
+      : Object.values(dimensions)
+  }
+
+  /** The two shapes a cost tool answers, as one list of figures. Null for anything else. */
+  function read(answer) {
+    if (answer === null || typeof answer !== 'object') return null
+    const isRows = Array.isArray(answer.data)
+    if (!isRows && !Array.isArray(answer.series)) return null
+
+    const about = (isRows ? answer.meta : answer) ?? {}
+    const summary = (isRows ? answer.meta : answer.summary) ?? {}
+    const grouping = about.groupBy ?? []
+    const isCost = (summary.measure ?? 'cost') === 'cost'
+    const figures = []
+    const add = (at, label, isOther, figure) => {
+      const value = Number.parseFloat(isCost ? figure.cost : figure.quantity)
+      const unit = (isCost ? (figure.currency ?? summary.currency) : figure.unit) ?? ''
+      if (Number.isFinite(value)) figures.push({ at, label, isOther, value, unit })
+    }
+    const addGroups = (at, groups) => {
+      for (const group of groups ?? []) {
+        add(at, group.isOther ? 'Other' : groupLabel(group.values ?? [], grouping, answer), group.isOther === true, group)
+      }
+    }
+
+    let isWhole = false
+    if (isRows) {
+      for (const row of answer.data) {
+        add(row.hour ?? row.date, groupLabel(rowValues(row, grouping), grouping, answer), false, row)
+      }
+    } else if (answer.series.length > 0) {
+      for (const point of answer.series) addGroups(point.hour ?? point.date, point.groups)
+    } else {
+      isWhole = true
+      addGroups(answer.startDate ?? '', answer.breakdown)
+    }
+
+    const notes = []
+    const isPage = isRows && Boolean(answer.nextPage || answer.data.length < about.totalRowCount)
+    if (isPage) {
+      notes.push(
+        'This chart shows ' + answer.data.length + ' of ' + about.totalRowCount +
+          ' rows, so its figures are not the whole period.'
+      )
+    }
+    if (answer.omittedPeriodCount > 0 && isWhole) {
+      notes.push('The answer leaves its periods out, so the chart shows the whole period.')
+    } else if (answer.omittedPeriodCount > 0) {
+      const one = answer.omittedPeriodCount === 1
+      notes.push(
+        'The chart starts on ' + dateLabel(answer.seriesStartDate ?? '') + '. ' + answer.omittedPeriodCount +
+          (one ? ' earlier period is left out.' : ' earlier periods are left out.')
+      )
+    }
+
+    const charts = [...new Set(figures.map((figure) => figure.unit))].map((unit) =>
+      chartOf(figures.filter((figure) => figure.unit === unit), {
+        unit,
+        isCost,
+        isWhole,
+        granularity: about.granularity ?? 'day',
+        measure: MEASURES[summary.measure ?? 'cost'] ?? 'Figures',
+        period: [answer.startDate, answer.endDate],
+        // The rows of one page say nothing about the periods around them.
+        covers: isPage ? null : [answer.seriesStartDate ?? about.historyStartDate ?? about.startDate, about.endDate],
+        // A running total is known up to here, which can be before the end of a period still running.
+        heldUntil: isPage ? '' : [about.dataThroughDate ?? '', ...figures.map((figure) => figure.at)].sort().at(-1),
+      })
+    )
+    return { charts, notes }
+  }
+
+  /** The start of the next period after the one that starts at time, or of the one before it with by -1. */
+  function periodFrom(time, granularity, by = 1) {
+    const next = new Date(time)
+    if (granularity === 'hour') next.setUTCHours(next.getUTCHours() + by)
+    else if (granularity === 'week') next.setUTCDate(next.getUTCDate() + 7 * by)
+    else if (granularity === 'month') next.setUTCMonth(next.getUTCMonth() + by, 1)
+    else if (granularity === 'quarter') next.setUTCMonth(3 * (Math.floor(next.getUTCMonth() / 3) + by), 1)
+    else next.setUTCDate(next.getUTCDate() + by)
+    return next.getTime()
+  }
+
+  /**
+   * The periods the answer covers, or those from its first figure to its last where that is not known. An
+   * answer holds none for a period without cost. A single one is drawn as bars, which have no axis.
+   */
+  function periods(figures, granularity, covers) {
+    const dates = [...new Set(figures.map((figure) => figure.at))].sort()
+    const times = dates.map((at) => new Date(at).getTime())
+    if (dates.length < 2 || times.some(Number.isNaN)) return dates
+    const [from, to] = (covers ?? []).map((date) => new Date(date ?? '').getTime())
+    const isDay = dates[0].length === 10
+    const written = (time) => new Date(time).toISOString().slice(0, isDay ? 10 : 19) + (isDay ? '' : 'Z')
+
+    const run = []
+    // The first period can start before the days the answer covers do, as a week does.
+    for (let time = times[0]; time > from; ) {
+      time = periodFrom(time, granularity, -1)
+      run.unshift(written(time))
+    }
+    dates.forEach((at, index) => {
+      run.push(at)
+      const until = times[index + 1] ?? periodFrom(to, 'day')
+      for (let time = periodFrom(times[index], granularity); time < until; time = periodFrom(time, granularity)) {
+        run.push(written(time))
+      }
+    })
+    return run
+  }
+
+  function chartOf(figures, chart) {
+    const dates = periods(figures, chart.granularity, chart.covers)
+    const groups = new Map()
+    for (const figure of figures) {
+      const key = (figure.isOther ? 'other:' : 'group:') + figure.label
+      const group = groups.get(key) ?? { label: figure.label, isOther: figure.isOther, size: 0, values: new Map() }
+      group.size += Math.abs(figure.value)
+      group.values.set(figure.at, (group.values.get(figure.at) ?? 0) + figure.value)
+      groups.set(key, group)
+    }
+    const ranked = [...groups.values()].sort((a, b) => a.isOther - b.isOther || b.size - a.size)
+    return { ...chart, figures, dates, groups: ranked }
+  }
+
+  function caption(chart) {
+    const { granularity, dates } = chart
+    const isLine = dates.length > 1
+    const what = granularity === 'cumulative' && !chart.isWhole ? 'Cumulative ' + chart.measure.toLowerCase() : chart.measure
+    const by = isLine && granularity !== 'cumulative' ? ' by ' + granularity : ''
+    const over = chart.isWhole
+      ? chart.period.filter(Boolean).map(dateLabel)
+      : [...new Set([dates[0], dates.at(-1)].map((at) => pointLabel(at, granularity)))]
+    return what + by + (chart.unit ? ' in ' + chart.unit : '') + (over.length > 0 ? ', ' + over.join(' to ') : '')
+  }
+
+  /** The remainder is no group, so it takes none of the groups' colors. */
+  function colorOf(group, order) {
+    return group.isOther ? 'var(--muted)' : 'var(--c' + (order + 1) + ')'
+  }
+
+  function bounds(chart, groups) {
+    const values = groups.flatMap((group) => [...group.values.values()])
+    const low = Math.min(0, ...values)
+    const high = Math.max(0, ...values)
+    return { low, high: high === low ? low + 1 : high }
+  }
+
+  function lines(chart, groups, width) {
+    const { low, high } = bounds(chart, groups)
+    const inner = width - PAD.left - PAD.right
+    const x = (index) => PAD.left + (inner * index) / (chart.dates.length - 1)
+    const y = (value) => PAD.top + ((HEIGHT - PAD.top - PAD.bottom) * (high - value)) / (high - low)
+    const svg = shape('svg', { viewBox: '0 0 ' + width + ' ' + HEIGHT, height: HEIGHT, 'aria-hidden': 'true' })
+
+    for (const value of new Set([0, low, low + (high - low) / 2, high])) {
+      if (value !== 0 && Math.abs(y(value) - y(0)) < 14) continue
+      svg.append(
+        shape('line', { class: 'grid', x1: PAD.left, x2: width - PAD.right, y1: y(value), y2: y(value) }),
+        shape('text', { x: PAD.left - 6, y: y(value) + 4, 'text-anchor': 'end' }, amount(value, chart, true))
+      )
+    }
+    const last = chart.dates.length - 1
+    const isOneDay = chart.dates[0].slice(0, 10) === chart.dates[last].slice(0, 10)
+    // An hour with its date is the widest label.
+    const room = chart.granularity === 'hour' && !isOneDay ? 105 : 90
+    const step = Math.ceil(last / Math.max(1, Math.floor(inner / room)))
+    for (let index = 0; index <= last; index += step) {
+      const anchor = index === 0 ? 'start' : index === last ? 'end' : 'middle'
+      svg.append(
+        shape('text', { x: x(index), y: HEIGHT - 6, 'text-anchor': anchor }, tickLabel(chart.dates[index], chart.granularity, isOneDay))
+      )
+    }
+
+    groups.forEach((group, order) => {
+      const color = colorOf(group, order)
+      let path = ''
+      let value
+      let isGap = true
+      const dots = []
+      const heldUntil = chart.heldUntil || [...group.values.keys()].sort().at(-1)
+      chart.dates.forEach((at, index) => {
+        const isFigure = group.values.has(at)
+        // A running total stands where a day adds nothing.
+        if (isFigure) value = group.values.get(at)
+        else if (chart.granularity !== 'cumulative' || at > heldUntil) value = undefined
+        if (value === undefined) {
+          isGap = true
+          return
+        }
+        path += (isGap ? 'M' : 'L') + x(index).toFixed(1) + ' ' + y(value).toFixed(1)
+        isGap = false
+        if (!isFigure) return
+        const says = group.label + ', ' + pointLabel(at, chart.granularity) + ': ' + amount(value, chart)
+        dots.push(shape('circle', { cx: x(index), cy: y(value), r: 3, fill: color }, shape('title', {}, says)))
+      })
+      svg.append(shape('path', { class: 'line', d: path, stroke: color }), ...dots)
+    })
+    return svg
+  }
+
+  function legend(groups) {
+    const list = element('ul', { class: 'legend', 'aria-hidden': 'true' })
+    groups.forEach((group, order) => {
+      const item = element('li', {}, group.label)
+      item.style.setProperty('--series', colorOf(group, order))
+      list.append(item)
+    })
+    return list
+  }
+
+  function bars(chart, groups) {
+    const { low, high } = bounds(chart, groups)
+    const percent = (value) => Number(((100 * value) / (high - low)).toFixed(2)) + '%'
+    const grid = element('div', { class: 'bars', 'aria-hidden': 'true' })
+    for (const group of groups) {
+      // The names stand beside the bars, so the groups share a color.
+      const [value] = group.values.values()
+      const bar = element('div', { class: 'bar' })
+      bar.style.setProperty('--series', colorOf(group, 0))
+      bar.style.left = percent(Math.min(value, 0) - low)
+      bar.style.width = percent(Math.abs(value))
+      grid.append(
+        element('div', { class: 'name' }, group.label),
+        element('div', { class: 'track' }, bar),
+        element('div', { class: 'amount' }, amount(value, chart))
+      )
+    }
+    return grid
+  }
+
+  function table(chart) {
+    const head = element('tr', {})
+    for (const title of ['Date', 'Group', chart.measure]) head.append(element('th', { scope: 'col' }, title))
+    const body = element('tbody', {})
+    for (const figure of chart.figures) {
+      const at = chart.isWhole ? chart.period.filter(Boolean).map(dateLabel).join(' to ') : pointLabel(figure.at, chart.granularity)
+      body.append(
+        element(
+          'tr',
+          {},
+          element('th', { scope: 'row' }, at),
+          element('td', {}, figure.label),
+          element('td', {}, amount(figure.value, chart))
+        )
+      )
+    }
+    return element(
+      'div',
+      { class: 'unseen' },
+      element('table', {}, element('caption', {}, caption(chart)), element('thead', {}, head), body)
+    )
+  }
+
+  function draw() {
+    if (!drawn) return
+    drawnWidth = main.clientWidth || 640
+    const notes = [...drawn.notes]
+    main.replaceChildren(
+      ...drawn.charts.map((chart) => {
+        const named = chart.groups.filter((group) => !group.isOther)
+        const groups = [...named.slice(0, LARGEST), ...chart.groups.filter((group) => group.isOther)]
+        if (named.length > LARGEST) {
+          const note = 'The chart draws the ' + LARGEST + ' largest of ' + named.length + ' groups.'
+          if (!notes.includes(note)) notes.push(note)
+        }
+        const picture = chart.dates.length > 1 ? [lines(chart, groups, Math.max(drawnWidth, 240)), legend(groups)] : [bars(chart, groups)]
+        return element('figure', {}, element('figcaption', {}, caption(chart)), ...picture, table(chart))
+      })
+    )
+    say(notes.join(' '))
+  }
+
+  function say(text) {
+    status.textContent = text
+    tellSize()
+  }
+  function instead(text) {
+    drawn = null
+    main.replaceChildren()
+    say(text)
+  }
+
+  function parsed(text) {
+    try {
+      return JSON.parse(text)
+    } catch {
+      return null
+    }
+  }
+
+  function show(result) {
+    const text = (result?.content ?? []).find((part) => part.type === 'text')?.text ?? ''
+    const answer = parsed(text)
+    if (result?.isError) return instead(typeof answer?.detail === 'string' ? answer.detail : text)
+    const next = read(answer)
+    if (!next) return instead('This answer holds nothing to draw.')
+    if (next.charts.length === 0) return instead('No cost or usage in this period.')
+    drawn = next
+    draw()
+  }
+
+  function tell(message) {
+    window.parent.postMessage({ jsonrpc: '2.0', ...message }, '*')
+  }
+  function tellSize() {
+    const height = Math.ceil(document.documentElement.getBoundingClientRect().height)
+    if (told === height && told !== 0) return
+    told = height
+    tell({ method: 'ui/notifications/size-changed', params: { height } })
+  }
+
+  function follow(context) {
+    const root = document.documentElement
+    if (context?.theme === 'light' || context?.theme === 'dark') root.style.setProperty('color-scheme', context.theme)
+    for (const [name, value] of Object.entries(context?.styles?.variables ?? {})) {
+      if (name.startsWith('--') && typeof value === 'string') root.style.setProperty(name, value)
+    }
+  }
+
+  window.addEventListener('message', (event) => {
+    const message = event.data
+    if (event.source !== window.parent || message?.jsonrpc !== '2.0') return
+    if (message.id === INITIALIZE && message.method === undefined) {
+      if (!message.result) return
+      follow(message.result.hostContext)
+      tell({ method: 'ui/notifications/initialized', params: {} })
+      return
+    }
+    switch (message.method) {
+      case 'ui/notifications/tool-result':
+        show(message.params)
+        break
+      case 'ui/notifications/tool-cancelled':
+        instead('The call was cancelled.')
+        break
+      case 'ui/notifications/host-context-changed':
+        follow(message.params)
+        break
+      case 'ui/resource-teardown':
+      case 'ping':
+        tell({ id: message.id, result: {} })
+        break
+    }
+  })
+  window.addEventListener('resize', () => {
+    if (drawn && main.clientWidth !== drawnWidth) draw()
+    else tellSize()
+  })
+
+  tell({
+    id: INITIALIZE,
+    method: 'ui/initialize',
+    params: {
+      protocolVersion: PROTOCOL,
+      appInfo: { name: 'costnative-cost-chart', version: '1.0.0' },
+      appCapabilities: { availableDisplayModes: ['inline'] },
+    },
+  })
+})()
+</script>
+</body>
+</html>

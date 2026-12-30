@@ -1,0 +1,1969 @@
+{
+  "tools": [
+    {
+      "name": "get_workspace_context",
+      "title": "Get workspace context",
+      "command": "workspace context",
+      "summary": "Show what a workspace holds and what to read next",
+      "capability": "viewWorkspace",
+      "label": "View workspaces",
+      "arguments": [
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "search_saved_objects",
+      "title": "Search saved objects",
+      "command": "search",
+      "summary": "Find saved objects by the words in their names",
+      "capability": "viewCostReports",
+      "label": "View cost reports",
+      "arguments": [
+        "search",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "list_workspaces",
+      "title": "List workspaces",
+      "command": "workspace list",
+      "summary": "List the workspaces the API token reads",
+      "capability": "viewWorkspace",
+      "label": "View workspaces",
+      "arguments": [
+        "limit",
+        "page"
+      ]
+    },
+    {
+      "name": "query_costs",
+      "title": "Query costs",
+      "command": "cost query",
+      "summary": "Query cost, usage or counts over a date range",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "cost_basis",
+        "count_of",
+        "date_range",
+        "end_date",
+        "filter",
+        "granularity",
+        "group_by",
+        "limit",
+        "measure",
+        "page",
+        "start_date",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "get_cost_summary",
+      "title": "Get cost summary",
+      "command": "cost get-summary",
+      "summary": "Show a window's total, its change and its top services",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "cost_basis",
+        "date_range",
+        "end_date",
+        "filter",
+        "start_date",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "get_cost_forecast",
+      "title": "Get cost forecast",
+      "command": "cost get-forecast",
+      "summary": "Project a workspace's cost for the months to come",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "cost_basis",
+        "include_accuracy",
+        "month_count",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "list_dimension_values",
+      "title": "List dimension values",
+      "command": "cost list-dimension-values",
+      "summary": "List the values of one dimension with their cost",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "cost_basis",
+        "dimension",
+        "end_date",
+        "filter",
+        "limit",
+        "page",
+        "search",
+        "start_date",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "list_billed_resources",
+      "title": "List billed resources",
+      "command": "billed-resource list",
+      "summary": "List the resources on a workspace's bills",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "filter",
+        "limit",
+        "page",
+        "search",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "get_cost_change",
+      "title": "Get cost change",
+      "command": "cost get-change",
+      "summary": "Explain why a month's cost moved",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "cost_basis",
+        "group_by",
+        "month",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "get_cost_change_tree",
+      "title": "Get cost change tree",
+      "command": "cost get-change-tree",
+      "summary": "Break a change in cost down into risers and fallers",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "comparison_mode",
+        "cost_basis",
+        "cost_report_id",
+        "end_date",
+        "filter",
+        "group_by",
+        "start_date",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "suggest_group_by",
+      "title": "Suggest group by",
+      "command": "cost suggest-group-by",
+      "summary": "Rank which grouping explains a month's change best",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "cost_basis",
+        "month",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "list_anomalies",
+      "title": "List anomalies",
+      "command": "anomaly list",
+      "summary": "List detected cost anomalies",
+      "capability": "viewAnomalies",
+      "label": "View anomalies",
+      "arguments": [
+        "anomaly_id",
+        "connection_ids",
+        "end_date",
+        "limit",
+        "page",
+        "severities",
+        "start_date",
+        "statuses",
+        "workspace_id"
+      ],
+      "shortRow": [
+        "anomalyDate",
+        "id",
+        "severity",
+        "serviceName",
+        "actualCost",
+        "expectedCost",
+        "currency",
+        "type",
+        "status",
+        "connectionId",
+        "riseStartDate",
+        "deviationPercent",
+        "region",
+        "mainPart",
+        "resourceContributors",
+        "skuContributors",
+        "attributedResourceId",
+        "attributedSku",
+        "description",
+        "ownerSegmentId",
+        "workspaceId"
+      ]
+    },
+    {
+      "name": "update_anomaly",
+      "title": "Update anomaly",
+      "command": "anomaly update",
+      "summary": "Acknowledge, archive, ignore or reopen an anomaly",
+      "capability": "acknowledgeAnomaly",
+      "label": "Acknowledge anomalies",
+      "writes": true,
+      "arguments": [
+        "anomaly_id",
+        "ignore_reason",
+        "status"
+      ]
+    },
+    {
+      "name": "list_cost_reports",
+      "title": "List cost reports",
+      "command": "cost-report list",
+      "summary": "List a workspace's saved cost reports",
+      "capability": "viewCostReports",
+      "label": "View cost reports",
+      "arguments": [
+        "cost_report_id",
+        "limit",
+        "page",
+        "workspace_id"
+      ],
+      "shortRow": [
+        "name",
+        "id",
+        "dateRange",
+        "granularity",
+        "groupBy",
+        "filter",
+        "settings.measure",
+        "settings.includeCredits",
+        "settings.unitCost",
+        "savedFilterId",
+        "folderId",
+        "chartType",
+        "startDate",
+        "endDate",
+        "consoleUrl"
+      ]
+    },
+    {
+      "name": "get_cost_report_data",
+      "title": "Get cost report data",
+      "command": "cost-report get-data",
+      "summary": "Show the numbers a saved report holds now",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "cost_report_id"
+      ]
+    },
+    {
+      "name": "get_cost_report_sql",
+      "title": "Get cost report SQL",
+      "command": "cost-report get-sql",
+      "summary": "Write a saved report's SQL for your own engine",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "cost_report_id",
+        "dialect"
+      ]
+    },
+    {
+      "name": "list_cost_report_recorded_months",
+      "title": "List recorded months",
+      "command": "cost-report list-recorded-months",
+      "summary": "Show the months a saved report recorded",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "cost_report_id",
+        "limit",
+        "month",
+        "page"
+      ],
+      "shortRow": [
+        "month",
+        "totalCost",
+        "currency",
+        "totalQuantity",
+        "measure",
+        "recordedAt"
+      ]
+    },
+    {
+      "name": "preview_cost_report",
+      "title": "Preview cost report",
+      "command": "cost-report preview",
+      "summary": "Run a report's definition without saving it",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "chart_type",
+        "comparison_mode",
+        "cost_basis",
+        "count_of",
+        "date_range",
+        "end_date",
+        "filter",
+        "granularity",
+        "group_by",
+        "include_credits",
+        "include_refunds",
+        "include_tax",
+        "measure",
+        "saved_filter_id",
+        "shared_cost_display",
+        "show_estimates",
+        "show_forecast",
+        "start_date",
+        "unit_cost_business_metric_id",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "create_cost_report",
+      "title": "Create cost report",
+      "command": "cost-report create",
+      "summary": "Save a new cost report",
+      "capability": "createCostReport",
+      "label": "Create cost reports",
+      "writes": true,
+      "arguments": [
+        "chart_type",
+        "comparison_mode",
+        "cost_basis",
+        "count_of",
+        "date_range",
+        "end_date",
+        "filter",
+        "folder_id",
+        "granularity",
+        "group_by",
+        "include_credits",
+        "include_refunds",
+        "include_tax",
+        "measure",
+        "name",
+        "saved_filter_id",
+        "shared_cost_display",
+        "show_estimates",
+        "show_forecast",
+        "start_date",
+        "unit_cost_business_metric_id",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "update_cost_report",
+      "title": "Update cost report",
+      "command": "cost-report update",
+      "summary": "Change a saved cost report",
+      "capability": "updateCostReport",
+      "label": "Update cost reports",
+      "writes": true,
+      "arguments": [
+        "chart_type",
+        "clear",
+        "comparison_mode",
+        "cost_basis",
+        "cost_report_id",
+        "count_of",
+        "date_range",
+        "end_date",
+        "filter",
+        "folder_id",
+        "granularity",
+        "group_by",
+        "include_credits",
+        "include_refunds",
+        "include_tax",
+        "measure",
+        "name",
+        "saved_filter_id",
+        "shared_cost_display",
+        "show_estimates",
+        "show_forecast",
+        "start_date",
+        "unit_cost_business_metric_id"
+      ]
+    },
+    {
+      "name": "list_saved_filters",
+      "title": "List saved filters",
+      "command": "saved-filter list",
+      "summary": "List a workspace's saved cost filters",
+      "capability": "viewCostReports",
+      "label": "View cost reports",
+      "arguments": [
+        "limit",
+        "page",
+        "saved_filter_id",
+        "workspace_id"
+      ],
+      "shortRow": [
+        "name",
+        "id",
+        "filterQuery"
+      ]
+    },
+    {
+      "name": "create_saved_filter",
+      "title": "Create saved filter",
+      "command": "saved-filter create",
+      "summary": "Save a cost filter for reports to share",
+      "capability": "createSavedFilter",
+      "label": "Create saved filters",
+      "writes": true,
+      "arguments": [
+        "filter",
+        "name",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "update_saved_filter",
+      "title": "Update saved filter",
+      "command": "saved-filter update",
+      "summary": "Change a saved cost filter",
+      "capability": "updateSavedFilter",
+      "label": "Update saved filters",
+      "writes": true,
+      "arguments": [
+        "filter",
+        "name",
+        "saved_filter_id"
+      ]
+    },
+    {
+      "name": "create_folder",
+      "title": "Create folder",
+      "command": "folder create",
+      "summary": "Create a folder for cost reports",
+      "capability": "createFolder",
+      "label": "Create folders",
+      "writes": true,
+      "arguments": [
+        "name",
+        "parent_folder_id",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "update_folder",
+      "title": "Update folder",
+      "command": "folder update",
+      "summary": "Rename, move or filter a folder",
+      "capability": "updateFolder",
+      "label": "Update folders",
+      "writes": true,
+      "arguments": [
+        "clear",
+        "folder_id",
+        "name",
+        "parent_folder_id",
+        "saved_filter_id"
+      ]
+    },
+    {
+      "name": "list_calculations",
+      "title": "List calculations",
+      "command": "calculation list",
+      "summary": "List a workspace's calculations",
+      "capability": "viewCostReports",
+      "label": "View cost reports",
+      "arguments": [
+        "calculation_id",
+        "limit",
+        "page",
+        "workspace_id"
+      ],
+      "shortRow": [
+        "name",
+        "id",
+        "display",
+        "scale",
+        "formula",
+        "description"
+      ]
+    },
+    {
+      "name": "get_calculation_data",
+      "title": "Get calculation data",
+      "command": "cost-report get-calculation-data",
+      "summary": "Read a calculation over a saved report",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "calculation_id",
+        "cost_report_id"
+      ]
+    },
+    {
+      "name": "list_dashboards",
+      "title": "List dashboards",
+      "command": "dashboard list",
+      "summary": "List a workspace's dashboards",
+      "capability": "viewDashboards",
+      "label": "View dashboards",
+      "arguments": [
+        "dashboard_id",
+        "limit",
+        "page",
+        "workspace_id"
+      ],
+      "shortRow": [
+        "name",
+        "id",
+        "dateRange",
+        "granularity",
+        "filter",
+        "description",
+        "tags",
+        "savedFilterId",
+        "folderId",
+        "startDate",
+        "endDate",
+        "consoleUrl"
+      ]
+    },
+    {
+      "name": "get_dashboard_widget_data",
+      "title": "Get dashboard widget data",
+      "command": "dashboard get-widget-data",
+      "summary": "Read the numbers a dashboard widget shows",
+      "capability": "viewDashboards",
+      "label": "View dashboards",
+      "arguments": [
+        "dashboard_id",
+        "widget_id"
+      ]
+    },
+    {
+      "name": "create_dashboard",
+      "title": "Create dashboard",
+      "command": "dashboard create",
+      "summary": "Create an empty dashboard",
+      "capability": "createDashboard",
+      "label": "Create dashboards",
+      "writes": true,
+      "arguments": [
+        "comparison_mode",
+        "cost_basis",
+        "date_range",
+        "description",
+        "end_date",
+        "filter",
+        "granularity",
+        "group_by",
+        "name",
+        "owner_user_id",
+        "start_date",
+        "tags",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "update_dashboard",
+      "title": "Update dashboard",
+      "command": "dashboard update",
+      "summary": "Change a dashboard",
+      "capability": "updateDashboard",
+      "label": "Update dashboards",
+      "writes": true,
+      "arguments": [
+        "clear",
+        "comparison_mode",
+        "cost_basis",
+        "dashboard_id",
+        "date_range",
+        "description",
+        "end_date",
+        "filter",
+        "granularity",
+        "group_by",
+        "name",
+        "owner_user_id",
+        "saved_filter_id",
+        "start_date",
+        "tags"
+      ]
+    },
+    {
+      "name": "create_dashboard_widget",
+      "title": "Create dashboard widget",
+      "command": "dashboard create-widget",
+      "summary": "Add a widget to a dashboard",
+      "capability": "updateDashboard",
+      "label": "Update dashboards",
+      "writes": true,
+      "arguments": [
+        "budget_id",
+        "changes_direction",
+        "changes_group_by",
+        "changes_layout",
+        "changes_limit",
+        "changes_min_amount",
+        "changes_min_percent",
+        "chart_limit",
+        "chart_show_legend",
+        "cost_report_id",
+        "dashboard_id",
+        "display",
+        "kpi_calculation_id",
+        "kpi_figure",
+        "palette",
+        "position_height",
+        "position_width",
+        "position_x",
+        "position_y",
+        "range_comparison_mode",
+        "range_date_range",
+        "range_end_date",
+        "range_granularity",
+        "range_start_date",
+        "savings_view_id",
+        "table_decimals",
+        "table_hide_empty_rows",
+        "table_limit",
+        "table_show_change",
+        "table_show_change_percent",
+        "table_show_previous_cost",
+        "table_sort",
+        "table_sort_direction",
+        "table_view",
+        "text_content",
+        "title",
+        "use_dashboard_grouping"
+      ]
+    },
+    {
+      "name": "update_dashboard_widget",
+      "title": "Update dashboard widget",
+      "command": "dashboard update-widget",
+      "summary": "Change a dashboard's widget",
+      "capability": "updateDashboard",
+      "label": "Update dashboards",
+      "writes": true,
+      "arguments": [
+        "changes_direction",
+        "changes_group_by",
+        "changes_layout",
+        "changes_limit",
+        "changes_min_amount",
+        "changes_min_percent",
+        "chart_limit",
+        "chart_show_legend",
+        "dashboard_id",
+        "display",
+        "kpi_calculation_id",
+        "kpi_figure",
+        "palette",
+        "position_height",
+        "position_width",
+        "position_x",
+        "position_y",
+        "range_comparison_mode",
+        "range_date_range",
+        "range_end_date",
+        "range_granularity",
+        "range_start_date",
+        "table_decimals",
+        "table_hide_empty_rows",
+        "table_limit",
+        "table_show_change",
+        "table_show_change_percent",
+        "table_show_previous_cost",
+        "table_sort",
+        "table_sort_direction",
+        "table_view",
+        "text_content",
+        "title",
+        "use_dashboard_grouping",
+        "widget_id"
+      ]
+    },
+    {
+      "name": "set_team_default_dashboard",
+      "title": "Set team default dashboard",
+      "command": "dashboard set-team-default",
+      "summary": "Set the dashboard a team opens on",
+      "capability": "manageWorkspaceAccess",
+      "label": "Manage workspace access",
+      "writes": true,
+      "organization": true,
+      "arguments": [
+        "clear",
+        "dashboard_id",
+        "team_id"
+      ]
+    },
+    {
+      "name": "list_report_schedules",
+      "title": "List report schedules",
+      "command": "report-schedule list",
+      "summary": "List a workspace's report schedules",
+      "capability": "viewReportSchedules",
+      "label": "View report schedules",
+      "arguments": [
+        "cost_report_id",
+        "dashboard_id",
+        "limit",
+        "page",
+        "report_schedule_id",
+        "workspace_id"
+      ],
+      "shortRow": [
+        "name",
+        "id",
+        "frequency",
+        "nextScheduledAt",
+        "isEnabled",
+        "channelIds",
+        "costReportId",
+        "dashboardId",
+        "timeZone",
+        "deliveryHour",
+        "dayOfWeek",
+        "dayOfMonth",
+        "weekOfMonth",
+        "lastSentAt"
+      ]
+    },
+    {
+      "name": "list_report_schedule_runs",
+      "title": "List report schedule runs",
+      "command": "report-schedule list-runs",
+      "summary": "List what a report schedule delivered",
+      "capability": "viewReportSchedules",
+      "label": "View report schedules",
+      "arguments": [
+        "channel_type",
+        "language",
+        "limit",
+        "page",
+        "report_schedule_id",
+        "run_id"
+      ],
+      "shortRow": [
+        "scheduledAt",
+        "id",
+        "isRequested",
+        "deliveries"
+      ]
+    },
+    {
+      "name": "preview_report_schedule",
+      "title": "Preview report schedule",
+      "command": "report-schedule preview",
+      "summary": "Show the message a report schedule would send",
+      "capability": "viewReportSchedules",
+      "label": "View report schedules",
+      "arguments": [
+        "blocks",
+        "channel_type",
+        "cost_report_id",
+        "frequency",
+        "language",
+        "name",
+        "time_zone"
+      ]
+    },
+    {
+      "name": "create_report_schedule",
+      "title": "Create report schedule",
+      "command": "report-schedule create",
+      "summary": "Schedule a report's or dashboard's delivery",
+      "capability": "manageReportSchedules",
+      "label": "Manage report schedules",
+      "writes": true,
+      "arguments": [
+        "blocks",
+        "channel_ids",
+        "cost_report_id",
+        "dashboard_id",
+        "day_of_month",
+        "day_of_week",
+        "delivery_hour",
+        "frequency",
+        "name",
+        "time_zone",
+        "week_of_month",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "update_report_schedule",
+      "title": "Update report schedule",
+      "command": "report-schedule update",
+      "summary": "Change, pause or resume a report schedule",
+      "capability": "manageReportSchedules",
+      "label": "Manage report schedules",
+      "writes": true,
+      "arguments": [
+        "add_channel_ids",
+        "blocks",
+        "clear",
+        "day_of_month",
+        "day_of_week",
+        "delivery_hour",
+        "frequency",
+        "is_enabled",
+        "name",
+        "report_schedule_id",
+        "time_zone",
+        "week_of_month"
+      ]
+    },
+    {
+      "name": "send_report_schedule",
+      "title": "Send report schedule",
+      "command": "report-schedule send",
+      "summary": "Send a report schedule now, or a run again",
+      "capability": "manageReportSchedules",
+      "label": "Manage report schedules",
+      "writes": true,
+      "arguments": [
+        "channel_ids",
+        "report_schedule_id",
+        "run_id"
+      ]
+    },
+    {
+      "name": "list_notification_channels",
+      "title": "List notification channels",
+      "command": "notification-channel list",
+      "summary": "List the organization's notification channels",
+      "capability": "viewUsers",
+      "label": "View users",
+      "organization": true,
+      "arguments": [
+        "limit",
+        "page"
+      ]
+    },
+    {
+      "name": "list_notes",
+      "title": "List notes",
+      "command": "note list",
+      "summary": "List notes and markers on a workspace's days",
+      "capability": "viewCostReports",
+      "label": "View cost reports",
+      "arguments": [
+        "categories",
+        "cost_report_id",
+        "end_date",
+        "include_resolved",
+        "limit",
+        "note_id",
+        "page",
+        "search",
+        "sources",
+        "start_date",
+        "tags",
+        "workspace_id"
+      ],
+      "shortRow": [
+        "startDate",
+        "id",
+        "source",
+        "text",
+        "sourceName",
+        "category",
+        "thresholdPercent",
+        "thresholdBasis",
+        "endDate",
+        "occurredAt",
+        "isResolved",
+        "isWholeWorkspace",
+        "costReportIds",
+        "tags",
+        "url",
+        "budgetId",
+        "costAlertId"
+      ]
+    },
+    {
+      "name": "create_note",
+      "title": "Create note",
+      "command": "note create",
+      "summary": "Pin a dated note to cost reports",
+      "capability": "updateCostReport",
+      "label": "Update cost reports",
+      "writes": true,
+      "arguments": [
+        "category",
+        "context",
+        "cost_report_ids",
+        "end_date",
+        "filter",
+        "occurred_at",
+        "start_date",
+        "tags",
+        "text",
+        "url",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "update_note",
+      "title": "Update note",
+      "command": "note update",
+      "summary": "Change, resolve or reopen a note",
+      "capability": "updateCostReport",
+      "label": "Update cost reports",
+      "writes": true,
+      "arguments": [
+        "category",
+        "clear",
+        "cost_report_ids",
+        "end_date",
+        "is_resolved",
+        "note_id",
+        "start_date",
+        "text"
+      ]
+    },
+    {
+      "name": "list_change_events",
+      "title": "List change events",
+      "command": "change-event list",
+      "summary": "List deployments and commitment changes",
+      "capability": "viewCostReports",
+      "label": "View cost reports",
+      "arguments": [
+        "end_date",
+        "limit",
+        "page",
+        "start_date",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "list_budgets",
+      "title": "List budgets",
+      "command": "budget list",
+      "summary": "List a workspace's budgets and where they stand",
+      "capability": "viewBudgets",
+      "label": "View budgets",
+      "arguments": [
+        "budget_id",
+        "limit",
+        "page",
+        "workspace_id"
+      ],
+      "shortRow": [
+        "name",
+        "id",
+        "status",
+        "currentSpend",
+        "amount",
+        "currency",
+        "usedPercent",
+        "budgetedToDate",
+        "projectedSpend",
+        "spendAvailability",
+        "unconverted",
+        "historyStartDate",
+        "currentPeriod",
+        "measure",
+        "usageUnit",
+        "costReportId",
+        "segmentId",
+        "costBasis"
+      ]
+    },
+    {
+      "name": "get_budget_grid",
+      "title": "Get budget grid",
+      "command": "budget get-grid",
+      "summary": "Compare a budget with its spend per period",
+      "capability": "viewBudgets",
+      "label": "View budgets",
+      "arguments": [
+        "budget_id",
+        "budget_version_id",
+        "period_count",
+        "start_date"
+      ]
+    },
+    {
+      "name": "create_budget",
+      "title": "Create budget",
+      "command": "budget create",
+      "summary": "Create a budget",
+      "capability": "createBudget",
+      "label": "Create budgets",
+      "writes": true,
+      "arguments": [
+        "alert_thresholds",
+        "amount",
+        "channel_ids",
+        "cost_basis",
+        "cost_report_id",
+        "currency",
+        "interval_count",
+        "interval_unit",
+        "measure",
+        "message_note",
+        "name",
+        "notify_user_id",
+        "segment_id",
+        "send_weekly_summary",
+        "start_date",
+        "usage_unit",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "update_budget",
+      "title": "Update budget",
+      "command": "budget update",
+      "summary": "Change a budget",
+      "capability": "updateBudget",
+      "label": "Update budgets",
+      "writes": true,
+      "arguments": [
+        "add_alert_thresholds",
+        "amount",
+        "budget_id",
+        "change_alert_thresholds",
+        "clear",
+        "cost_basis",
+        "cost_report_id",
+        "message_note",
+        "name",
+        "notify_user_id",
+        "segment_id",
+        "send_weekly_summary"
+      ]
+    },
+    {
+      "name": "list_cost_alerts",
+      "title": "List cost alerts",
+      "command": "cost-alert list",
+      "summary": "List a workspace's cost alerts",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "cost_alert_id",
+        "include_archived",
+        "limit",
+        "page",
+        "workspace_id"
+      ],
+      "shortRow": [
+        "name",
+        "id",
+        "status",
+        "type",
+        "severity",
+        "threshold",
+        "currency",
+        "condition",
+        "filter",
+        "savedFilterId",
+        "groupBy",
+        "connectionIds",
+        "channelIds",
+        "isEnabled",
+        "isArchived",
+        "notEvaluatedReason"
+      ]
+    },
+    {
+      "name": "list_cost_alert_firings",
+      "title": "List cost alert firings",
+      "command": "cost-alert list-firings",
+      "summary": "List when a cost alert fired",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "cost_alert_id",
+        "limit",
+        "page"
+      ]
+    },
+    {
+      "name": "preview_cost_alert",
+      "title": "Preview cost alert",
+      "command": "cost-alert preview",
+      "summary": "Replay an unsaved cost alert over past days",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "channel_type",
+        "comparison_filter",
+        "comparison_mode",
+        "connection_ids",
+        "consecutive_days",
+        "cost_basis",
+        "day_count",
+        "days_of_week",
+        "direction",
+        "filter",
+        "group_by",
+        "include_unsettled_days",
+        "measure",
+        "message_date",
+        "min_amount",
+        "min_spend",
+        "name",
+        "new_value_days",
+        "period_to_date",
+        "rolling_days",
+        "saved_filter_id",
+        "severity",
+        "shift_days",
+        "threshold_amount",
+        "threshold_percent",
+        "threshold_percentage_points",
+        "type",
+        "unit_cost_business_metric_id",
+        "unit_cost_label_filter",
+        "unit_cost_scale",
+        "usage_unit",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "create_cost_alert",
+      "title": "Create cost alert",
+      "command": "cost-alert create",
+      "summary": "Create a cost alert",
+      "capability": "manageCostAlerts",
+      "label": "Manage cost alerts",
+      "writes": true,
+      "arguments": [
+        "blocks",
+        "channel_ids",
+        "comparison_filter",
+        "comparison_mode",
+        "connection_ids",
+        "consecutive_days",
+        "cost_basis",
+        "days_of_week",
+        "direction",
+        "evaluation_interval_minutes",
+        "filter",
+        "group_by",
+        "include_unsettled_days",
+        "measure",
+        "min_amount",
+        "min_spend",
+        "name",
+        "new_value_days",
+        "notify_on_recovery",
+        "period_to_date",
+        "rolling_days",
+        "saved_filter_id",
+        "severity",
+        "shift_days",
+        "threshold_amount",
+        "threshold_percent",
+        "threshold_percentage_points",
+        "type",
+        "unit_cost_business_metric_id",
+        "unit_cost_label_filter",
+        "unit_cost_scale",
+        "usage_unit",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "update_cost_alert",
+      "title": "Update cost alert",
+      "command": "cost-alert update",
+      "summary": "Change, pause, resume, archive or restore a cost alert",
+      "capability": "manageCostAlerts",
+      "label": "Manage cost alerts",
+      "writes": true,
+      "arguments": [
+        "add_channel_ids",
+        "blocks",
+        "clear",
+        "comparison_filter",
+        "comparison_mode",
+        "connection_ids",
+        "consecutive_days",
+        "cost_alert_id",
+        "cost_basis",
+        "days_of_week",
+        "direction",
+        "evaluation_interval_minutes",
+        "filter",
+        "group_by",
+        "include_unsettled_days",
+        "is_archived",
+        "is_enabled",
+        "measure",
+        "min_amount",
+        "min_spend",
+        "name",
+        "new_value_days",
+        "notify_on_recovery",
+        "period_to_date",
+        "resumes_at",
+        "rolling_days",
+        "saved_filter_id",
+        "severity",
+        "shift_days",
+        "threshold_amount",
+        "threshold_percent",
+        "threshold_percentage_points",
+        "type",
+        "unit_cost_business_metric_id",
+        "unit_cost_label_filter",
+        "unit_cost_scale",
+        "usage_unit"
+      ]
+    },
+    {
+      "name": "send_cost_alert_test",
+      "title": "Send cost alert test",
+      "command": "cost-alert send-test",
+      "summary": "Send a cost alert's message as a test",
+      "capability": "manageCostAlerts",
+      "label": "Manage cost alerts",
+      "writes": true,
+      "arguments": [
+        "cost_alert_id"
+      ]
+    },
+    {
+      "name": "mark_cost_alert_firing_expected",
+      "title": "Mark cost alert firing expected",
+      "command": "cost-alert mark-firing-expected",
+      "summary": "Mark a cost alert's firing as expected",
+      "capability": "manageCostAlerts",
+      "label": "Manage cost alerts",
+      "writes": true,
+      "arguments": [
+        "cost_alert_firing_id",
+        "cost_alert_id",
+        "expected_until_date",
+        "note"
+      ]
+    },
+    {
+      "name": "list_savings_findings",
+      "title": "List savings findings",
+      "command": "savings-finding list",
+      "summary": "List a workspace's savings findings",
+      "capability": "viewSavingsFindings",
+      "label": "View savings",
+      "arguments": [
+        "account_ids",
+        "connection_ids",
+        "cost_estimate_id",
+        "efforts",
+        "end_date",
+        "found_within_days",
+        "limit",
+        "min_monthly_saving",
+        "owner_name",
+        "owner_segment_id",
+        "page",
+        "regions",
+        "savings_finding_id",
+        "sort",
+        "sources",
+        "stages",
+        "start_date",
+        "types",
+        "without_owner",
+        "workspace_id"
+      ],
+      "shortRow": [
+        "title",
+        "id",
+        "estimatedMonthlySaving",
+        "currency",
+        "status",
+        "type",
+        "source",
+        "confidence",
+        "risk",
+        "effort",
+        "ownerName",
+        "ownerSegmentName",
+        "verifiedMonthlySaving",
+        "lastMeasurement",
+        "evidence",
+        "resourceId",
+        "region",
+        "accountId",
+        "implementedDate",
+        "estimateBasis",
+        "filterQuery"
+      ]
+    },
+    {
+      "name": "get_savings_finding_remediation",
+      "title": "Get savings finding remediation",
+      "command": "savings-finding get-remediation",
+      "summary": "Show the steps that apply one savings finding",
+      "capability": "viewSavingsFindings",
+      "label": "View savings",
+      "arguments": [
+        "savings_finding_id"
+      ]
+    },
+    {
+      "name": "set_savings_finding_status",
+      "title": "Set savings finding status",
+      "command": "savings-finding set-status",
+      "summary": "Accept, implement or decline a savings finding",
+      "capability": "respondToSavingsFinding",
+      "label": "Respond to savings",
+      "writes": true,
+      "arguments": [
+        "implemented_date",
+        "reason",
+        "savings_finding_id",
+        "status"
+      ]
+    },
+    {
+      "name": "update_savings_finding",
+      "title": "Update savings finding",
+      "command": "savings-finding update",
+      "summary": "Set who acts on a savings finding",
+      "capability": "manageSavingsFindings",
+      "label": "Manage savings",
+      "writes": true,
+      "arguments": [
+        "clear",
+        "owner_name",
+        "savings_finding_id"
+      ]
+    },
+    {
+      "name": "list_cost_estimates",
+      "title": "List cost estimates",
+      "command": "cost-estimate list",
+      "summary": "List cost estimates of planned changes",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "cost_estimate_id",
+        "limit",
+        "page",
+        "repository",
+        "statuses",
+        "workspace_id"
+      ],
+      "shortRow": [
+        "repository",
+        "id",
+        "pullRequest",
+        "status",
+        "currency",
+        "planned",
+        "actual",
+        "outcome",
+        "createdAt",
+        "appliedDate",
+        "url"
+      ]
+    },
+    {
+      "name": "list_commitments",
+      "title": "List commitments",
+      "command": "commitment list",
+      "summary": "List reservations, savings plans and other commitments",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "account_ids",
+        "limit",
+        "page",
+        "payment_options",
+        "providers",
+        "regions",
+        "service_names",
+        "statuses",
+        "term_years",
+        "types",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "get_commitment_coverage",
+      "title": "Get commitment coverage",
+      "command": "commitment get-coverage",
+      "summary": "Show how much eligible usage commitments covered",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "end_date",
+        "filter",
+        "granularity",
+        "group_by",
+        "on_demand_scope",
+        "start_date",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "get_kubernetes_efficiency",
+      "title": "Get Kubernetes efficiency",
+      "command": "kubernetes get-efficiency",
+      "summary": "Compare Kubernetes use with what was requested",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "end_date",
+        "filter",
+        "group_by",
+        "start_date",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "list_bigquery_jobs",
+      "title": "List BigQuery jobs",
+      "command": "bigquery list-jobs",
+      "summary": "List what BigQuery jobs cost",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "end_date",
+        "group_by",
+        "limit",
+        "page",
+        "sort",
+        "start_date",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "get_bigquery_job",
+      "title": "Get BigQuery job",
+      "command": "bigquery get-job",
+      "summary": "Read one BigQuery job",
+      "capability": "viewCosts",
+      "label": "View costs",
+      "arguments": [
+        "job_id",
+        "location",
+        "project_id",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "list_segments",
+      "title": "List segments",
+      "command": "segment list",
+      "summary": "List a workspace's allocation segments",
+      "capability": "viewCostAllocation",
+      "label": "View cost allocation",
+      "arguments": [
+        "limit",
+        "page",
+        "segment_id",
+        "workspace_id"
+      ],
+      "shortRow": [
+        "name",
+        "id",
+        "isShared",
+        "teamName",
+        "product",
+        "costCenter",
+        "teamId"
+      ]
+    },
+    {
+      "name": "create_segment",
+      "title": "Create segment",
+      "command": "segment create",
+      "summary": "Create an allocation segment",
+      "capability": "manageCostAllocation",
+      "label": "Manage cost allocation",
+      "writes": true,
+      "arguments": [
+        "cost_center",
+        "is_shared",
+        "name",
+        "product",
+        "split_method",
+        "split_targets",
+        "team_id",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "update_segment",
+      "title": "Update segment",
+      "command": "segment update",
+      "summary": "Change an allocation segment",
+      "capability": "manageCostAllocation",
+      "label": "Manage cost allocation",
+      "writes": true,
+      "arguments": [
+        "cost_center",
+        "name",
+        "product",
+        "segment_id",
+        "split_method",
+        "split_targets",
+        "team_id"
+      ]
+    },
+    {
+      "name": "list_allocation_rules",
+      "title": "List allocation rules",
+      "command": "allocation-rule list",
+      "summary": "List allocation rules in the order they apply",
+      "capability": "viewCostAllocation",
+      "label": "View cost allocation",
+      "arguments": [
+        "allocation_rule_id",
+        "limit",
+        "page",
+        "workspace_id"
+      ],
+      "shortRow": [
+        "name",
+        "id",
+        "priority",
+        "isEnabled",
+        "segmentName",
+        "filter",
+        "costCenter",
+        "segmentId"
+      ]
+    },
+    {
+      "name": "create_allocation_rule",
+      "title": "Create allocation rule",
+      "command": "allocation-rule create",
+      "summary": "Create an allocation rule",
+      "capability": "manageCostAllocation",
+      "label": "Manage cost allocation",
+      "writes": true,
+      "arguments": [
+        "filter",
+        "is_enabled",
+        "name",
+        "priority",
+        "segment_id",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "update_allocation_rule",
+      "title": "Update allocation rule",
+      "command": "allocation-rule update",
+      "summary": "Change an allocation rule",
+      "capability": "manageCostAllocation",
+      "label": "Manage cost allocation",
+      "writes": true,
+      "arguments": [
+        "allocation_rule_id",
+        "filter",
+        "is_enabled",
+        "name",
+        "priority",
+        "segment_id"
+      ]
+    },
+    {
+      "name": "preview_allocation_rule",
+      "title": "Preview allocation rule",
+      "command": "allocation-rule preview",
+      "summary": "Show what an unsaved allocation rule would move",
+      "capability": "viewCostAllocation",
+      "label": "View cost allocation",
+      "arguments": [
+        "allocation_rule_id",
+        "end_date",
+        "filter",
+        "priority",
+        "segment_id",
+        "start_date",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "list_lookup_tables",
+      "title": "List lookup tables",
+      "command": "lookup-table list",
+      "summary": "List a workspace's lookup tables",
+      "capability": "viewCostAllocation",
+      "label": "View cost allocation",
+      "arguments": [
+        "limit",
+        "lookup_table_id",
+        "page",
+        "workspace_id"
+      ],
+      "shortRow": [
+        "name",
+        "id",
+        "keyField",
+        "keyTagKey",
+        "entryCount",
+        "filter",
+        "columns"
+      ]
+    },
+    {
+      "name": "get_allocation_coverage",
+      "title": "Get allocation coverage",
+      "command": "allocation get-coverage",
+      "summary": "Show how much cost the allocation rules claim",
+      "capability": "viewCostAllocation",
+      "label": "View cost allocation",
+      "arguments": [
+        "cost_basis",
+        "end_date",
+        "start_date",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "trace_cost_line",
+      "title": "Trace cost line",
+      "command": "allocation trace-cost-line",
+      "summary": "Trace one cost line through tags and rules",
+      "capability": "viewCostAllocation",
+      "label": "View cost allocation",
+      "arguments": [
+        "billing_account_id",
+        "candidate_rule_filter",
+        "candidate_rule_priority",
+        "candidate_rule_segment_id",
+        "charge_category",
+        "charge_date",
+        "cluster",
+        "draft_virtual_tag_id",
+        "namespace",
+        "provider",
+        "region",
+        "resource_group",
+        "service_category",
+        "service_name",
+        "sub_account_id",
+        "tags",
+        "usage_unit",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "list_virtual_tags",
+      "title": "List virtual tags",
+      "command": "virtual-tag list",
+      "summary": "List a workspace's virtual tags",
+      "capability": "viewTags",
+      "label": "View tags",
+      "arguments": [
+        "limit",
+        "page",
+        "virtual_tag_id",
+        "workspace_id"
+      ],
+      "shortRow": [
+        "key",
+        "id",
+        "description",
+        "providerTagKeys",
+        "defaultValue"
+      ]
+    },
+    {
+      "name": "preview_virtual_tag",
+      "title": "Preview virtual tag",
+      "command": "virtual-tag preview",
+      "summary": "Group cost by a virtual tag before saving it",
+      "capability": "manageTags",
+      "label": "Manage tags",
+      "arguments": [
+        "end_date",
+        "key",
+        "provider_tag_keys",
+        "rules",
+        "start_date",
+        "value_mappings",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "create_virtual_tag",
+      "title": "Create virtual tag",
+      "command": "virtual-tag create",
+      "summary": "Create a virtual tag",
+      "capability": "manageTags",
+      "label": "Manage tags",
+      "writes": true,
+      "arguments": [
+        "default_value",
+        "description",
+        "key",
+        "provider_tag_keys",
+        "rules",
+        "value_mappings",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "update_virtual_tag",
+      "title": "Update virtual tag",
+      "command": "virtual-tag update",
+      "summary": "Change a virtual tag",
+      "capability": "manageTags",
+      "label": "Manage tags",
+      "writes": true,
+      "arguments": [
+        "add_rules",
+        "default_value",
+        "description",
+        "key",
+        "provider_tag_keys",
+        "virtual_tag_id"
+      ]
+    },
+    {
+      "name": "list_tag_keys",
+      "title": "List tag keys",
+      "command": "tag-key list",
+      "summary": "List the tag keys on the organization's costs",
+      "capability": "viewOrganization",
+      "label": "View organization",
+      "organization": true,
+      "arguments": [
+        "limit",
+        "page"
+      ]
+    },
+    {
+      "name": "get_tag_policy",
+      "title": "Get tag policy",
+      "command": "workspace get-tag-policy",
+      "summary": "Show the tags a workspace's cost must carry",
+      "capability": "viewTags",
+      "label": "View tags",
+      "arguments": [
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "list_business_metrics",
+      "title": "List business metrics",
+      "command": "business-metric list",
+      "summary": "List a workspace's business metrics",
+      "capability": "viewCostReports",
+      "label": "View cost reports",
+      "arguments": [
+        "business_metric_id",
+        "limit",
+        "page",
+        "workspace_id"
+      ],
+      "shortRow": [
+        "name",
+        "id",
+        "unit",
+        "granularity",
+        "labelColumns",
+        "rollUp",
+        "gapFill",
+        "source"
+      ]
+    },
+    {
+      "name": "list_business_metric_values",
+      "title": "List business metric values",
+      "command": "business-metric list-values",
+      "summary": "List a business metric's values",
+      "capability": "viewCostReports",
+      "label": "View cost reports",
+      "arguments": [
+        "business_metric_id",
+        "end_date",
+        "granularity",
+        "limit",
+        "page",
+        "start_date"
+      ]
+    },
+    {
+      "name": "create_business_metric",
+      "title": "Create business metric",
+      "command": "business-metric create",
+      "summary": "Create a business metric",
+      "capability": "manageBusinessMetrics",
+      "label": "Manage business metrics",
+      "writes": true,
+      "arguments": [
+        "gap_fill",
+        "granularity",
+        "label_columns",
+        "name",
+        "roll_up",
+        "unit",
+        "workspace_id"
+      ]
+    },
+    {
+      "name": "update_business_metric",
+      "title": "Update business metric",
+      "command": "business-metric update",
+      "summary": "Change a business metric",
+      "capability": "manageBusinessMetrics",
+      "label": "Manage business metrics",
+      "writes": true,
+      "arguments": [
+        "business_metric_id",
+        "gap_fill",
+        "name",
+        "roll_up",
+        "unit"
+      ]
+    },
+    {
+      "name": "import_business_metric_values",
+      "title": "Import business metric values",
+      "command": "business-metric import-values",
+      "summary": "Store a business metric's values",
+      "capability": "manageBusinessMetrics",
+      "label": "Manage business metrics",
+      "writes": true,
+      "arguments": [
+        "business_metric_id",
+        "values"
+      ]
+    },
+    {
+      "name": "list_connections",
+      "title": "List connections",
+      "command": "connection list",
+      "summary": "List the cloud and source connections",
+      "capability": "viewConnections",
+      "label": "View connections",
+      "arguments": [
+        "connection_id",
+        "limit",
+        "page"
+      ],
+      "shortRow": [
+        "name",
+        "id",
+        "provider",
+        "status",
+        "lastSyncStatus",
+        "lastSyncAt",
+        "accountId",
+        "lastSyncFailureReason",
+        "lastSyncErrorMessage",
+        "notCollectingReason",
+        "isSample"
+      ]
+    },
+    {
+      "name": "list_collection_status",
+      "title": "List collection status",
+      "command": "connection list-collection-status",
+      "summary": "Show how fresh each connection's cost is",
+      "capability": "viewConnections",
+      "label": "View connections",
+      "organization": true,
+      "arguments": [
+        "connection_id",
+        "limit",
+        "page"
+      ],
+      "shortRow": [
+        "connectionName",
+        "connectionId",
+        "provider",
+        "status",
+        "dataThroughDate",
+        "cadence",
+        "isLate",
+        "daysOverdue",
+        "nextDelivery",
+        "lastSyncStatus",
+        "lastSyncFailureReason",
+        "lastImportedAt",
+        "isAwaitingFirstImport",
+        "notCollectingReason",
+        "period"
+      ]
+    },
+    {
+      "name": "list_cost_adjustments",
+      "title": "List cost adjustments",
+      "command": "cost-adjustment list",
+      "summary": "List the organization's own discounts and markups",
+      "capability": "viewConnections",
+      "label": "View connections",
+      "organization": true,
+      "arguments": [
+        "limit",
+        "page"
+      ]
+    },
+    {
+      "name": "list_teams",
+      "title": "List teams",
+      "command": "team list",
+      "summary": "List the organization's teams",
+      "capability": "viewUsers",
+      "label": "View users",
+      "organization": true,
+      "arguments": [
+        "limit",
+        "page"
+      ]
+    },
+    {
+      "name": "get_plan_usage",
+      "title": "Get plan usage",
+      "command": "plan usage",
+      "summary": "Show the plan, its limits and what is used",
+      "capability": "viewOrganization",
+      "label": "View organization",
+      "organization": true,
+      "arguments": []
+    },
+    {
+      "name": "search_docs",
+      "title": "Search Costnative docs",
+      "command": "docs search",
+      "summary": "Search Costnative's documentation",
+      "arguments": [
+        "language",
+        "limit",
+        "search"
+      ]
+    },
+    {
+      "name": "get_doc_page",
+      "title": "Read a Costnative docs page",
+      "command": "docs read",
+      "summary": "Read a page of Costnative's documentation",
+      "arguments": [
+        "url"
+      ]
+    },
+    {
+      "name": "get_skill",
+      "title": "Read an agent skill",
+      "command": "skill read",
+      "summary": "Read a Costnative agent skill",
+      "arguments": [
+        "file",
+        "skill"
+      ]
+    }
+  ]
+}

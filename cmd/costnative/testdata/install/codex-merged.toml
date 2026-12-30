@@ -1,0 +1,9 @@
+model = "gpt-5"
+
+[mcp_servers.github]
+command = "gh-mcp"
+
+[mcp_servers.costnative]
+command = "/opt/costnative/bin/costnative"
+args = ["mcp", "serve"]
+env_vars = ["COSTNATIVE_API_TOKEN"]

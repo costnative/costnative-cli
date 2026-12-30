@@ -1,0 +1,2677 @@
+{
+  "tools": {
+    "create_allocation_rule": "costnative.AllocationRule",
+    "create_budget": "costnative.Budget",
+    "create_business_metric": "costnative.BusinessMetric",
+    "create_cost_alert": "costnative.CostAlert",
+    "create_cost_report": "costnative.CostReport",
+    "create_dashboard": "costnative.Dashboard",
+    "create_dashboard_widget": "costnative.DashboardWidget",
+    "create_folder": "costnative.Folder",
+    "create_note": "costnative.Note",
+    "create_report_schedule": "costnative.ReportSchedule",
+    "create_saved_filter": "costnative.SavedFilter",
+    "create_segment": "costnative.Segment",
+    "create_virtual_tag": "costnative.VirtualTag",
+    "get_allocation_coverage": "costnative.AllocationCoverage",
+    "get_bigquery_job": "costnative.BigQueryJobDetail",
+    "get_budget_grid": "costnative.BudgetGrid",
+    "get_calculation_data": "costnative.CalculationData",
+    "get_commitment_coverage": "costnative.CommitmentCoverage",
+    "get_cost_change": "costnative.CostChange",
+    "get_cost_change_tree": "server.CostChangeTreeResult",
+    "get_cost_forecast": "costnative.CostForecast",
+    "get_cost_report_data": "server.CostReportResult",
+    "get_cost_report_sql": "costnative.CostReportSQL",
+    "get_cost_summary": "costnative.CostSummary",
+    "get_dashboard_widget_data": "server.CostReportResult",
+    "get_doc_page": "docs.Page",
+    "get_kubernetes_efficiency": "costnative.KubernetesEfficiency",
+    "get_plan_usage": "server.PlanUsage",
+    "get_savings_finding_remediation": "costnative.SavingsFindingRemediation",
+    "get_skill": "server.GetSkillResult",
+    "get_tag_policy": "costnative.TagPolicy",
+    "get_workspace_context": "server.WorkspaceContext",
+    "import_business_metric_values": "costnative.BusinessMetricImport",
+    "list_allocation_rules": "server.Page[costnative.AllocationRule]",
+    "list_anomalies": "server.Page[costnative.Anomaly]",
+    "list_bigquery_jobs": "server.BigQueryJobs",
+    "list_billed_resources": "server.BilledResources",
+    "list_budgets": "server.Page[costnative.Budget]",
+    "list_business_metric_values": "server.Page[costnative.BusinessMetricValue]",
+    "list_business_metrics": "server.Page[costnative.BusinessMetric]",
+    "list_calculations": "server.Page[costnative.Calculation]",
+    "list_change_events": "server.Page[costnative.ChangeEvent]",
+    "list_collection_status": "server.Page[server.ConnectionCollection]",
+    "list_commitments": "server.CommitmentPage",
+    "list_connections": "server.Page[costnative.Connection]",
+    "list_cost_adjustments": "server.Page[costnative.CostAdjustment]",
+    "list_cost_alert_firings": "server.Page[costnative.CostAlertFiring]",
+    "list_cost_alerts": "server.Page[costnative.CostAlert]",
+    "list_cost_estimates": "server.Page[costnative.CostEstimate]",
+    "list_cost_report_recorded_months": "server.CostReportRecordedMonths",
+    "list_cost_reports": "server.Page[server.LinkedCostReport]",
+    "list_dashboards": "server.Page[server.LinkedDashboard]",
+    "list_dimension_values": "server.DimensionValues",
+    "list_lookup_tables": "server.LookupTables",
+    "list_notes": "server.Page[costnative.Note]",
+    "list_notification_channels": "server.Page[server.NotificationChannel]",
+    "list_report_schedule_runs": "server.Page[server.ReportScheduleRunItem]",
+    "list_report_schedules": "server.Page[costnative.ReportSchedule]",
+    "list_saved_filters": "server.Page[costnative.SavedFilter]",
+    "list_savings_findings": "server.Page[costnative.SavingsFinding]",
+    "list_segments": "server.Page[costnative.Segment]",
+    "list_tag_keys": "server.Page[costnative.TagKey]",
+    "list_teams": "server.Page[server.TeamSummary]",
+    "list_virtual_tags": "server.Page[costnative.VirtualTag]",
+    "list_workspaces": "server.Page[costnative.Workspace]",
+    "mark_cost_alert_firing_expected": "costnative.CostAlertFiringMarkedExpected",
+    "preview_allocation_rule": "costnative.AllocationRulePreview",
+    "preview_cost_alert": "costnative.CostAlertPreview",
+    "preview_cost_report": "server.CostReportResult",
+    "preview_report_schedule": "costnative.ReportSchedulePreview",
+    "preview_virtual_tag": "costnative.VirtualTagPreview",
+    "query_costs": "server.CostsResult",
+    "search_docs": "server.SearchDocsResult",
+    "search_saved_objects": "server.SearchResult",
+    "send_cost_alert_test": "server.Changed",
+    "send_report_schedule": "server.ReportScheduleSent",
+    "set_savings_finding_status": "costnative.SavingsFinding",
+    "set_team_default_dashboard": "costnative.TeamWorkspaceAccess",
+    "suggest_group_by": "server.GroupBySuggestions",
+    "trace_cost_line": "costnative.CostLineTrace",
+    "update_allocation_rule": "costnative.AllocationRule",
+    "update_anomaly": "costnative.Anomaly",
+    "update_budget": "costnative.Budget",
+    "update_business_metric": "costnative.BusinessMetric",
+    "update_cost_alert": "costnative.CostAlert",
+    "update_cost_report": "costnative.CostReport",
+    "update_dashboard": "costnative.Dashboard",
+    "update_dashboard_widget": "costnative.DashboardWidget",
+    "update_folder": "costnative.Folder",
+    "update_note": "costnative.Note",
+    "update_report_schedule": "costnative.ReportSchedule",
+    "update_saved_filter": "costnative.SavedFilter",
+    "update_savings_finding": "costnative.SavingsFinding",
+    "update_segment": "costnative.Segment",
+    "update_virtual_tag": "costnative.VirtualTag"
+  },
+  "types": {
+    "costnative.AIUsageMetricQuery": {
+      "filters": "",
+      "groupBy": "",
+      "metric": ""
+    },
+    "costnative.AWSMetricDimension": {
+      "name": "",
+      "value": ""
+    },
+    "costnative.AWSMetricFilter": {
+      "key": "",
+      "operator": "",
+      "value": ""
+    },
+    "costnative.AWSMetricQuery": {
+      "accountId": "",
+      "dimensions": "costnative.AWSMetricDimension",
+      "filters": "costnative.AWSMetricFilter",
+      "function": "",
+      "groupBy": "",
+      "metric": "",
+      "namespace": "",
+      "region": "",
+      "schemaKeys": "",
+      "stat": "",
+      "type": ""
+    },
+    "costnative.AllocationCoverage": {
+      "costBasis": "",
+      "currencies": "costnative.AllocationCoverageCurrency",
+      "endDate": "",
+      "historyStartDate": "",
+      "startDate": "",
+      "workspaceId": ""
+    },
+    "costnative.AllocationCoverageCurrency": {
+      "coveragePercent": "",
+      "currency": "",
+      "directCost": "",
+      "pools": "costnative.AllocationCoveragePool",
+      "recordCount": "",
+      "segments": "costnative.AllocationCoverageSegment",
+      "sharedCost": "",
+      "totalCost": "",
+      "unallocatedCost": "",
+      "unallocatedRecordCount": "",
+      "undistributedSharedCost": ""
+    },
+    "costnative.AllocationCoverageGroup": {
+      "cost": "",
+      "isBeyondCap": "",
+      "values": ""
+    },
+    "costnative.AllocationCoveragePool": {
+      "cost": "",
+      "distributedCost": "",
+      "method": "",
+      "recordCount": "",
+      "roundingCost": "",
+      "segmentId": "",
+      "segmentName": "",
+      "shares": "costnative.AllocationCoverageShare",
+      "undistributed": "costnative.AllocationCoverageUndistributed"
+    },
+    "costnative.AllocationCoverageSegment": {
+      "allocatedCost": "",
+      "costCenter": "",
+      "directCost": "",
+      "product": "",
+      "recordCount": "",
+      "segmentId": "",
+      "segmentName": "",
+      "sharedCost": ""
+    },
+    "costnative.AllocationCoverageShare": {
+      "cost": "",
+      "percent": "",
+      "segmentId": ""
+    },
+    "costnative.AllocationCoverageUndistributed": {
+      "beyondCapCost": "",
+      "beyondCapGroupCount": "",
+      "beyondCapUsagePercent": "",
+      "emptyJoinValueCost": "",
+      "noUsageCost": "",
+      "noUsageGroups": "costnative.AllocationCoverageGroup",
+      "unmappedLabelsCost": "",
+      "unmeasuredCost": "",
+      "unmeasuredGroups": "costnative.AllocationCoverageGroup"
+    },
+    "costnative.AllocationRule": {
+      "costCenter": "",
+      "createdAt": "",
+      "filter": "",
+      "id": "",
+      "isEnabled": "",
+      "isSegmentShared": "",
+      "name": "",
+      "priority": "",
+      "segmentId": "",
+      "segmentName": "",
+      "updatedAt": "",
+      "workspaceId": ""
+    },
+    "costnative.AllocationRulePreview": {
+      "costBasis": "",
+      "currencies": "costnative.AllocationRulePreviewCurrency",
+      "endDate": "",
+      "historyStartDate": "",
+      "startDate": ""
+    },
+    "costnative.AllocationRulePreviewClaim": {
+      "allocationRuleId": "",
+      "allocationRuleName": "",
+      "cost": ""
+    },
+    "costnative.AllocationRulePreviewCurrency": {
+      "coverageAfterPercent": "",
+      "coverageBeforePercent": "",
+      "currency": "",
+      "earlierClaims": "costnative.AllocationRulePreviewClaim",
+      "matchedCost": "",
+      "movedCost": "",
+      "movedRecordCount": "",
+      "segmentChanges": "costnative.AllocationRulePreviewSegmentChange"
+    },
+    "costnative.AllocationRulePreviewSegmentChange": {
+      "allocatedCostAfter": "",
+      "allocatedCostBefore": "",
+      "change": "",
+      "costCenter": "",
+      "product": "",
+      "segmentId": "",
+      "segmentName": ""
+    },
+    "costnative.AmplitudeMetricQuery": {
+      "event": "",
+      "groupBy": "",
+      "measure": "",
+      "rollingDays": "",
+      "type": ""
+    },
+    "costnative.Anomaly": {
+      "acknowledgedAt": "",
+      "actualCost": "",
+      "anomalyDate": "",
+      "attributedResourceId": "",
+      "attributedSku": "",
+      "connectionId": "",
+      "currency": "",
+      "description": "",
+      "detectedAt": "",
+      "deviationPercent": "",
+      "expectedCost": "",
+      "id": "",
+      "ignoreReason": "",
+      "mainPart": "costnative.AnomalyMainPart",
+      "ownerSegmentId": "",
+      "region": "",
+      "resourceContributors": "costnative.AnomalyResourceContributor",
+      "riseSplit": "costnative.CostChangeSplit",
+      "riseStartDate": "",
+      "serviceName": "",
+      "severity": "",
+      "skuContributors": "costnative.AnomalySKUContributor",
+      "status": "",
+      "statusReason": "",
+      "type": "",
+      "workspaceId": ""
+    },
+    "costnative.AnomalyMainPart": {
+      "offset": "",
+      "part": "",
+      "percent": ""
+    },
+    "costnative.AnomalyResourceContributor": {
+      "accountId": "",
+      "increase": "",
+      "resourceId": ""
+    },
+    "costnative.AnomalySKUContributor": {
+      "increase": "",
+      "sku": ""
+    },
+    "costnative.BigQueryJob": {
+      "createdAt": "",
+      "errorReason": "",
+      "isCacheHit": "",
+      "isOnReservation": "",
+      "jobId": "",
+      "labels": "",
+      "location": "",
+      "projectId": "",
+      "statementType": ""
+    },
+    "costnative.BigQueryJobDetail": {
+      "computeIntensity": "",
+      "cost": "",
+      "currency": "",
+      "durationMs": "",
+      "job": "costnative.BigQueryJob",
+      "live": "costnative.BigQueryLiveJob",
+      "slotHours": "",
+      "tebibytesBilled": ""
+    },
+    "costnative.BigQueryJobPageMeta": {
+      "currency": "",
+      "endDate": "",
+      "failedOrStopped": "costnative.BigQueryJobTotal",
+      "groupBy": "",
+      "historyStartDate": "",
+      "isTruncated": "",
+      "projects": "costnative.BigQueryJobProject",
+      "startDate": "",
+      "total": "costnative.BigQueryJobTotal",
+      "unconverted": "costnative.CurrencyAmount",
+      "unmatchedCost": "",
+      "workspaceId": ""
+    },
+    "costnative.BigQueryJobProject": {
+      "collectedAt": "",
+      "detail": "",
+      "location": "",
+      "outcome": "",
+      "projectId": ""
+    },
+    "costnative.BigQueryJobRow": {
+      "computeIntensity": "",
+      "cost": "",
+      "durationMs": "",
+      "job": "costnative.BigQueryJob",
+      "jobCount": "",
+      "jobWithoutCostCount": "",
+      "labelValue": "",
+      "slotHours": "",
+      "tebibytesBilled": ""
+    },
+    "costnative.BigQueryJobStageUsage": {
+      "name": "",
+      "recordsRead": "",
+      "recordsWritten": "",
+      "shuffleBytes": "",
+      "slotMs": ""
+    },
+    "costnative.BigQueryJobTotal": {
+      "cost": "",
+      "jobCount": "",
+      "jobWithoutCostCount": ""
+    },
+    "costnative.BigQueryLiveJob": {
+      "hasOtherTables": "",
+      "outcome": "",
+      "stages": "costnative.BigQueryJobStageUsage",
+      "statement": "",
+      "tables": "costnative.BigQueryTableReference"
+    },
+    "costnative.BigQueryTableMetricQuery": {
+      "aggregation": "",
+      "dateColumn": "",
+      "labelColumns": "",
+      "table": "",
+      "valueColumn": ""
+    },
+    "costnative.BigQueryTableReference": {
+      "dataset": "",
+      "projectId": "",
+      "table": ""
+    },
+    "costnative.BilledResource": {
+      "accountId": "",
+      "accountName": "",
+      "cost": "",
+      "currency": "",
+      "filterQuery": "",
+      "firstBilledDate": "",
+      "isPossiblyOlder": "",
+      "isTagCompliant": "",
+      "lastBilledDate": "",
+      "ownerName": "",
+      "ownerSegmentId": "",
+      "ownerSegmentName": "",
+      "provider": "",
+      "region": "",
+      "resourceId": "",
+      "resourceName": "",
+      "savingsFindings": "costnative.BilledResourceSavingsFinding",
+      "serviceName": ""
+    },
+    "costnative.BilledResourcePageMeta": {
+      "costBasis": "",
+      "endDate": "",
+      "historyStartDate": "",
+      "includeCredits": "",
+      "includeRefunds": "",
+      "includeTax": "",
+      "startDate": "",
+      "workspaceId": ""
+    },
+    "costnative.BilledResourceSavingsFinding": {
+      "currency": "",
+      "estimatedMonthlySaving": "",
+      "savingsFindingId": "",
+      "status": "",
+      "title": ""
+    },
+    "costnative.BilledThroughConnection": {
+      "billedThroughDate": "",
+      "connectionId": "",
+      "connectionName": "",
+      "provider": ""
+    },
+    "costnative.Budget": {
+      "alerts": "costnative.BudgetAlert",
+      "amount": "",
+      "budgetedToDate": "",
+      "costBasis": "",
+      "costReportId": "",
+      "createdAt": "",
+      "currency": "",
+      "currentPeriod": "costnative.BudgetPeriod",
+      "currentSpend": "",
+      "historyStartDate": "",
+      "id": "",
+      "intervalCount": "",
+      "intervalUnit": "",
+      "isOpenEnded": "",
+      "lines": "costnative.BudgetLine",
+      "measure": "",
+      "messageNote": "",
+      "name": "",
+      "notifyUserId": "",
+      "periods": "costnative.BudgetPeriod",
+      "projectedSpend": "",
+      "providersWithoutCostBasis": "costnative.ProviderUnstatedCost",
+      "segmentId": "",
+      "sendWeeklySummary": "",
+      "spendAvailability": "",
+      "splitBy": "costnative.ReportGrouping",
+      "startDate": "",
+      "status": "",
+      "unconverted": "costnative.CurrencyAmount",
+      "updatedAt": "",
+      "usageUnit": "",
+      "usedPercent": "",
+      "versions": "costnative.BudgetVersion",
+      "workspaceId": ""
+    },
+    "costnative.BudgetAlert": {
+      "basis": "",
+      "channelIds": "",
+      "firedAt": "",
+      "hasFired": "",
+      "thresholdPercent": ""
+    },
+    "costnative.BudgetGrid": {
+      "budgetId": "",
+      "budgetName": "",
+      "budgetVersionId": "",
+      "currency": "",
+      "periods": "costnative.BudgetGridPeriod",
+      "rows": "costnative.BudgetGridRow"
+    },
+    "costnative.BudgetGridCell": {
+      "actualCost": "",
+      "budgetAmount": "",
+      "forecastCost": "",
+      "forecastLowerBound": "",
+      "forecastUpperBound": "",
+      "spendAvailability": "",
+      "variance": ""
+    },
+    "costnative.BudgetGridPeriod": {
+      "endDate": "",
+      "startDate": ""
+    },
+    "costnative.BudgetGridRow": {
+      "cells": "costnative.BudgetGridCell",
+      "teamId": "",
+      "type": "",
+      "value": ""
+    },
+    "costnative.BudgetLine": {
+      "amount": "",
+      "amounts": "costnative.BudgetLineAmount",
+      "channelIds": "",
+      "teamId": "",
+      "value": ""
+    },
+    "costnative.BudgetLineAmount": {
+      "amount": "",
+      "startDate": ""
+    },
+    "costnative.BudgetPeriod": {
+      "amount": "",
+      "endDate": "",
+      "startDate": ""
+    },
+    "costnative.BudgetVersion": {
+      "createdAt": "",
+      "id": "",
+      "isActive": "",
+      "name": ""
+    },
+    "costnative.BudgetWidget": {
+      "budgetId": "",
+      "display": ""
+    },
+    "costnative.BusinessMetric": {
+      "createdAt": "",
+      "gapFill": "",
+      "granularity": "",
+      "id": "",
+      "labelColumns": "",
+      "name": "",
+      "rollUp": "",
+      "source": "costnative.BusinessMetricSource",
+      "unit": "",
+      "updatedAt": "",
+      "workspaceId": ""
+    },
+    "costnative.BusinessMetricImport": {
+      "createdCount": "",
+      "unchangedCount": "",
+      "updatedCount": ""
+    },
+    "costnative.BusinessMetricSource": {
+      "completeThroughDate": "",
+      "connectionId": "",
+      "connectionName": "",
+      "lastAttemptAt": "",
+      "lastErrorCode": "",
+      "lastErrorMessage": "",
+      "lastSucceededAt": "",
+      "provider": "",
+      "query": "costnative.BusinessMetricSourceQuery",
+      "readFromDate": "",
+      "status": "",
+      "type": ""
+    },
+    "costnative.BusinessMetricSourceQuery": {
+      "aiUsage": "costnative.AIUsageMetricQuery",
+      "amplitude": "costnative.AmplitudeMetricQuery",
+      "aws": "costnative.AWSMetricQuery",
+      "bigQueryTable": "costnative.BigQueryTableMetricQuery",
+      "clickHouseCloud": "costnative.ClickHouseCloudMetricQuery",
+      "cursor": "costnative.CursorMetricQuery",
+      "datadog": "costnative.DatadogMetricQuery",
+      "gcp": "costnative.GCPMetricQuery",
+      "gitHub": "costnative.GitHubMetricQuery",
+      "googleSheets": "costnative.GoogleSheetsMetricQuery",
+      "langfuse": "costnative.LangfuseMetricQuery",
+      "liteLlm": "costnative.LiteLlmMetricQuery",
+      "metronome": "costnative.MetronomeMetricQuery",
+      "parquetFiles": "costnative.ParquetFilesMetricQuery",
+      "snowflake": "costnative.SnowflakeMetricQuery",
+      "tsuga": "costnative.TsugaMetricQuery"
+    },
+    "costnative.BusinessMetricValue": {
+      "amount": "",
+      "date": "",
+      "hour": "",
+      "labels": ""
+    },
+    "costnative.CSVColumnMapping": {
+      "columns": "",
+      "dateFormat": "",
+      "decimalSeparator": "",
+      "delimiter": "",
+      "encoding": "",
+      "isPeriodEndInclusive": "",
+      "tags": "",
+      "values": ""
+    },
+    "costnative.Calculation": {
+      "createdAt": "",
+      "description": "",
+      "display": "",
+      "formula": "",
+      "id": "",
+      "inputs": "costnative.CalculationInput",
+      "name": "",
+      "scale": "",
+      "updatedAt": "",
+      "workspaceId": ""
+    },
+    "costnative.CalculationData": {
+      "breakdown": "costnative.ReportFormulaGroup",
+      "calculationId": "",
+      "calculationName": "",
+      "comparedThroughDate": "",
+      "comparedTotal": "",
+      "display": "",
+      "endDate": "",
+      "errorMessage": "",
+      "granularity": "",
+      "historyStartDate": "",
+      "previousTotal": "",
+      "scale": "",
+      "series": "costnative.ReportFormulaPoint",
+      "startDate": "",
+      "total": "",
+      "unit": ""
+    },
+    "costnative.CalculationInput": {
+      "filter": "",
+      "letter": "",
+      "measure": ""
+    },
+    "costnative.ChangeEvent": {
+      "connectionId": "",
+      "id": "",
+      "label": "",
+      "occurredAt": "",
+      "subject": "",
+      "type": "",
+      "url": ""
+    },
+    "costnative.ClickHouseCloudMetricQuery": {
+      "endpointId": ""
+    },
+    "costnative.CollectionMonth": {
+      "amounts": "costnative.CurrencyAmount",
+      "isImported": "",
+      "isImporting": "",
+      "isOnRequest": "",
+      "lastImportedAt": "",
+      "month": "",
+      "providerTotal": "costnative.ProviderTotal",
+      "recordCount": "",
+      "restatement": "costnative.Restatement",
+      "settlements": "costnative.MonthSettlement"
+    },
+    "costnative.Commitment": {
+      "accountId": "",
+      "connectionId": "",
+      "connectionName": "",
+      "currency": "",
+      "daysUntilExpiry": "",
+      "description": "",
+      "endsAt": "",
+      "fullTermCost": "",
+      "hourlyCommitment": "",
+      "id": "",
+      "lastReadAt": "",
+      "paymentOption": "",
+      "provider": "",
+      "providerStatus": "",
+      "region": "",
+      "remainingAmount": "",
+      "serviceName": "",
+      "startsAt": "",
+      "status": "",
+      "termYears": "",
+      "type": "",
+      "unusedCost": "",
+      "utilizationEndDate": "",
+      "utilizationPercent": "",
+      "utilizationStartDate": ""
+    },
+    "costnative.CommitmentCoverage": {
+      "currency": "",
+      "endDate": "",
+      "granularity": "",
+      "groupBy": "",
+      "historyStartDate": "",
+      "omittedGroupCount": "",
+      "series": "costnative.CommitmentFigures",
+      "startDate": "",
+      "totals": "costnative.CommitmentFigures",
+      "unconverted": "costnative.CurrencyAmount",
+      "workspaceId": ""
+    },
+    "costnative.CommitmentFigures": {
+      "actualCost": "",
+      "coveragePercent": "",
+      "coveredOnDemandCost": "",
+      "date": "",
+      "effectiveSavingsRatePercent": "",
+      "eligibleOnDemandCost": "",
+      "group": "costnative.CommitmentGroup",
+      "provider": "",
+      "unusedCost": "",
+      "usedCommitmentCost": "",
+      "utilizationPercent": ""
+    },
+    "costnative.CommitmentGroup": {
+      "name": "",
+      "value": ""
+    },
+    "costnative.CommitmentPageMeta": {
+      "unreadConnections": "costnative.UnreadCommitmentConnection"
+    },
+    "costnative.Connection": {
+      "accountId": "",
+      "authenticationMethod": "",
+      "category": "",
+      "collectHourly": "",
+      "createdAt": "",
+      "credentialCheckedAt": "",
+      "credentialStatus": "",
+      "customProvider": "costnative.CustomProviderSetup",
+      "description": "",
+      "id": "",
+      "isAutomaticSyncEnabled": "",
+      "isSample": "",
+      "lastSyncAt": "",
+      "lastSyncErrorMessage": "",
+      "lastSyncFailureReason": "",
+      "lastSyncStatus": "",
+      "name": "",
+      "nextSyncAt": "",
+      "notCollectingReason": "",
+      "provider": "",
+      "repeatsConnectedBill": "",
+      "settings": "",
+      "status": "",
+      "syncIntervalMinutes": "",
+      "updatedAt": ""
+    },
+    "costnative.ConnectionCost": {
+      "connectionId": "",
+      "connectionName": "",
+      "cost": "",
+      "currency": "",
+      "provider": ""
+    },
+    "costnative.CostAdjustment": {
+      "accountIds": "",
+      "connectionId": "",
+      "createdAt": "",
+      "endDate": "",
+      "id": "",
+      "name": "",
+      "percent": "",
+      "priority": "",
+      "provider": "",
+      "serviceNames": "",
+      "startDate": "",
+      "updatedAt": ""
+    },
+    "costnative.CostAlert": {
+      "archivedAt": "",
+      "blocks": "costnative.CostAlertMessageBlock",
+      "channelIds": "",
+      "condition": "costnative.CostAlertCondition",
+      "connectionIds": "",
+      "consecutiveDays": "",
+      "costBasis": "",
+      "createdAt": "",
+      "currency": "",
+      "evaluationIntervalMinutes": "",
+      "filter": "",
+      "groupBy": "costnative.ReportGrouping",
+      "id": "",
+      "includeUnsettledDays": "",
+      "isArchived": "",
+      "isEnabled": "",
+      "isRestricted": "",
+      "lastEvaluatedAt": "",
+      "messageNote": "",
+      "minAmount": "",
+      "minSpend": "",
+      "name": "",
+      "newValueDays": "",
+      "notEvaluatedReason": "",
+      "notifyOnRecovery": "",
+      "notifyUserId": "",
+      "resumesAt": "",
+      "savedFilterId": "",
+      "severity": "",
+      "status": "",
+      "threshold": "costnative.CostAlertThreshold",
+      "type": "",
+      "unitCost": "costnative.CostAlertUnitCost",
+      "updatedAt": "",
+      "workspaceId": ""
+    },
+    "costnative.CostAlertCondition": {
+      "comparisonFilter": "",
+      "comparisonMode": "",
+      "daysOfWeek": "",
+      "direction": "",
+      "measure": "",
+      "periodToDate": "",
+      "rollingDays": "",
+      "shiftDays": "",
+      "usageUnit": ""
+    },
+    "costnative.CostAlertFiring": {
+      "acknowledgedAt": "",
+      "acknowledgedByUserId": "",
+      "actualValue": "",
+      "affectedConnectionIds": "",
+      "comparisonValue": "",
+      "condition": "costnative.CostAlertFiringCondition",
+      "currency": "",
+      "expectedUntilDate": "",
+      "firedAt": "",
+      "groupValue": "",
+      "id": "",
+      "isMessageHeldBack": "",
+      "isStillArriving": "",
+      "measuredThroughDate": "",
+      "resolvedAt": "",
+      "scale": "",
+      "status": "",
+      "threshold": "costnative.CostAlertThreshold",
+      "type": "",
+      "unit": ""
+    },
+    "costnative.CostAlertFiringCondition": {
+      "measure": ""
+    },
+    "costnative.CostAlertFiringMarkedExpected": {
+      "costReports": "costnative.NoteCostReport",
+      "firing": "costnative.CostAlertFiring",
+      "noteId": ""
+    },
+    "costnative.CostAlertMessageBlock": {
+      "direction": "",
+      "groupBy": "costnative.ReportGrouping",
+      "layout": "",
+      "limit": "",
+      "minAmount": "",
+      "minPercent": "",
+      "type": ""
+    },
+    "costnative.CostAlertPreview": {
+      "currency": "",
+      "days": "costnative.CostAlertPreviewDay",
+      "endDate": "",
+      "firedDayCount": "",
+      "groups": "costnative.CostAlertPreviewGroup",
+      "hasGroupsLeftOut": "",
+      "message": "costnative.CostAlertPreviewMessage",
+      "notificationCount": "",
+      "providersWithoutCostBasis": "costnative.ProviderUnstatedCost",
+      "startDate": ""
+    },
+    "costnative.CostAlertPreviewDay": {
+      "actualValue": "",
+      "comparisonValue": "",
+      "date": "",
+      "groups": "costnative.CostAlertPreviewGroupDay",
+      "isBreached": "",
+      "isNotified": "",
+      "isSuppressed": ""
+    },
+    "costnative.CostAlertPreviewGroup": {
+      "name": "",
+      "value": ""
+    },
+    "costnative.CostAlertPreviewGroupDay": {
+      "actualValue": "",
+      "comparisonValue": "",
+      "firstUsedDate": "",
+      "isBreached": "",
+      "isNotified": "",
+      "value": ""
+    },
+    "costnative.CostAlertPreviewMessage": {
+      "channelType": "",
+      "date": "",
+      "language": "",
+      "lines": "",
+      "linkLabel": "",
+      "reportUrl": "",
+      "subject": ""
+    },
+    "costnative.CostAlertThreshold": {
+      "amount": "",
+      "percent": "",
+      "percentagePoints": ""
+    },
+    "costnative.CostAlertUnitCost": {
+      "businessMetricId": "",
+      "labelFilter": "costnative.UnitCostLabelCondition",
+      "scale": ""
+    },
+    "costnative.CostChange": {
+      "costBasis": "",
+      "currencies": "costnative.CostChangeCurrency",
+      "endDate": "",
+      "groupBy": "",
+      "includeCredits": "",
+      "includeRefunds": "",
+      "includeTax": "",
+      "month": "",
+      "previousEndDate": "",
+      "previousStartDate": "",
+      "startDate": "",
+      "workspaceId": ""
+    },
+    "costnative.CostChangeComponent": {
+      "change": "",
+      "cost": "",
+      "costStartDate": "",
+      "previousCost": "",
+      "runRate": "costnative.CostRunRate",
+      "split": "costnative.CostChangeSplit",
+      "type": "",
+      "value": ""
+    },
+    "costnative.CostChangeCurrency": {
+      "change": "",
+      "components": "costnative.CostChangeComponent",
+      "cost": "",
+      "currency": "",
+      "otherChange": "",
+      "otherComponentCount": "",
+      "otherSplit": "costnative.CostChangeSplit",
+      "previousCost": "",
+      "split": "costnative.CostChangeSplit"
+    },
+    "costnative.CostChangeSplit": {
+      "mixChange": "",
+      "rateChange": "",
+      "unsplitChange": "",
+      "usageChange": ""
+    },
+    "costnative.CostChangeTree": {
+      "costBasis": "",
+      "currency": "",
+      "endDate": "",
+      "groupBy": "costnative.ReportGrouping",
+      "historyStartDate": "",
+      "includeCredits": "",
+      "includeRefunds": "",
+      "includeTax": "",
+      "isTruncated": "",
+      "nodes": "costnative.CostChangeTreeNode",
+      "previousEndDate": "",
+      "previousStartDate": "",
+      "providersWithoutCostBasis": "costnative.ProviderUnstatedCost",
+      "startDate": "",
+      "unconverted": "costnative.CurrencyAmount",
+      "workspaceId": ""
+    },
+    "costnative.CostChangeTreeNode": {
+      "change": "",
+      "changePercent": "",
+      "cost": "",
+      "depth": "",
+      "direction": "",
+      "path": "costnative.CostChangeTreeStep",
+      "previousCost": ""
+    },
+    "costnative.CostChangeTreeStep": {
+      "dimension": "",
+      "name": "",
+      "value": ""
+    },
+    "costnative.CostDataMeta": {
+      "commitmentDiscountPlacement": "",
+      "connectionsBilledByMonth": "costnative.BilledThroughConnection",
+      "connectionsWithoutHours": "",
+      "costBasis": "",
+      "countOf": "costnative.ReportGrouping",
+      "currency": "",
+      "currencyConversion": "costnative.CurrencyConversionSummary",
+      "dataThroughDate": "",
+      "dataVersion": "",
+      "dateRange": "",
+      "endDate": "",
+      "granularity": "",
+      "groupBy": "costnative.ReportGrouping",
+      "hasCostAdjustments": "",
+      "hasSampleData": "",
+      "historyStartDate": "",
+      "idleCapacitySpread": "",
+      "includeCredits": "",
+      "includeRefunds": "",
+      "includeTax": "",
+      "measure": "",
+      "providersWithoutCostBasis": "costnative.ProviderUnstatedCost",
+      "settledThroughDate": "",
+      "startDate": "",
+      "timeZone": "",
+      "totalCost": "",
+      "totalEstimatedCost": "",
+      "totalRowCount": "",
+      "workspaceId": ""
+    },
+    "costnative.CostDataPoint": {
+      "cost": "",
+      "currency": "",
+      "date": "",
+      "dimensions": "",
+      "effectiveCost": "",
+      "estimatedCost": "",
+      "hour": "",
+      "listCost": "",
+      "quantity": "",
+      "unit": ""
+    },
+    "costnative.CostDimensionValue": {
+      "cost": "",
+      "name": "",
+      "value": ""
+    },
+    "costnative.CostDimensionValuePageMeta": {
+      "costBasis": "",
+      "currency": "",
+      "dateRange": "",
+      "dimension": "",
+      "endDate": "",
+      "historyStartDate": "",
+      "includeCredits": "",
+      "includeRefunds": "",
+      "includeTax": "",
+      "startDate": "",
+      "workspaceId": ""
+    },
+    "costnative.CostEstimate": {
+      "actual": "costnative.CostEstimateActual",
+      "amountsWithheldReason": "",
+      "appliedDate": "",
+      "closedAt": "",
+      "commit": "",
+      "createdAt": "",
+      "currency": "",
+      "id": "",
+      "outcome": "",
+      "plan": "",
+      "planned": "costnative.CostEstimatePlanned",
+      "pullRequest": "",
+      "repository": "",
+      "resourceCount": "",
+      "resources": "costnative.CostEstimateResource",
+      "source": "",
+      "sourceVersion": "",
+      "status": "",
+      "tag": "costnative.CostEstimateTag",
+      "updatedAt": "",
+      "url": "",
+      "workspaceId": ""
+    },
+    "costnative.CostEstimateActual": {
+      "billingCurrency": "",
+      "exchangeRate": "",
+      "monthlyChange": "",
+      "monthlyCostAfter": "",
+      "monthlyCostBefore": "",
+      "monthlyVariance": ""
+    },
+    "costnative.CostEstimatePlanned": {
+      "monthlyChange": "",
+      "monthlyCostAfter": "",
+      "monthlyCostBefore": "",
+      "unpricedResourceCount": ""
+    },
+    "costnative.CostEstimateResource": {
+      "actualMonthlyChange": "",
+      "actualMonthlyCostAfter": "",
+      "actualMonthlyCostBefore": "",
+      "address": "",
+      "appliedResourceIds": "",
+      "change": "",
+      "match": "",
+      "monthlyChange": "",
+      "monthlyCostAfter": "",
+      "monthlyCostBefore": "",
+      "resourceIds": "",
+      "type": ""
+    },
+    "costnative.CostEstimateTag": {
+      "key": "",
+      "value": ""
+    },
+    "costnative.CostForecast": {
+      "accuracy": "costnative.ForecastAccuracy",
+      "costBasis": "",
+      "currency": "",
+      "currentMonthCost": "",
+      "currentMonthForecastCost": "",
+      "excludedDays": "costnative.ForecastExcludedDay",
+      "generatedAt": "",
+      "includeCredits": "",
+      "includeRefunds": "",
+      "includeTax": "",
+      "isAvailable": "",
+      "method": "",
+      "modelFitPercent": "",
+      "months": "costnative.ForecastMonth",
+      "providersWithoutCostBasis": "costnative.ProviderUnstatedCost",
+      "unconverted": "costnative.CurrencyAmount",
+      "workspaceId": ""
+    },
+    "costnative.CostLineTrace": {
+      "allocation": "costnative.TracedAllocation",
+      "draft": "costnative.TracedVirtualTag",
+      "isClaimedByCandidate": "",
+      "lookups": "costnative.TracedLookupColumn",
+      "virtualTags": "costnative.TracedVirtualTag"
+    },
+    "costnative.CostReport": {
+      "calculations": "costnative.CostReportCalculation",
+      "chartAxis": "",
+      "chartType": "",
+      "chartValues": "",
+      "createdAt": "",
+      "dateRange": "",
+      "endDate": "",
+      "filter": "",
+      "folderId": "",
+      "granularity": "",
+      "groupBy": "costnative.ReportGrouping",
+      "id": "",
+      "isBuiltIn": "",
+      "isRestricted": "",
+      "name": "",
+      "savedFilterId": "",
+      "settings": "costnative.CostReportSettings",
+      "startDate": "",
+      "updatedAt": "",
+      "workspaceId": ""
+    },
+    "costnative.CostReportCalculation": {
+      "calculationId": "",
+      "isOnChart": ""
+    },
+    "costnative.CostReportComparison": {
+      "endDate": "",
+      "mode": "",
+      "startDate": ""
+    },
+    "costnative.CostReportRecordedMonth": {
+      "breakdown": "costnative.RecordedMonthRow",
+      "connectionsReadAgain": "costnative.RecordedMonthConnectionReadAgain",
+      "conversionNotes": "",
+      "currency": "",
+      "laterChanges": "costnative.RecordedMonthLaterChanges",
+      "measure": "",
+      "month": "",
+      "recordedAt": "",
+      "totalCost": "",
+      "totalQuantity": "",
+      "unconverted": "costnative.CurrencyAmount"
+    },
+    "costnative.CostReportRecordedMonthSummary": {
+      "currency": "",
+      "measure": "",
+      "month": "",
+      "recordedAt": "",
+      "totalCost": "",
+      "totalQuantity": ""
+    },
+    "costnative.CostReportSQL": {
+      "dialect": "",
+      "sql": "",
+      "unsupported": "costnative.CostReportSQLUnsupported"
+    },
+    "costnative.CostReportSQLUnsupported": {
+      "reason": "",
+      "setting": ""
+    },
+    "costnative.CostReportSeries": {
+      "budgetId": "",
+      "businessMetricId": "",
+      "costBasis": "",
+      "filter": "",
+      "labelFilter": "costnative.UnitCostLabelCondition",
+      "letter": "",
+      "measure": "",
+      "shiftBins": "",
+      "type": ""
+    },
+    "costnative.CostReportSettings": {
+      "changePointsIgnoreWeekends": "",
+      "comparison": "costnative.CostReportComparison",
+      "costBasis": "",
+      "countOf": "costnative.ReportGrouping",
+      "forecastByGroup": "",
+      "formula": "",
+      "includeCredits": "",
+      "includeRefunds": "",
+      "includeTax": "",
+      "measure": "",
+      "series": "costnative.CostReportSeries",
+      "sharedCostDisplay": "",
+      "showChangePoints": "",
+      "showEstimates": "",
+      "showForecast": "",
+      "unitCost": "costnative.CostReportUnitCost"
+    },
+    "costnative.CostReportUnitCost": {
+      "businessMetricId": "",
+      "labelFilter": "costnative.UnitCostLabelCondition",
+      "method": "",
+      "name": "",
+      "scale": "",
+      "targetMax": "",
+      "targetMin": ""
+    },
+    "costnative.CostReportWidget": {
+      "costReportId": "",
+      "display": "",
+      "options": "costnative.WidgetOptions"
+    },
+    "costnative.CostRunRate": {
+      "lowerBound": "",
+      "method": "",
+      "observedDays": "",
+      "periodDays": "",
+      "projectedPeriodCost": "",
+      "upperBound": ""
+    },
+    "costnative.CostSummary": {
+      "change": "",
+      "changePercent": "",
+      "commitmentDiscountPlacement": "",
+      "comparedCost": "",
+      "comparedThroughDate": "",
+      "connections": "costnative.ConnectionCost",
+      "connectionsBilledByMonth": "costnative.BilledThroughConnection",
+      "costBasis": "",
+      "currency": "",
+      "currencyConversion": "costnative.CurrencyConversionSummary",
+      "dataThroughDate": "",
+      "dateRange": "",
+      "endDate": "",
+      "hasCostAdjustments": "",
+      "hasSampleData": "",
+      "historyStartDate": "",
+      "idleCapacitySpread": "",
+      "includeCredits": "",
+      "includeRefunds": "",
+      "includeTax": "",
+      "previousCost": "",
+      "previousEndDate": "",
+      "previousStartDate": "",
+      "providersWithoutCostBasis": "costnative.ProviderUnstatedCost",
+      "settledThroughDate": "",
+      "startDate": "",
+      "timeZone": "",
+      "topServices": "costnative.ServiceCost",
+      "totalCost": "",
+      "totalEffectiveCost": "",
+      "totalEstimatedCost": "",
+      "totalListCost": "",
+      "workspaceId": ""
+    },
+    "costnative.CurrencyAmount": {
+      "amount": "",
+      "currency": ""
+    },
+    "costnative.CurrencyConversion": {
+      "convertedAmount": "",
+      "description": "",
+      "method": "",
+      "source": "",
+      "sourceAmount": "",
+      "sourceCurrency": ""
+    },
+    "costnative.CurrencyConversionSummary": {
+      "conversions": "costnative.CurrencyConversion",
+      "totalsByCurrency": "costnative.CurrencyAmount",
+      "unconverted": "costnative.CurrencyAmount"
+    },
+    "costnative.CursorMetricQuery": {
+      "filters": "",
+      "groupBy": "",
+      "metric": ""
+    },
+    "costnative.CustomProviderSetup": {
+      "columnMapping": "costnative.CSVColumnMapping",
+      "hetznerCustomerNumber": "",
+      "uploadFormat": ""
+    },
+    "costnative.Dashboard": {
+      "comparisonMode": "",
+      "costBasis": "",
+      "createdAt": "",
+      "dateRange": "",
+      "description": "",
+      "endDate": "",
+      "filter": "",
+      "folderId": "",
+      "granularity": "",
+      "groupBy": "costnative.ReportGrouping",
+      "id": "",
+      "isRestricted": "",
+      "name": "",
+      "ownerUserId": "",
+      "savedFilterId": "",
+      "startDate": "",
+      "tags": "",
+      "updatedAt": "",
+      "widgets": "costnative.DashboardWidget",
+      "workspaceId": ""
+    },
+    "costnative.DashboardWidget": {
+      "budget": "costnative.BudgetWidget",
+      "costReport": "costnative.CostReportWidget",
+      "dashboardId": "",
+      "id": "",
+      "position": "costnative.WidgetPosition",
+      "savingsView": "costnative.SavingsViewWidget",
+      "text": "costnative.TextWidget",
+      "title": "",
+      "type": "",
+      "unavailableReason": "",
+      "workspaceId": ""
+    },
+    "costnative.DatadogMetricQuery": {
+      "aggregation": "",
+      "groupBy": "",
+      "measure": "",
+      "query": "",
+      "search": "",
+      "type": ""
+    },
+    "costnative.Folder": {
+      "costReportCount": "",
+      "createdAt": "",
+      "dashboardCount": "",
+      "id": "",
+      "isRestricted": "",
+      "name": "",
+      "parentFolderId": "",
+      "savedFilterId": "",
+      "updatedAt": "",
+      "workspaceId": ""
+    },
+    "costnative.ForecastAccuracy": {
+      "averageErrorPercent": "",
+      "comparedMonthCount": "",
+      "months": "costnative.ForecastAccuracyMonth"
+    },
+    "costnative.ForecastAccuracyMonth": {
+      "actualCost": "",
+      "differencePercent": "",
+      "forecastCost": "",
+      "month": ""
+    },
+    "costnative.ForecastExcludedDay": {
+      "amount": "",
+      "date": ""
+    },
+    "costnative.ForecastMonth": {
+      "forecastCost": "",
+      "lowerBound": "",
+      "month": "",
+      "upperBound": ""
+    },
+    "costnative.GCPMetricQuery": {
+      "aligner": "",
+      "filter": "",
+      "groupBy": "",
+      "projectId": "",
+      "query": "",
+      "reducer": "",
+      "type": ""
+    },
+    "costnative.GitHubMetricQuery": {
+      "filters": "",
+      "groupBy": "",
+      "metric": ""
+    },
+    "costnative.GoogleSheetsMetricQuery": {
+      "dateColumn": "",
+      "labelColumns": "",
+      "sheet": "",
+      "spreadsheetId": "",
+      "valueColumn": ""
+    },
+    "costnative.KubernetesEfficiency": {
+      "costBasis": "",
+      "currency": "",
+      "endDate": "",
+      "groupBy": "",
+      "historyStartDate": "",
+      "isTruncated": "",
+      "rows": "costnative.KubernetesEfficiencyRow",
+      "startDate": "",
+      "total": "costnative.KubernetesEfficiencyTotal",
+      "unconverted": "costnative.CurrencyAmount",
+      "workspaceId": ""
+    },
+    "costnative.KubernetesEfficiencyRow": {
+      "cluster": "",
+      "cost": "",
+      "cpu": "costnative.ResourceEfficiency",
+      "idleCost": "",
+      "label": "",
+      "memory": "costnative.ResourceEfficiency",
+      "namespace": "",
+      "nodePool": "",
+      "region": "",
+      "unusedCost": "",
+      "workload": ""
+    },
+    "costnative.KubernetesEfficiencyTotal": {
+      "cost": "",
+      "cpu": "costnative.ResourceEfficiency",
+      "idleCost": "",
+      "memory": "costnative.ResourceEfficiency",
+      "unusedCost": ""
+    },
+    "costnative.KubernetesRequestQuantity": {
+      "current": "",
+      "recommended": ""
+    },
+    "costnative.KubernetesRequests": {
+      "cluster": "",
+      "container": "",
+      "cpuRequest": "costnative.KubernetesRequestQuantity",
+      "memoryRequest": "costnative.KubernetesRequestQuantity",
+      "name": "",
+      "namespace": "",
+      "type": ""
+    },
+    "costnative.LangfuseMetricQuery": {
+      "feature": "",
+      "measure": "",
+      "tagPrefix": ""
+    },
+    "costnative.LiteLlmMetricQuery": {
+      "filters": "",
+      "groupBy": "",
+      "metric": ""
+    },
+    "costnative.LookupTable": {
+      "columns": "costnative.LookupTableColumn",
+      "createdAt": "",
+      "entries": "costnative.LookupTableEntry",
+      "entryCount": "",
+      "filter": "",
+      "id": "",
+      "keyField": "",
+      "keyTagKey": "",
+      "name": "",
+      "patterns": "costnative.LookupTablePattern",
+      "updatedAt": "",
+      "workspaceId": ""
+    },
+    "costnative.LookupTableColumn": {
+      "defaultValue": "",
+      "name": "",
+      "preferTagKey": ""
+    },
+    "costnative.LookupTableEntry": {
+      "endDate": "",
+      "key": "",
+      "startDate": "",
+      "values": ""
+    },
+    "costnative.LookupTablePattern": {
+      "endDate": "",
+      "pattern": "",
+      "startDate": "",
+      "values": ""
+    },
+    "costnative.MetronomeMetricQuery": {
+      "billableMetricId": "",
+      "currency": "",
+      "groupBy": "",
+      "type": ""
+    },
+    "costnative.MissingRange": {
+      "accountCount": "",
+      "endDate": "",
+      "startDate": ""
+    },
+    "costnative.MonthSettlement": {
+      "billedCost": "",
+      "currency": "",
+      "difference": "",
+      "estimatedCost": ""
+    },
+    "costnative.NextDelivery": {
+      "dueDate": "",
+      "endDate": "",
+      "startDate": ""
+    },
+    "costnative.Note": {
+      "budgetId": "",
+      "category": "",
+      "context": "costnative.NoteContextEntry",
+      "costAlertId": "",
+      "costReportIds": "",
+      "createdAt": "",
+      "createdByUserId": "",
+      "endDate": "",
+      "expectedCostAlertId": "",
+      "filter": "",
+      "id": "",
+      "isResolved": "",
+      "isWholeWorkspace": "",
+      "occurredAt": "",
+      "resolvedAt": "",
+      "resolvedByUserId": "",
+      "source": "",
+      "sourceName": "",
+      "startDate": "",
+      "tags": "",
+      "text": "",
+      "thresholdBasis": "",
+      "thresholdPercent": "",
+      "updatedAt": "",
+      "url": "",
+      "workspaceId": ""
+    },
+    "costnative.NoteContextEntry": {
+      "key": "",
+      "value": ""
+    },
+    "costnative.NoteCostReport": {
+      "costReportId": "",
+      "costReportName": ""
+    },
+    "costnative.OrganizationPlan": {
+      "collectionPauseMessage": "",
+      "collectionPauseReason": "",
+      "currency": "",
+      "currentPeriodEndDate": "",
+      "currentPeriodStartDate": "",
+      "features": "",
+      "historyDays": "",
+      "isCollectionPaused": "",
+      "maxAllocationRules": "",
+      "maxBackfillMonths": "",
+      "maxBytesPerMonth": "",
+      "maxConnections": "",
+      "maxRecordsPerMonth": "",
+      "overriddenLimits": "",
+      "planCode": "",
+      "planName": "",
+      "plans": "costnative.Plan",
+      "spendCeiling": "",
+      "spendPlanCode": "",
+      "status": ""
+    },
+    "costnative.ParquetFilesMetricQuery": {
+      "aggregation": "",
+      "dateColumn": "",
+      "labelColumns": "",
+      "path": "",
+      "valueColumn": ""
+    },
+    "costnative.Plan": {
+      "code": "",
+      "currency": "",
+      "features": "",
+      "historyDays": "",
+      "isSelfServe": "",
+      "maxAllocationRules": "",
+      "maxConnections": "",
+      "name": "",
+      "prices": "costnative.PlanPrice",
+      "spendCeiling": ""
+    },
+    "costnative.PlanPrice": {
+      "amount": "",
+      "currency": "",
+      "interval": ""
+    },
+    "costnative.ProviderTotal": {
+      "comparedAt": "",
+      "currency": "",
+      "difference": "",
+      "providerAmount": "",
+      "reason": "",
+      "status": "",
+      "tolerance": "",
+      "trackedAmount": ""
+    },
+    "costnative.ProviderUnstatedCost": {
+      "cost": "",
+      "provider": ""
+    },
+    "costnative.RecordedMonthConnectionReadAgain": {
+      "connectionId": "",
+      "connectionName": "",
+      "readAgainThroughDate": ""
+    },
+    "costnative.RecordedMonthLaterChanges": {
+      "isDefinitionChanged": "",
+      "restatements": "costnative.RecordedMonthRestatement",
+      "ruleChanges": "costnative.RecordedMonthRuleChange"
+    },
+    "costnative.RecordedMonthRestatement": {
+      "connectionId": "",
+      "connectionName": "",
+      "restatedAt": ""
+    },
+    "costnative.RecordedMonthRow": {
+      "cost": "",
+      "currency": "",
+      "isOther": "",
+      "quantity": "",
+      "unit": "",
+      "values": ""
+    },
+    "costnative.RecordedMonthRuleChange": {
+      "changedAt": "",
+      "id": "",
+      "isDeleted": "",
+      "name": "",
+      "type": ""
+    },
+    "costnative.ReportBreakdownItem": {
+      "changePercent": "",
+      "comparedCost": "",
+      "comparedQuantity": "",
+      "cost": "",
+      "currency": "",
+      "estimatedCost": "",
+      "isOther": "",
+      "percent": "",
+      "previousCost": "",
+      "previousQuantity": "",
+      "quantity": "",
+      "sharedCost": "",
+      "unit": "",
+      "unitPrice": "",
+      "values": ""
+    },
+    "costnative.ReportCalculationFigure": {
+      "breakdown": "costnative.ReportFormulaGroup",
+      "calculationId": "",
+      "calculationName": "",
+      "comparedThroughDate": "",
+      "comparedTotal": "",
+      "display": "",
+      "errorMessage": "",
+      "isOnChart": "",
+      "previousTotal": "",
+      "scale": "",
+      "series": "costnative.ReportFormulaPoint",
+      "total": "",
+      "unit": ""
+    },
+    "costnative.ReportChangePoint": {
+      "after": "",
+      "before": "",
+      "changePercent": "",
+      "date": "",
+      "hour": ""
+    },
+    "costnative.ReportComparison": {
+      "endDate": "",
+      "mode": "",
+      "series": "costnative.ReportComparisonPoint",
+      "startDate": ""
+    },
+    "costnative.ReportComparisonPoint": {
+      "date": "",
+      "hour": "",
+      "previousCost": "",
+      "previousDate": "",
+      "previousHour": "",
+      "previousQuantity": ""
+    },
+    "costnative.ReportForecast": {
+      "series": "costnative.ReportForecastPoint",
+      "total": "costnative.ReportForecastTotal"
+    },
+    "costnative.ReportForecastPoint": {
+      "date": "",
+      "forecastCost": "",
+      "lowerBound": "",
+      "upperBound": ""
+    },
+    "costnative.ReportForecastTotal": {
+      "excludedDays": "costnative.ForecastExcludedDay",
+      "forecastCost": "",
+      "lowerBound": "",
+      "upperBound": ""
+    },
+    "costnative.ReportFormulaGroup": {
+      "currency": "",
+      "isOther": "",
+      "total": "",
+      "unit": "",
+      "values": ""
+    },
+    "costnative.ReportFormulaLine": {
+      "currency": "",
+      "isOther": "",
+      "series": "costnative.ReportFormulaPoint",
+      "unit": "",
+      "values": ""
+    },
+    "costnative.ReportFormulaPoint": {
+      "date": "",
+      "hour": "",
+      "value": ""
+    },
+    "costnative.ReportFormulaResult": {
+      "breakdown": "costnative.ReportFormulaGroup",
+      "errorMessage": "",
+      "formula": "",
+      "groupSeries": "costnative.ReportFormulaLine",
+      "series": "costnative.ReportFormulaPoint",
+      "total": "",
+      "unit": ""
+    },
+    "costnative.ReportGroup": {
+      "cost": "",
+      "currency": "",
+      "estimatedCost": "",
+      "isOther": "",
+      "quantity": "",
+      "unit": "",
+      "values": ""
+    },
+    "costnative.ReportGroupForecast": {
+      "series": "costnative.ReportForecastPoint",
+      "values": ""
+    },
+    "costnative.ReportGrouping": {
+      "dimension": "",
+      "key": ""
+    },
+    "costnative.ReportMonthEndForecast": {
+      "groups": "costnative.ReportMonthEndGroup",
+      "monthEndDate": ""
+    },
+    "costnative.ReportMonthEndGroup": {
+      "forecastCost": "",
+      "lowerBound": "",
+      "upperBound": "",
+      "values": ""
+    },
+    "costnative.ReportSchedule": {
+      "blocks": "costnative.ReportScheduleBlock",
+      "channelIds": "",
+      "costReportId": "",
+      "createdAt": "",
+      "dashboardId": "",
+      "dayOfMonth": "",
+      "dayOfWeek": "",
+      "deliveryHour": "",
+      "frequency": "",
+      "id": "",
+      "isEnabled": "",
+      "lastSentAt": "",
+      "name": "",
+      "nextScheduledAt": "",
+      "sendRequestedAt": "",
+      "timeZone": "",
+      "updatedAt": "",
+      "weekOfMonth": "",
+      "workspaceId": ""
+    },
+    "costnative.ReportScheduleBlock": {
+      "direction": "",
+      "groupBy": "costnative.ReportGrouping",
+      "layout": "",
+      "limit": "",
+      "minAmount": "",
+      "minPercent": "",
+      "savingsViewId": "",
+      "text": "",
+      "type": ""
+    },
+    "costnative.ReportScheduleDelivery": {
+      "attemptCount": "",
+      "channelId": "",
+      "channelName": "",
+      "createdAt": "",
+      "deliveredAt": "",
+      "maxAttempts": "",
+      "nextAttemptAt": "",
+      "status": ""
+    },
+    "costnative.ReportSchedulePreview": {
+      "blocks": "costnative.ReportSchedulePreviewBlock",
+      "channelType": "",
+      "figures": "costnative.ReportSchedulePreviewFigures",
+      "isLinkOnly": "",
+      "language": "",
+      "subject": ""
+    },
+    "costnative.ReportSchedulePreviewBlock": {
+      "text": "",
+      "title": "",
+      "type": ""
+    },
+    "costnative.ReportSchedulePreviewFigures": {
+      "change": "",
+      "dataThroughText": "",
+      "period": "",
+      "total": ""
+    },
+    "costnative.ReportSeriesFigure": {
+      "letter": "",
+      "series": "costnative.ReportFormulaPoint",
+      "shiftBins": "",
+      "total": "",
+      "type": "",
+      "unit": ""
+    },
+    "costnative.ReportSeriesPoint": {
+      "date": "",
+      "groups": "costnative.ReportGroup",
+      "hour": ""
+    },
+    "costnative.ReportSummary": {
+      "changePercent": "",
+      "comparedCost": "",
+      "comparedQuantity": "",
+      "comparedThroughDate": "",
+      "countOf": "costnative.ReportGrouping",
+      "currency": "",
+      "currencyConversion": "costnative.CurrencyConversionSummary",
+      "measure": "",
+      "previousComparedThroughDate": "",
+      "previousCost": "",
+      "previousQuantity": "",
+      "totalCost": "",
+      "totalEstimatedCost": "",
+      "totalQuantity": "",
+      "totalsByUnit": "costnative.UnitQuantity"
+    },
+    "costnative.ReportUnitCost": {
+      "businessMetricId": "",
+      "businessMetricName": "",
+      "currency": "",
+      "method": "",
+      "metricChangePercent": "",
+      "name": "",
+      "scale": "",
+      "series": "costnative.ReportUnitCostPoint",
+      "targetMax": "",
+      "targetMin": "",
+      "targetStatus": "",
+      "total": "",
+      "unit": ""
+    },
+    "costnative.ReportUnitCostPoint": {
+      "date": "",
+      "hour": "",
+      "metricAmount": "",
+      "value": ""
+    },
+    "costnative.ResourceEfficiency": {
+      "peak": "",
+      "peakPercent": "",
+      "requested": "",
+      "used": "",
+      "usedPercent": ""
+    },
+    "costnative.Restatement": {
+      "lastImportedAt": "",
+      "recordCount": ""
+    },
+    "costnative.SavedFilter": {
+      "createdAt": "",
+      "filter": "",
+      "filterQuery": "",
+      "id": "",
+      "name": "",
+      "updatedAt": "",
+      "workspaceId": ""
+    },
+    "costnative.SavingsFinding": {
+      "acceptedAt": "",
+      "accountId": "",
+      "confidence": "",
+      "createdAt": "",
+      "currency": "",
+      "declineReason": "",
+      "declinedAt": "",
+      "effort": "",
+      "estimateBasis": "",
+      "estimatedMonthlySaving": "",
+      "evidence": "",
+      "filterQuery": "",
+      "id": "",
+      "implementedAt": "",
+      "implementedDate": "",
+      "lastMeasurement": "costnative.SavingsMeasurement",
+      "lastSeenAt": "",
+      "ownerName": "",
+      "ownerSegmentId": "",
+      "ownerSegmentName": "",
+      "recommendationType": "",
+      "region": "",
+      "resourceId": "",
+      "risk": "",
+      "savingsDeclineRuleId": "",
+      "source": "",
+      "status": "",
+      "title": "",
+      "type": "",
+      "updatedAt": "",
+      "verifiedAt": "",
+      "verifiedMonthlySaving": "",
+      "workspaceId": ""
+    },
+    "costnative.SavingsFindingRemediation": {
+      "family": "",
+      "kubernetesRequests": "costnative.KubernetesRequests",
+      "lastSeenAt": "",
+      "savingsFindingId": "",
+      "steps": "costnative.SavingsFindingRemediationStep",
+      "undoSteps": "costnative.SavingsFindingRemediationStep"
+    },
+    "costnative.SavingsFindingRemediationStep": {
+      "action": "",
+      "text": "",
+      "type": "",
+      "url": ""
+    },
+    "costnative.SavingsMeasurement": {
+      "filterQuery": "",
+      "measuredAt": "",
+      "monthlySaving": "",
+      "outcome": ""
+    },
+    "costnative.SavingsViewWidget": {
+      "display": "",
+      "savingsViewId": ""
+    },
+    "costnative.Segment": {
+      "anomalyChannelIds": "",
+      "costCenter": "",
+      "createdAt": "",
+      "id": "",
+      "isShared": "",
+      "name": "",
+      "product": "",
+      "split": "costnative.SegmentSplit",
+      "teamId": "",
+      "teamName": "",
+      "updatedAt": "",
+      "workspaceId": ""
+    },
+    "costnative.SegmentSplit": {
+      "businessMetricId": "",
+      "isMeasuredUsageOnly": "",
+      "joinKeys": "costnative.SegmentSplitJoinKey",
+      "labelColumn": "",
+      "labelPattern": "",
+      "method": "",
+      "targets": "costnative.SegmentSplitTarget"
+    },
+    "costnative.SegmentSplitJoinKey": {
+      "field": "",
+      "labelColumn": "",
+      "tagKey": ""
+    },
+    "costnative.SegmentSplitTarget": {
+      "matchPattern": "",
+      "matchValues": "",
+      "percent": "",
+      "segmentId": ""
+    },
+    "costnative.ServiceCost": {
+      "cost": "",
+      "currency": "",
+      "percent": "",
+      "serviceName": ""
+    },
+    "costnative.SnowflakeMetricQuery": {
+      "aggregation": "",
+      "dateColumn": "",
+      "labelColumns": "",
+      "table": "",
+      "valueColumn": ""
+    },
+    "costnative.TagKey": {
+      "createdAt": "",
+      "id": "",
+      "isRestricted": "",
+      "key": "",
+      "lastSeenAt": "",
+      "providers": "",
+      "visibility": ""
+    },
+    "costnative.TagPolicy": {
+      "costReportId": "",
+      "rules": "costnative.TagPolicyRule",
+      "updatedAt": ""
+    },
+    "costnative.TagPolicyAllowedValues": {
+      "tagKey": "",
+      "values": ""
+    },
+    "costnative.TagPolicyRule": {
+      "accountIds": "",
+      "allowedTagValues": "costnative.TagPolicyAllowedValues",
+      "provider": "",
+      "requiredTagKeys": ""
+    },
+    "costnative.TeamReportDefaults": {
+      "costBasis": "",
+      "savedFilterId": ""
+    },
+    "costnative.TeamWorkspaceAccess": {
+      "accessLevel": "",
+      "defaultDashboardId": "",
+      "reportDefaults": "costnative.TeamReportDefaults",
+      "workspaceId": "",
+      "workspaceName": ""
+    },
+    "costnative.TextWidget": {
+      "content": ""
+    },
+    "costnative.TracedAllocation": {
+      "allocationRuleId": "",
+      "allocationRuleName": "",
+      "isSegmentShared": "",
+      "metricPool": "costnative.TracedMetricPool",
+      "segmentId": "",
+      "segmentName": ""
+    },
+    "costnative.TracedLookupColumn": {
+      "column": "",
+      "endDate": "",
+      "entryKey": "",
+      "lookupTableId": "",
+      "lookupTableName": "",
+      "source": "",
+      "startDate": "",
+      "value": ""
+    },
+    "costnative.TracedMetricPool": {
+      "groupValues": "",
+      "shares": "costnative.TracedMetricShare",
+      "undistributedReason": "",
+      "unmappedLabelsPercent": "",
+      "unmeasuredPercent": "",
+      "weighedDate": ""
+    },
+    "costnative.TracedMetricShare": {
+      "percent": "",
+      "segmentId": ""
+    },
+    "costnative.TracedVirtualTag": {
+      "isValueMapped": "",
+      "key": "",
+      "ruleIndex": "",
+      "source": "",
+      "tagKey": "",
+      "value": "",
+      "virtualTagId": ""
+    },
+    "costnative.TsugaMetricQuery": {
+      "aggregate": "",
+      "field": "",
+      "filter": "",
+      "groupBy": "",
+      "label": "",
+      "percentile": "",
+      "signal": "",
+      "timeAggregate": ""
+    },
+    "costnative.UnitCostLabelCondition": {
+      "key": "",
+      "values": ""
+    },
+    "costnative.UnitQuantity": {
+      "quantity": "",
+      "unit": ""
+    },
+    "costnative.UnreadCommitmentConnection": {
+      "connectionId": "",
+      "connectionName": "",
+      "detail": "",
+      "provider": ""
+    },
+    "costnative.Usage": {
+      "activeUserCount": "",
+      "averageTrackedSpend": "",
+      "collectedBytes": "",
+      "collectedRecordCount": "",
+      "computedAt": "",
+      "connectionCount": "",
+      "currency": "",
+      "history": "costnative.UsageHistoryEntry",
+      "isSpendComplete": "",
+      "month": "",
+      "spendPlanCode": "",
+      "trackedSpend": "",
+      "unconvertedCurrencies": ""
+    },
+    "costnative.UsageHistoryEntry": {
+      "collectedBytes": "",
+      "collectedRecordCount": "",
+      "month": "",
+      "trackedSpend": ""
+    },
+    "costnative.VirtualTag": {
+      "createdAt": "",
+      "defaultValue": "",
+      "description": "",
+      "id": "",
+      "key": "",
+      "ownerUserId": "",
+      "providerTagKeys": "",
+      "rules": "costnative.VirtualTagRule",
+      "updatedAt": "",
+      "valueMappings": "costnative.VirtualTagValueMapping",
+      "workspaceId": ""
+    },
+    "costnative.VirtualTagPreview": {
+      "currency": "",
+      "currencyConversion": "costnative.CurrencyConversionSummary",
+      "endDate": "",
+      "historyStartDate": "",
+      "otherCost": "",
+      "rules": "costnative.VirtualTagRuleOverlap",
+      "rulesCurrency": "",
+      "startDate": "",
+      "totalCost": "",
+      "values": "costnative.VirtualTagPreviewValue"
+    },
+    "costnative.VirtualTagPreviewValue": {
+      "cost": "",
+      "currency": "",
+      "value": ""
+    },
+    "costnative.VirtualTagRule": {
+      "filter": "",
+      "value": ""
+    },
+    "costnative.VirtualTagRuleClaim": {
+      "cost": "",
+      "ruleIndex": ""
+    },
+    "costnative.VirtualTagRuleOverlap": {
+      "claimedCost": "",
+      "earlierClaims": "costnative.VirtualTagRuleClaim",
+      "matchedCost": "",
+      "ruleIndex": ""
+    },
+    "costnative.VirtualTagValueMapping": {
+      "spellings": "",
+      "value": ""
+    },
+    "costnative.WidgetChangesOptions": {
+      "direction": "",
+      "groupBy": "costnative.ReportGrouping",
+      "layout": "",
+      "limit": "",
+      "minAmount": "",
+      "minPercent": ""
+    },
+    "costnative.WidgetChartOptions": {
+      "limit": "",
+      "showLegend": ""
+    },
+    "costnative.WidgetKPIOptions": {
+      "calculationId": "",
+      "figure": ""
+    },
+    "costnative.WidgetOptions": {
+      "changes": "costnative.WidgetChangesOptions",
+      "chart": "costnative.WidgetChartOptions",
+      "kpi": "costnative.WidgetKPIOptions",
+      "palette": "",
+      "range": "costnative.WidgetRange",
+      "table": "costnative.WidgetTableOptions",
+      "useDashboardGrouping": ""
+    },
+    "costnative.WidgetPosition": {
+      "height": "",
+      "width": "",
+      "x": "",
+      "y": ""
+    },
+    "costnative.WidgetRange": {
+      "comparisonMode": "",
+      "dateRange": "",
+      "endDate": "",
+      "granularity": "",
+      "startDate": ""
+    },
+    "costnative.WidgetTableOptions": {
+      "decimals": "",
+      "hideEmptyRows": "",
+      "limit": "",
+      "showChange": "",
+      "showChangePercent": "",
+      "showPreviousCost": "",
+      "sort": "",
+      "sortDirection": "",
+      "view": ""
+    },
+    "costnative.Workspace": {
+      "anomaliesExcludeCommitmentFees": "",
+      "anomaliesExcludeMarketplace": "",
+      "anomalyChannelIds": "",
+      "anomalyNotificationThreshold": "",
+      "assistantTerms": "",
+      "commitmentExpiryChannelIds": "",
+      "commitmentExpiryNoticeDays": "",
+      "connectionCount": "",
+      "conversionMethod": "",
+      "createdAt": "",
+      "currency": "",
+      "defaultDashboardId": "",
+      "id": "",
+      "idleCapacitySpread": "",
+      "isAnomalyNotificationEnabled": "",
+      "isCollectionEnabled": "",
+      "isCurrencyConversionEnabled": "",
+      "name": "",
+      "recordDay": "",
+      "reportDefaults": "costnative.WorkspaceReportDefaults",
+      "spreadCommitmentDiscounts": "",
+      "timeZone": "",
+      "updatedAt": ""
+    },
+    "costnative.WorkspaceReportDefaults": {
+      "comparisonMode": "",
+      "costBasis": "",
+      "dateRange": "",
+      "granularity": "",
+      "includeCredits": "",
+      "includeRefunds": "",
+      "includeTax": "",
+      "savedFilterId": "",
+      "sharedCostDisplay": "",
+      "showEstimates": "",
+      "showForecast": ""
+    },
+    "docs.Hit": {
+      "excerpt": "",
+      "heading": "",
+      "title": "",
+      "url": ""
+    },
+    "docs.Page": {
+      "description": "",
+      "isTruncated": "",
+      "markdown": "",
+      "sections": "docs.SectionRef",
+      "title": "",
+      "url": ""
+    },
+    "docs.SectionRef": {
+      "heading": "",
+      "url": ""
+    },
+    "server.BigQueryJobs": {
+      "data": "costnative.BigQueryJobRow",
+      "meta": "costnative.BigQueryJobPageMeta",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.BilledResources": {
+      "data": "costnative.BilledResource",
+      "meta": "costnative.BilledResourcePageMeta",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.BusinessMetric": {
+      "id": "",
+      "name": "",
+      "unit": ""
+    },
+    "server.Changed": {
+      "id": "",
+      "status": ""
+    },
+    "server.CommitmentPage": {
+      "data": "costnative.Commitment",
+      "meta": "costnative.CommitmentPageMeta",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Connection": {
+      "id": "",
+      "isSample": "",
+      "lastSyncAt": "",
+      "lastSyncFailureReason": "",
+      "lastSyncStatus": "",
+      "name": "",
+      "provider": "",
+      "status": ""
+    },
+    "server.ConnectionCollection": {
+      "amountsWithheldReason": "",
+      "cadence": "",
+      "connectionId": "",
+      "connectionName": "",
+      "dataThroughDate": "",
+      "daysOverdue": "",
+      "hasProviderTotal": "",
+      "isAwaitingFirstImport": "",
+      "isLate": "",
+      "lastImportedAt": "",
+      "lastSyncFailureReason": "",
+      "lastSyncStatus": "",
+      "missingRanges": "costnative.MissingRange",
+      "months": "costnative.CollectionMonth",
+      "nextDelivery": "costnative.NextDelivery",
+      "notCollectingReason": "",
+      "period": "",
+      "provider": "",
+      "status": ""
+    },
+    "server.CostChangeTreeResult": {
+      "costBasis": "",
+      "currency": "",
+      "endDate": "",
+      "groupBy": "costnative.ReportGrouping",
+      "historyStartDate": "",
+      "includeCredits": "",
+      "includeRefunds": "",
+      "includeTax": "",
+      "isTruncated": "",
+      "nodes": "costnative.CostChangeTreeNode",
+      "omittedNodeCount": "",
+      "previousEndDate": "",
+      "previousStartDate": "",
+      "providersWithoutCostBasis": "costnative.ProviderUnstatedCost",
+      "startDate": "",
+      "unconverted": "costnative.CurrencyAmount",
+      "workspaceId": ""
+    },
+    "server.CostReportRecordedMonths": {
+      "data": "costnative.CostReportRecordedMonthSummary",
+      "nextLimit": "",
+      "nextPage": "",
+      "recordedMonth": "costnative.CostReportRecordedMonth"
+    },
+    "server.CostReportResult": {
+      "accountNames": "",
+      "breakdown": "costnative.ReportBreakdownItem",
+      "calculations": "costnative.ReportCalculationFigure",
+      "changePoints": "costnative.ReportChangePoint",
+      "changes": "costnative.CostChangeTree",
+      "changesUnavailableReason": "",
+      "clusterNames": "",
+      "commitmentNames": "",
+      "comparison": "costnative.ReportComparison",
+      "comparisonHistoryStartDate": "",
+      "connectionNames": "",
+      "connectionsBilledByMonth": "costnative.BilledThroughConnection",
+      "connectionsWithoutHours": "",
+      "consoleUrl": "",
+      "costBasis": "",
+      "dataThroughDate": "",
+      "endDate": "",
+      "forecast": "costnative.ReportForecast",
+      "forecastGroups": "costnative.ReportGroupForecast",
+      "formula": "costnative.ReportFormulaResult",
+      "granularity": "",
+      "groupBy": "costnative.ReportGrouping",
+      "hasSampleData": "",
+      "historyStartDate": "",
+      "includeCredits": "",
+      "includeRefunds": "",
+      "includeTax": "",
+      "kpiCalculation": "costnative.ReportCalculationFigure",
+      "monthEndForecast": "costnative.ReportMonthEndForecast",
+      "omittedChangeNodeCount": "",
+      "omittedPeriodCount": "",
+      "providersWithoutCostBasis": "costnative.ProviderUnstatedCost",
+      "resourceNames": "",
+      "series": "costnative.ReportSeriesPoint",
+      "seriesFigures": "costnative.ReportSeriesFigure",
+      "seriesStartDate": "",
+      "settledThroughDate": "",
+      "sharedCostDisplay": "",
+      "startDate": "",
+      "summary": "costnative.ReportSummary",
+      "unitCost": "costnative.ReportUnitCost",
+      "workspaceId": ""
+    },
+    "server.CostsResult": {
+      "data": "costnative.CostDataPoint",
+      "meta": "costnative.CostDataMeta",
+      "nextPage": ""
+    },
+    "server.DimensionValues": {
+      "data": "costnative.CostDimensionValue",
+      "meta": "costnative.CostDimensionValuePageMeta",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.GetSkillResult": {
+      "content": "",
+      "file": "",
+      "files": "",
+      "skill": "",
+      "writes": ""
+    },
+    "server.GroupBySuggestions": {
+      "costBasis": "",
+      "month": "",
+      "suggestions": "server.GroupingSuggestion"
+    },
+    "server.GroupingSuggestion": {
+      "groupBy": "",
+      "percent": "",
+      "top": ""
+    },
+    "server.LinkedCostReport": {
+      "calculations": "costnative.CostReportCalculation",
+      "chartAxis": "",
+      "chartType": "",
+      "chartValues": "",
+      "consoleUrl": "",
+      "createdAt": "",
+      "dateRange": "",
+      "endDate": "",
+      "filter": "",
+      "folderId": "",
+      "granularity": "",
+      "groupBy": "costnative.ReportGrouping",
+      "id": "",
+      "isBuiltIn": "",
+      "isRestricted": "",
+      "name": "",
+      "savedFilterId": "",
+      "settings": "costnative.CostReportSettings",
+      "startDate": "",
+      "updatedAt": "",
+      "workspaceId": ""
+    },
+    "server.LinkedDashboard": {
+      "comparisonMode": "",
+      "consoleUrl": "",
+      "costBasis": "",
+      "createdAt": "",
+      "dateRange": "",
+      "description": "",
+      "endDate": "",
+      "filter": "",
+      "folderId": "",
+      "granularity": "",
+      "groupBy": "costnative.ReportGrouping",
+      "id": "",
+      "isRestricted": "",
+      "name": "",
+      "ownerUserId": "",
+      "savedFilterId": "",
+      "startDate": "",
+      "tags": "",
+      "updatedAt": "",
+      "widgets": "costnative.DashboardWidget",
+      "workspaceId": ""
+    },
+    "server.LookupTables": {
+      "data": "costnative.LookupTable",
+      "hasEntriesLeftOut": "",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Match": {
+      "id": "",
+      "name": "",
+      "type": ""
+    },
+    "server.Named": {
+      "id": "",
+      "name": "",
+      "status": ""
+    },
+    "server.NextCall": {
+      "tool": "",
+      "why": ""
+    },
+    "server.NotificationChannel": {
+      "id": "",
+      "isEnabled": "",
+      "isReadOnly": "",
+      "name": "",
+      "type": ""
+    },
+    "server.Page[costnative.AllocationRule]": {
+      "data": "costnative.AllocationRule",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.Anomaly]": {
+      "data": "costnative.Anomaly",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.Budget]": {
+      "data": "costnative.Budget",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.BusinessMetricValue]": {
+      "data": "costnative.BusinessMetricValue",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.BusinessMetric]": {
+      "data": "costnative.BusinessMetric",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.Calculation]": {
+      "data": "costnative.Calculation",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.ChangeEvent]": {
+      "data": "costnative.ChangeEvent",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.Connection]": {
+      "data": "costnative.Connection",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.CostAdjustment]": {
+      "data": "costnative.CostAdjustment",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.CostAlertFiring]": {
+      "data": "costnative.CostAlertFiring",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.CostAlert]": {
+      "data": "costnative.CostAlert",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.CostEstimate]": {
+      "data": "costnative.CostEstimate",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.Note]": {
+      "data": "costnative.Note",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.ReportSchedule]": {
+      "data": "costnative.ReportSchedule",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.SavedFilter]": {
+      "data": "costnative.SavedFilter",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.SavingsFinding]": {
+      "data": "costnative.SavingsFinding",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.Segment]": {
+      "data": "costnative.Segment",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.TagKey]": {
+      "data": "costnative.TagKey",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.VirtualTag]": {
+      "data": "costnative.VirtualTag",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[costnative.Workspace]": {
+      "data": "costnative.Workspace",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[server.ConnectionCollection]": {
+      "data": "server.ConnectionCollection",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[server.LinkedCostReport]": {
+      "data": "server.LinkedCostReport",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[server.LinkedDashboard]": {
+      "data": "server.LinkedDashboard",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[server.NotificationChannel]": {
+      "data": "server.NotificationChannel",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[server.ReportScheduleRunItem]": {
+      "data": "server.ReportScheduleRunItem",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.Page[server.TeamSummary]": {
+      "data": "server.TeamSummary",
+      "nextLimit": "",
+      "nextPage": ""
+    },
+    "server.PlanUsage": {
+      "plan": "costnative.OrganizationPlan",
+      "usage": "costnative.Usage"
+    },
+    "server.ReportScheduleRunItem": {
+      "deliveries": "costnative.ReportScheduleDelivery",
+      "id": "",
+      "isRequested": "",
+      "message": "costnative.ReportSchedulePreview",
+      "scheduledAt": ""
+    },
+    "server.ReportScheduleSent": {
+      "addedCount": "",
+      "reportScheduleId": "",
+      "resentCount": "",
+      "runId": "",
+      "sendRequestedAt": ""
+    },
+    "server.SearchDocsResult": {
+      "results": "docs.Hit"
+    },
+    "server.SearchResult": {
+      "hasMorePages": "",
+      "matches": "server.Match",
+      "moreCount": "",
+      "skipped": "server.Skipped"
+    },
+    "server.Section[server.BusinessMetric]": {
+      "data": "server.BusinessMetric",
+      "hasMorePages": "",
+      "moreCount": ""
+    },
+    "server.Section[server.Connection]": {
+      "data": "server.Connection",
+      "hasMorePages": "",
+      "moreCount": ""
+    },
+    "server.Section[server.Named]": {
+      "data": "server.Named",
+      "hasMorePages": "",
+      "moreCount": ""
+    },
+    "server.Skipped": {
+      "capability": "",
+      "section": ""
+    },
+    "server.TeamSummary": {
+      "id": "",
+      "isSystemTeam": "",
+      "memberCount": "",
+      "name": ""
+    },
+    "server.TokenContext": {
+      "isAgentWriteAllowed": "",
+      "type": "",
+      "writes": ""
+    },
+    "server.WorkspaceContext": {
+      "budgets": "server.Section[server.Named]",
+      "businessMetrics": "server.Section[server.BusinessMetric]",
+      "callNext": "server.NextCall",
+      "connections": "server.Section[server.Connection]",
+      "costAlerts": "server.Section[server.Named]",
+      "costBases": "",
+      "costReports": "server.Section[server.Named]",
+      "dashboards": "server.Section[server.Named]",
+      "groupByDimensions": "",
+      "measures": "",
+      "sampleData": "",
+      "segments": "server.Section[server.Named]",
+      "skipped": "server.Skipped",
+      "tagPolicy": "costnative.TagPolicy",
+      "terms": "server.WorkspaceTerms",
+      "token": "server.TokenContext",
+      "workspace": "costnative.Workspace"
+    },
+    "server.WorkspaceTerms": {
+      "note": "",
+      "text": ""
+    }
+  }
+}
