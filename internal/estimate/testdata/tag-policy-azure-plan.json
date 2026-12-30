@@ -1,0 +1,189 @@
+{
+  "format_version": "1.2",
+  "resource_changes": [
+    {
+      "address": "azurerm_managed_disk.tagged",
+      "mode": "managed",
+      "type": "azurerm_managed_disk",
+      "name": "tagged",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "create_option": "Empty",
+          "disk_access_id": null,
+          "disk_encryption_set_id": null,
+          "disk_size_gb": 128,
+          "edge_zone": null,
+          "encryption_settings": [],
+          "gallery_image_reference_id": null,
+          "hyper_v_generation": null,
+          "image_reference_id": null,
+          "location": "westeurope",
+          "name": "tagged",
+          "network_access_policy": null,
+          "on_demand_bursting_enabled": null,
+          "optimized_frequent_attach_enabled": null,
+          "os_type": null,
+          "performance_plus_enabled": null,
+          "public_network_access_enabled": null,
+          "resource_group_name": "example",
+          "secure_vm_disk_encryption_set_id": null,
+          "security_type": null,
+          "source_resource_id": null,
+          "storage_account_id": null,
+          "storage_account_type": "Premium_LRS",
+          "tags": {
+            "team": "web"
+          },
+          "timeouts": null,
+          "trusted_launch_enabled": null,
+          "upload_size_bytes": null,
+          "zone": null
+        },
+        "after_unknown": {
+          "disk_iops_read_only": true,
+          "disk_iops_read_write": true,
+          "disk_mbps_read_only": true,
+          "disk_mbps_read_write": true,
+          "encryption_settings": [],
+          "id": true,
+          "logical_sector_size": true,
+          "max_shares": true,
+          "source_uri": true,
+          "tags": {},
+          "tier": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "encryption_settings": [],
+          "tags": {}
+        }
+      }
+    },
+    {
+      "address": "azurerm_managed_disk.untagged",
+      "mode": "managed",
+      "type": "azurerm_managed_disk",
+      "name": "untagged",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "create_option": "Empty",
+          "disk_access_id": null,
+          "disk_encryption_set_id": null,
+          "disk_size_gb": 128,
+          "edge_zone": null,
+          "encryption_settings": [],
+          "gallery_image_reference_id": null,
+          "hyper_v_generation": null,
+          "image_reference_id": null,
+          "location": "westeurope",
+          "name": "untagged",
+          "network_access_policy": null,
+          "on_demand_bursting_enabled": null,
+          "optimized_frequent_attach_enabled": null,
+          "os_type": null,
+          "performance_plus_enabled": null,
+          "public_network_access_enabled": null,
+          "resource_group_name": "example",
+          "secure_vm_disk_encryption_set_id": null,
+          "security_type": null,
+          "source_resource_id": null,
+          "storage_account_id": null,
+          "storage_account_type": "Premium_LRS",
+          "tags": null,
+          "timeouts": null,
+          "trusted_launch_enabled": null,
+          "upload_size_bytes": null,
+          "zone": null
+        },
+        "after_unknown": {
+          "disk_iops_read_only": true,
+          "disk_iops_read_write": true,
+          "disk_mbps_read_only": true,
+          "disk_mbps_read_write": true,
+          "encryption_settings": [],
+          "id": true,
+          "logical_sector_size": true,
+          "max_shares": true,
+          "source_uri": true,
+          "tier": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "encryption_settings": []
+        }
+      }
+    },
+    {
+      "address": "azurerm_subnet.none",
+      "mode": "managed",
+      "type": "azurerm_subnet",
+      "name": "none",
+      "provider_name": "registry.terraform.io/hashicorp/azurerm",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "address_prefixes": [
+            "10.0.1.0/24"
+          ],
+          "default_outbound_access_enabled": null,
+          "delegation": [],
+          "ip_address_pool": [],
+          "name": "none",
+          "network_security_group_id_wo": null,
+          "network_security_group_id_wo_version": null,
+          "private_endpoint_network_policies": null,
+          "private_link_service_network_policies_enabled": null,
+          "resource_group_name": "example",
+          "route_table_id_wo": null,
+          "route_table_id_wo_version": null,
+          "service_endpoint": [],
+          "service_endpoint_policy_ids": null,
+          "sharing_scope": null,
+          "timeouts": null,
+          "virtual_network_name": "example"
+        },
+        "after_unknown": {
+          "address_prefixes": [
+            false
+          ],
+          "delegation": [],
+          "id": true,
+          "ip_address_pool": [],
+          "network_security_group_id": true,
+          "route_table_id": true,
+          "service_endpoint": []
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "address_prefixes": [
+            false
+          ],
+          "delegation": [],
+          "ip_address_pool": [],
+          "service_endpoint": []
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "azurerm": {
+        "name": "azurerm",
+        "full_name": "registry.terraform.io/hashicorp/azurerm"
+      }
+    }
+  }
+}

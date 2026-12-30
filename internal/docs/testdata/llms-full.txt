@@ -1,0 +1,1939 @@
+# Costnative Docs
+
+> Complete documentation for Large Language Models
+
+
+---
+
+## Document: Terraform
+
+Manage Costnative objects as code with its Terraform provider, connect cloud accounts in the same apply, and bring objects made in the product under Terraform.
+
+URL: /developers/terraform
+
+
+# Terraform
+
+Costnative publishes a Terraform provider and three cost-access modules on the public Terraform Registry. The registry holds the full reference for each resource and input; this page covers how to set them up, how they fit together, and how objects made in the product come under Terraform.
+
+## Before you start
+
+<PlanAvailability feature="ApiTokens" plan="Pro" />
+
+- Creating the token the provider uses, with the whole **Read and write** preset, needs the Owner organization role: only an Owner gives an organization token workspace capabilities, and the dialog offers anyone else the preset cut to what they may grant; see [API authentication](/api/authentication).
+- The provider can do what its token's capabilities allow, and nothing more. It reads the token when it starts, and `terraform plan` stops before anything is changed when a resource needs a capability the token lacks, naming the capability.
+
+## Create a token
+
+<Stepper>
+
+1. Open **Settings**, then **API tokens**, and select **Create API token**.
+2. Enter a **Name** that says where the token runs, such as the pipeline's name.
+3. Under **Start from**, choose **Read and write**. It selects every capability under **Capabilities** except the **Users, teams and channels** group, including **Manage integrations**, **Add integrations to workspaces** and **Remove integrations from workspaces**, which `costnative_workspace_connection` needs. To manage `costnative_team`, `costnative_team_member`, `costnative_team_workspace_access` or `costnative_notification_channel`, or to look a member up with `costnative_user`, also select the capabilities in that group.
+4. Choose the **Expiration** and select **Create API token**.
+5. Copy the token from **Your API token**. It is shown only once.
+
+</Stepper>
+
+:::caution
+**Read and write** leaves out **Users, teams and channels**, so a token made from it alone is refused when it reads, creates, changes or deletes a `costnative_team`, `costnative_team_member`, `costnative_team_workspace_access` or `costnative_notification_channel`, and when it looks a member up with `costnative_user`: reading people, teams and channels needs **View members**. Every other resource works with **Read and write**, `costnative_workspace_connection` included.
+:::
+
+Keep the token out of source control: pass it in the `COSTNATIVE_TERRAFORM_TOKEN` environment variable, or in a sensitive variable your pipeline fills from its secret store.
+
+## Configure the provider
+
+```hcl
+terraform {
+  required_providers {
+    costnative = {
+      source  = "costnative/costnative"
+      version = "~> 0.1.0"
+    }
+  }
+}
+
+provider "costnative" {
+  # Every setting is optional here; the environment variables below fill them instead.
+  # api_token    = var.costnative_token
+  # workspace_id = "wsp_..."
+  # base_url  = "https://api.costnative.com"
+  # timeout   = 30
+}
+```
+
+Pin the provider as the `version` line above does. Every release raises only the last number of the version, so `~> 0.1.0` takes each new one when you run `terraform init -upgrade`. A release only adds to what a configuration can say. The [release notes](https://github.com/costnative/terraform-provider-costnative/releases) say what a release changes.
+
+| Setting | Environment variable | What it does |
+|---|---|---|
+| `api_token` | `COSTNATIVE_TERRAFORM_TOKEN` | The token. Required in one of the two places. |
+| `workspace_id` | `COSTNATIVE_WORKSPACE_ID` | The workspace ID, starting with `wsp_`, that workspace-scoped resources use when they set no `workspace_id`. |
+| `base_url` | `COSTNATIVE_BASE_URL` | The Public API address. Defaults to `https://api.costnative.com`. Must use https; plain http is accepted only for `localhost`, `127.0.0.1` and `::1`. |
+| `timeout` | none | How long one request may take, in seconds. Defaults to 30. |
+
+A setting in the provider block wins over its environment variable.
+
+## Connect AWS in the same apply
+
+Each cost-access module creates, in your own cloud account, the read-only access Costnative needs:
+
+- [`costnative/cost-access/aws`](https://registry.terraform.io/modules/costnative/cost-access/aws/latest): the IAM role Costnative assumes and, in a management account, the cost export it reads.
+- [`costnative/cost-access/azurerm`](https://registry.terraform.io/modules/costnative/cost-access/azurerm/latest): a service principal with read access to cost data.
+- [`costnative/cost-access/google`](https://registry.terraform.io/modules/costnative/cost-access/google/latest): read access to one billing export.
+
+The modules do not embed the Costnative provider, so no Costnative token enters a cloud pipeline unless you add one. Combined with the provider, one apply creates the access and the connection. For AWS:
+
+```hcl
+terraform {
+  required_providers {
+    aws = {
+      source = "hashicorp/aws"
+    }
+    costnative = {
+      source  = "costnative/costnative"
+      version = "~> 0.1.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+provider "costnative" {}
+
+# The principal your role must trust, and your organization's external ID.
+data "costnative_provider_trust_identity" "this" {
+  provider_key = "aws"
+}
+
+module "costnative_aws" {
+  source  = "costnative/cost-access/aws"
+  version = "~> 0.1.0"
+
+  trusted_principal_arn = data.costnative_provider_trust_identity.this.principal_arn
+  external_id           = data.costnative_provider_trust_identity.this.external_id
+  bucket_name           = "acme-costnative-export"
+}
+
+resource "costnative_connection" "aws" {
+  provider_key = "aws"
+  name         = "AWS"
+  credentials  = module.costnative_aws.credentials
+  settings     = module.costnative_aws.settings
+}
+```
+
+The new connection appears under **Integrations**; choose which workspaces see its cost there ([Manage connections](/connect/manage-connections)). The provider pages cover each cloud in full, with and without Terraform: [AWS](/connect/aws), [Azure](/connect/azure), [Google Cloud](/connect/gcp).
+
+## Manage objects
+
+| Resource | What it manages |
+|---|---|
+| `costnative_workspace` | A workspace, its currency settings, time zone and automatic syncing |
+| `costnative_connection` | A connection to a cloud account |
+| `costnative_workspace_connection` | A connection enabled in a workspace, and which of its accounts the workspace reads |
+| `costnative_provider_trust_identity` | The Google Cloud service account Costnative runs for your organization |
+| `costnative_cost_report` | A saved cost report |
+| `costnative_business_metric` | A business metric a report charts cost per unit of; its values are imported by CSV or the API |
+| `costnative_folder` | A report folder |
+| `costnative_dashboard` | A dashboard, and the saved filter its report widgets are read through |
+| `costnative_dashboard_widget` | A widget on a dashboard: a saved cost report shown as a chart, table or KPI, or text |
+| `costnative_saved_filter` | A saved filter |
+| `costnative_savings_view` | A saved view of a workspace's savings queue: a stage and its filters under a name |
+| `costnative_budget` | A budget and its thresholds |
+| `costnative_cost_alert` | A cost alert |
+| `costnative_segment` | A segment |
+| `costnative_allocation_rule` | An allocation rule |
+| `costnative_virtual_tag` | A virtual tag |
+| `costnative_tag_policy` | A workspace's tag policy: the required keys its cost must carry |
+| `costnative_report_schedule` | A cost report sent to notification channels on a schedule |
+| `costnative_notification_channel` | A notification channel: email, Slack, Microsoft Teams or a webhook |
+| `costnative_team` | A team |
+| `costnative_team_member` | A member of the organization in one team, with their role there |
+| `costnative_team_workspace_access` | A team's access to one workspace, and the dashboard its members open there |
+
+Data sources read workspaces, connections, cost data, cost summaries, anomalies, the findings in a workspace's savings queue (`costnative_savings_findings`), your plan's entitlements, and what an AWS role must trust (`costnative_provider_trust_identity`).
+
+<FeatureStatus feature="CommitmentCoverage" />
+
+`costnative_commitments` reads the reservations, savings plans and committed use discounts a workspace's connections hold.
+
+A workspace with a report and a budget:
+
+```hcl
+resource "costnative_workspace" "production" {
+  name     = "Production"
+  currency = "EUR"
+}
+
+resource "costnative_cost_report" "by_service" {
+  workspace_id  = costnative_workspace.production.id
+  name          = "Monthly cost by service"
+  date_interval = "thisMonth"
+  granularity   = "day"
+  group_by      = [{ dimension = "serviceName" }]
+}
+
+resource "costnative_budget" "monthly" {
+  workspace_id = costnative_workspace.production.id
+  name         = "Monthly cloud budget"
+  amount       = 10000
+  currency     = "EUR"
+  start_date   = "2026-01-01"
+  alerts = [
+    { threshold_percent = 80 },
+    { threshold_percent = 100 },
+  ]
+}
+```
+
+## Bring existing objects under Terraform
+
+An object made in the product, or through the Public API, can be managed by Terraform without recreating it. Write its `resource` block first, then import it by ID with `terraform import` or an `import` block:
+
+```bash
+terraform import costnative_cost_report.by_service crp_4d5e6f
+```
+
+```hcl
+import {
+  to = costnative_budget.monthly
+  id = "bud_7g8h9i"
+}
+```
+
+The ID's form depends on the resource:
+
+| Resource | Import ID |
+|---|---|
+| Every resource not named below | The object's ID |
+| `costnative_workspace_connection` | `<workspace ID>:<workspace connection ID>` |
+| `costnative_dashboard_widget` | `<dashboard ID>:<widget ID>` |
+| `costnative_team_member` | `<team ID>:<user ID>` |
+| `costnative_team_workspace_access` | `<team ID>:<workspace ID>` |
+| `costnative_tag_policy` | The workspace's ID: a workspace has one tag policy |
+
+`costnative_provider_trust_identity` cannot be imported, and needs no import: Costnative creates one service account per organization, and the resource reads it.
+
+The ID of a workspace, connection, cost report, dashboard or budget is the last part of its page's address in the product: `wsp_`, `prv_`, `crp_`, `dsh_` and `bud_` start them. The `costnative_workspaces` and `costnative_connections` data sources list workspaces and connections with their IDs, and the Public API's list endpoints return every other object's ID; see the [API reference](/api).
+
+After an import, run `terraform plan`. A difference it shows is between your configuration and the object as it is; change the configuration until the plan is empty, unless you mean to change the object.
+
+## How it behaves
+
+- A change made in the product to an object Terraform manages shows as drift on the next plan. An object deleted in the product is dropped from the state, and the next plan creates it again.
+- `costnative_connection` retries for up to three minutes while new cloud access propagates, such as a role or a dataset grant made earlier in the same apply. Changing a connection's `name` renames it in place: it keeps its ID and the cost it has collected.
+- Destroying a `costnative_connection` removes the connection, and erases the cost it imported, as [removing it in the product](/connect/manage-connections#remove-a-connection) does.
+- Changing a cost report's `workspace_id` creates the report again in the new workspace.
+- A `costnative_workspace_connection` without `account_ids` reads the whole connection, including accounts it discovers later. An empty set is refused. Changing `account_ids` or `is_enabled` updates it in place. Changing `workspace_id` or `connection_id` creates it again.
+- Creating one or changing its `account_ids` decides which of the organization's accounts the workspace reads, so it needs an organization token with **Manage integrations**, and `terraform plan` refuses a workspace token for it. A workspace token can change `is_enabled` and destroy the resource.
+- Setting `is_enabled = false` stops the workspace reading the connection's cost and anomalies and takes the connection off its automatic schedule, while the link and its `account_ids` stay; `true` restores both.
+- Destroying it stops that workspace reading the connection; the connection, its cost and other workspaces are unaffected.
+- The API never returns a channel's credentials: it answers the host of a webhook address, as `urlHost`, and whether a webhook is signed, as `hasSigningSecret`.
+- `costnative_notification_channel` keeps the addresses and secrets it applied, so a credential changed in the product does not show as drift, while a removed signing secret does. An imported channel holds none of them until the next apply writes the configuration's own.
+- A channel of the Slack app cannot be managed with Terraform, because the console adds, renames and removes it. Name it by its ID in `channel_ids`.
+- Removing `signing_secret` from a `webhook` block removes its signing. A webhook created without one gets a secret from Costnative, which `generated_signing_secret` holds.
+- The Terraform state holds a connection's `secret_credentials`, a channel's webhook addresses and a webhook's signing secret in plaintext. Marking them sensitive only hides them from plan output, so keep the state in an encrypted backend with restricted access.
+- A team's members are `costnative_team_member` resources; `costnative_team` manages its name only.
+- A `costnative_savings_view` keeps a stage of the queue and its filters, as a [saved view](/optimization/savings#saved-views) in the product does. Most filters take several values, such as `sources`, `kinds` and `efforts`, and a filter removed from the configuration is cleared. Findings are read-only through Terraform: `costnative_savings_findings` lists them, and a finding is [moved through its states](/optimization/savings#move-a-finding-through-its-states) in the product.
+
+## Related
+
+- [API authentication](/api/authentication)
+- [API reference](/api)
+- [Manage connections](/connect/manage-connections)
+
+
+
+---
+
+## Document: Connect Azure
+
+Give a service principal Cost Management Reader on the subscriptions you want imported, or a billing reader role on your Enterprise Agreement or Microsoft Customer Agreement billing account, and add it to Costnative as a connection.
+
+URL: /connect/azure
+
+
+# Connect Azure
+
+Costnative reads Azure cost through a service principal you create. One connection is one service
+principal, and it imports either every subscription that principal can read cost for, or one billing
+scope: the whole bill of an Enterprise Agreement enrollment, or of a Microsoft Customer Agreement
+billing account or billing profile. Several subscriptions do not need several connections. A
+subscription is imported by one connection only, the one that imported it first.
+
+## How Costnative connects
+
+A connection collects one of two scopes. You choose it when you add the connection, and you can
+switch it later
+([Switching between subscriptions and a billing scope](#switching-between-subscriptions-and-a-billing-scope)):
+
+- **Subscriptions** imports every subscription the principal holds an Azure role on. Charges billed
+  to the billing account rather than to a subscription are missing
+  ([What is not imported](#what-is-not-imported)).
+- **Billing account** imports one billing scope: every subscription billed there, in every
+  directory, and the purchases, tax and credits billed at the billing account or billing profile.
+  It needs a billing reader role on that scope.
+
+To list your reservations and savings plans under
+[Commitments](/optimization/commitments#commitments-held), also assign the service principal
+**Reservations Reader** and **Savings plan Reader**. Both are optional and read only, and Microsoft
+grants them once for the whole Microsoft Entra tenant rather than on a subscription
+([Add the commitment roles](#add-the-commitment-roles)).
+
+### Subscriptions
+
+One built-in role is required, and two are optional:
+
+- **Cost Management Reader** is required. With it, Costnative lists the subscriptions the principal
+  is assigned to, reads the Cost Details report the import is built on, and reads Azure Advisor's
+  cost recommendations into **Savings** once a day.
+- **Carbon Optimization Reader** is optional. With it, Costnative reads the emissions Azure reports
+  for the subscription into the [carbon footprint report](/reporting/carbon) once a month. It
+  reads emissions data and nothing else.
+- **Reader** is optional. Costnative does not use it, and it grants read access to every resource in
+  the subscription. Leave it out unless your own policy asks for it.
+
+None of these roles can change anything in your subscription. Do not grant `Contributor` or `Owner`.
+
+Assign the role per subscription, or once at a management group covering the subscriptions you want
+imported. A management-group assignment also covers subscriptions added to it later.
+
+If a second service principal reaches subscriptions another connection already imports, it still
+connects and imports the rest; the shared ones stay with the first connection. A principal that
+reaches only such subscriptions is refused. To move subscriptions to a new principal, update the
+existing connection's credentials instead of adding a connection.
+
+### Billing scope
+
+The connection's setting `billing_scope` names the scope, in one of three forms:
+
+| Agreement | Scope | `billing_scope` | Role for the service principal |
+|---|---|---|---|
+| Enterprise Agreement | The enrollment | `billingAccounts/<enrollment number>` | Enrollment reader on the billing account |
+| Microsoft Customer Agreement | The billing account | `billingAccounts/<billing account ID>` | Billing account reader on the billing account |
+| Microsoft Customer Agreement | One billing profile | `billingAccounts/<billing account ID>/billingProfiles/<billing profile ID>` | Billing profile reader on the billing profile, or Billing account reader on the billing account |
+
+In the Azure portal, under Cost Management + Billing, a billing account's ID is on its Properties
+page; for an Enterprise Agreement it is the enrollment number. A billing profile's ID is on the
+billing profile's Properties page. Copy the IDs exactly as the portal shows them. Costnative
+refuses an enrollment's departments and enrollment accounts, a billing profile's invoice sections,
+and management groups: the first three carry usage only, which a subscription connection already
+imports, and Azure's Cost Details report does not serve management groups. Billing through a Cloud
+Solution Provider (CSP) is not supported.
+
+Microsoft documents these billing reader roles as reading the cost of every subscription billed
+under the scope, including subscriptions in other Microsoft Entra directories, and as able to
+create, change and delete budgets and exports in Cost Management as well. Costnative uses the role
+only to read cost, and creates, changes and deletes nothing in Azure.
+
+Recommendations under **Savings** and the [carbon footprint report](/reporting/carbon) are read per
+subscription, and a billing role does not reach them. For a billing scope, Costnative reads them for
+each subscription the scope covers, with the roles a subscription connection uses: Cost Management
+Reader for recommendations and Carbon Optimization Reader for emissions, on each subscription or at
+a management group above them. The subscriptions the principal cannot read are reported, as for a
+subscription connection.
+
+A subscription is still imported once. When a billing scope covers a subscription another Azure
+connection of your organization already imports, the billing connection drops that subscription's
+cost, and both connections' pages say so. A subscription connection added later lists the
+subscriptions a billing connection already covers as **Unavailable**. A bill is also imported
+through one connection only: a billing scope that bills part of another connection's billing scope,
+the same enrollment or an MCA billing account and one of its billing profiles, is refused, so its
+purchases, tax and credits are not counted twice. Two billing profiles of one billing account can be
+two connections.
+
+## What is not imported
+
+A connection at subscription scope reads cost per subscription. Charges billed to the billing
+account or billing profile rather than to a subscription are not imported: tax, purchases under a
+Microsoft Customer Agreement (reservations, savings plans and Marketplace bought at the billing
+profile), and other billing-profile charges. Nor are credits and prepayment, such as Azure credit
+offers, sponsorships and prepayment balances: Microsoft applies them on the invoice, at the billing
+account or billing profile, so **Include credits** shows none of them. Your Costnative totals for
+Azure can therefore be lower than your invoice by those charges, and higher by those credits.
+
+A connection at [billing scope](#billing-scope) imports the purchases, tax and credits billed at the
+billing account or billing profile, beside the cost of every subscription billed there.
+
+## Prerequisites
+
+- The Owner or Integration owner organization role in Costnative.
+- In Azure, the right to register an application in your Microsoft Entra tenant.
+- For subscriptions, the right to assign roles on the subscriptions or the management group you want
+  imported.
+- For a billing scope, the right to grant its billing role: the enrollment writer role on an
+  Enterprise Agreement enrollment, Billing account owner on a Microsoft Customer Agreement billing
+  account, or Billing profile owner on its billing profile.
+- Optional, for reservations and savings plans on **Commitments**: User Access Administrator at the
+  root of your tenant, which a Global Administrator gets by
+  [elevating access](https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin)
+  ([Add the commitment roles](#add-the-commitment-roles)).
+- An Enterprise Agreement or a Microsoft Customer Agreement. Azure's Cost Details API, which
+  Costnative reads, does not serve pay-as-you-go subscriptions on the Microsoft Online Services
+  Program at either scope, and the connection check says so.
+
+## Connect
+
+### Connect with the Azure CLI
+
+Confirm which tenant and subscription you are working in:
+
+```shell
+az account show --query '{tenantId:tenantId,subscriptionId:id,subscriptionName:name}' --output table
+```
+
+Create the service principal. The output contains `appId`, `password` and `tenant`; the password
+cannot be retrieved later, so store it in your password manager now.
+
+```shell
+az ad sp create-for-rbac --name "Costnative" --output json
+```
+
+Grant it Cost Management Reader, on each subscription you want imported or once at a management
+group. The second command is optional: it grants Carbon Optimization Reader at the same scope, for
+the carbon footprint report.
+
+<CodeTabs>
+
+```shell title="Subscription"
+SUBSCRIPTION_ID="$(az account show --query id --output tsv)"
+APP_ID="<the appId from the previous step>"
+
+az role assignment create --assignee "$APP_ID" \
+  --role "Cost Management Reader" --scope "/subscriptions/$SUBSCRIPTION_ID"
+
+az role assignment create --assignee "$APP_ID" \
+  --role "Carbon Optimization Reader" --scope "/subscriptions/$SUBSCRIPTION_ID"
+```
+
+```shell title="Management group"
+MANAGEMENT_GROUP_ID="<your management group id>"
+APP_ID="<the appId from the previous step>"
+
+az role assignment create --assignee "$APP_ID" \
+  --role "Cost Management Reader" \
+  --scope "/providers/Microsoft.Management/managementGroups/$MANAGEMENT_GROUP_ID"
+
+az role assignment create --assignee "$APP_ID" \
+  --role "Carbon Optimization Reader" \
+  --scope "/providers/Microsoft.Management/managementGroups/$MANAGEMENT_GROUP_ID"
+```
+
+</CodeTabs>
+
+Role assignments take a moment to propagate. An authorization failure immediately after creating
+them is not proof that the credentials are wrong.
+
+Then add the connection in Costnative:
+
+<Stepper>
+
+1. Open **Settings**, then **Integrations**, and select **Azure**.
+2. Open the **Connect** tab and select **Add service principal**.
+3. Fill in the four fields:
+
+   | Field | Value |
+   |---|---|
+   | **Display name** | Filled in with Microsoft Azure, or Microsoft Azure 2 and up when a connection already has that name; keep it or enter any name, such as Production |
+   | **Microsoft Entra tenant ID** | `tenant` from the service principal |
+   | **Service principal app ID** | `appId` from the service principal |
+   | **Service principal password** | `password` from the service principal |
+
+4. Select **Test connection** to see each check, or **Connect** to save.
+
+</Stepper>
+
+<Framed caption="The Add service principal dialog, opened from the Connect tab.">
+  ![The Add service principal dialog with Display name filled in as Microsoft Azure, the empty Microsoft Entra tenant ID, Service principal app ID and Service principal password fields, each saying where its value comes from, Scope set to Subscriptions, and the Cancel, Test connection and Connect buttons](/screenshots/en/azure-add-account.png)
+</Framed>
+
+There is no subscription field: which subscriptions are imported is decided by the role assignments
+you made, and Costnative reads that from Azure. Costnative checks the credentials against the Cost
+Details API before saving them, so a connection that saves can read your cost. If Azure does not
+answer during that check, the connection is saved anyway and checked again automatically.
+
+### Connect at billing scope
+
+Create the service principal with `az ad sp create-for-rbac` as
+[Connect with the Azure CLI](#connect-with-the-azure-cli) shows. Its subscription role assignments
+are needed only for recommendations and carbon ([Billing scope](#billing-scope)). Then grant the
+billing role.
+
+For an Enterprise Agreement, the role is Enrollment reader. A service principal receives it only
+through Azure's billing role assignment API: the Azure portal neither offers it for a service
+principal nor shows the assignment. Run this as a user with the enrollment writer role on the
+enrollment:
+
+```shell
+ENROLLMENT_NUMBER="<your enrollment number>"
+APP_ID="<the appId of the service principal>"
+TENANT_ID="<the tenant of the service principal>"
+PRINCIPAL_ID="$(az ad sp show --id "$APP_ID" --query id --output tsv)"
+ASSIGNMENT_ID="$(uuidgen | tr '[:upper:]' '[:lower:]')"
+
+az rest --method put \
+  --url "https://management.azure.com/providers/Microsoft.Billing/billingAccounts/$ENROLLMENT_NUMBER/billingRoleAssignments/$ASSIGNMENT_ID?api-version=2019-10-01-preview" \
+  --body "{\"properties\": {
+    \"principalId\": \"$PRINCIPAL_ID\",
+    \"principalTenantId\": \"$TENANT_ID\",
+    \"roleDefinitionId\": \"/providers/Microsoft.Billing/billingAccounts/$ENROLLMENT_NUMBER/billingRoleDefinitions/24f8edb6-1668-4659-b5e2-40bb5f3a7d7e\"
+  }}"
+```
+
+`principalId` is the service principal's object ID, the one Microsoft Entra ID lists under
+Enterprise applications, which `az ad sp show` returns. The application's object ID under App
+registrations makes the call fail. `24f8edb6-1668-4659-b5e2-40bb5f3a7d7e` is the Enrollment reader
+role, and a `200 OK` answer means it is assigned.
+
+For a Microsoft Customer Agreement, grant the role in the Azure portal, as you would for a user:
+
+<Stepper>
+
+1. Open Cost Management + Billing and select the billing account, or, for a billing profile scope,
+   the billing profile under Billing profiles.
+2. Select Access control (IAM), then Add.
+3. Choose Billing account reader on the billing account, or Billing profile reader on the billing
+   profile.
+4. Search for the service principal by its name, `Costnative` if you created it as above, select
+   it, and select Add.
+
+</Stepper>
+
+Then add the connection in Costnative as
+[Connect with the Azure CLI](#connect-with-the-azure-cli) shows, choosing **Billing account** in the
+**Add service principal** dialog, then your agreement, and entering the IDs. Costnative checks that the
+principal can read the Cost Details report at the scope before saving it. It finds no subscriptions
+at that point: they appear once their cost arrives ([After connecting](#after-connecting)).
+
+### Add the commitment roles
+
+Optional. With two more roles, Costnative lists your Azure reservations and savings plans under
+[Commitments](/optimization/commitments#commitments-held). Microsoft grants them not on a
+subscription but once for the whole Microsoft Entra tenant, at a scope of its own:
+
+| Role | Scope | What it reads |
+|---|---|---|
+| **Reservations Reader** | `/providers/Microsoft.Capacity` | Every reservation in the tenant |
+| **Savings plan Reader** | `/providers/Microsoft.BillingBenefits` | Every savings plan in the tenant |
+
+Both are read only: neither can buy, change or cancel a reservation or a savings plan. Assigning a
+role at these scopes needs User Access Administrator at the root of the tenant, which a Global
+Administrator gets by
+[elevating access](https://learn.microsoft.com/en-us/azure/role-based-access-control/elevate-access-global-admin).
+In the Azure portal, only Global Administrators can assign them. Microsoft documents the assignment
+with Azure PowerShell
+([reservations](https://learn.microsoft.com/en-us/azure/cost-management-billing/reservations/manage-reservations-rbac-powershell),
+[savings plans](https://learn.microsoft.com/en-us/azure/cost-management-billing/savings-plan/permission-view-manage)).
+Run it with that access:
+
+```powershell
+Connect-AzAccount -Tenant "<the tenant of the service principal>"
+$PrincipalId = (Get-AzADServicePrincipal -ApplicationId "<the appId of the service principal>").Id
+
+New-AzRoleAssignment -PrincipalId $PrincipalId -RoleDefinitionName "Reservations Reader" -Scope "/providers/Microsoft.Capacity"
+New-AzRoleAssignment -PrincipalId $PrincipalId -RoleDefinitionName "Savings plan Reader" -Scope "/providers/Microsoft.BillingBenefits"
+```
+
+`-PrincipalId` is the service principal's object ID, the one Microsoft Entra ID lists under
+Enterprise applications. The Azure portal does not show assignments made this way;
+`Get-AzRoleAssignment -ObjectId $PrincipalId` lists them. With Terraform, set `grant_commitments = true`
+on the module instead ([Connect with Terraform](#connect-with-terraform)) and apply it with the same
+access. Without the roles, cost and everything else still arrive as before.
+
+### Connect with Terraform
+
+The `costnative/cost-access/azurerm` module registers the application, adds the federated credential that
+trusts Costnative, and assigns the roles, so no client secret is created or stored in state. The
+`costnative_provider_trust_identity` resource supplies the subject the credential trusts, and the module's
+`credentials` output feeds `costnative_connection` directly:
+
+```hcl
+provider "azurerm" {
+  subscription_id = "<subscription to import>"
+  features {}
+}
+
+provider "azuread" {}
+
+resource "costnative_provider_trust_identity" "azure" {
+  provider_key = "azure"
+}
+
+module "costnative_azure" {
+  source  = "costnative/cost-access/azurerm"
+  version = "~> 0.1.0"
+
+  federated_subject = costnative_provider_trust_identity.azure.subject
+
+  # The subscriptions of one tenant, management groups whose subscriptions inherit the roles, or
+  # both, all imported through this one connection.
+  subscription_ids     = ["<subscription to import>"]
+  management_group_ids = []
+
+  # Optional: true also assigns the commitment roles for the tenant, which needs elevated access.
+  grant_commitments = false
+}
+
+resource "costnative_connection" "azure" {
+  provider_key = "azure"
+  name         = "Azure"
+  credentials  = module.costnative_azure.credentials
+  settings     = module.costnative_azure.settings
+}
+```
+
+| Module input or output | What it does |
+|---|---|
+| `subscription_ids` | The subscriptions that get the roles, in one tenant |
+| `management_group_ids` | Management groups, by ID, whose subscriptions inherit the roles, including ones added later. The tenant root group's ID is the tenant ID. Assigning there needs Owner or User Access Administrator on the group |
+| `grant_carbon` | Assigns Carbon Optimization Reader beside Cost Management Reader. `false` keeps the subscriptions out of the carbon footprint report |
+| `grant_commitments`, `grant_idle_resources` | `true` also assigns the [optional roles](/connect/azure/optional-roles#with-terraform) |
+| `name` | The application's display name, `costnative` by default. The tenant must not have one of that name yet |
+| `assignment_scopes` | An output: every scope the module assigned the roles on |
+
+The module offers no client secret. For a tenant that allows no federated credentials, use
+[the Azure CLI](#connect-with-the-azure-cli).
+
+`costnative_connection` retries for up to ten minutes while Azure applies a new role assignment or credential.
+
+## Data and freshness
+
+Connecting imports each subscription's cost as far back as your plan's backfill reaches, and at most
+six months ([Manage connections](/connect/manage-connections#how-it-behaves)). A role granted on
+another subscription later needs no new connection: the subscription appears after the next check
+and its first collection reaches back the same way, counted from the day it appears.
+
+A billing scope is imported as far back in the same way. A subscription added to the enrollment or
+billing profile later needs no new role: its cost arrives with the rest of the bill.
+
+:::note
+One day of one subscription, or of the billing scope a connection collects, its actual and
+amortized cost reports together, may hold at most 2,560,000 rows and 4 GiB of cost data. A billing
+scope puts the whole enrollment's or billing profile's day into that one bound. A larger day stops
+the connection with an error that names the day, rather than importing part of it; contact
+Costnative support through the [contact form](https://costnative.com/contact).
+:::
+
+### Reservations and savings plans
+
+With the [commitment roles](#add-the-commitment-roles), Costnative lists the tenant's reservations
+and savings plans under **Commitments held**
+([Commitments](/optimization/commitments#commitments-held)). Azure lists every commitment in the
+tenant, so a connection lists the ones applied to a shared scope or a management group, and the ones
+applied to a single subscription only when the connection imports that subscription.
+
+### Carbon emissions
+
+Azure publishes each month's emissions by the 19th of the next month and serves the last twelve
+months. Costnative reads them on the 22nd ([Carbon footprint](/reporting/carbon#how-it-behaves)),
+for every subscription the connection imports. Every one of them needs Carbon Optimization Reader:
+when one lacks it, Azure refuses that subscription, and the connection's month is refused as a
+whole rather than shown incomplete. The carbon footprint report then names the subscriptions that
+need the role. Azure states no accounting method for these figures and no service category, so the
+report shows them as **Method not stated** and by resource type.
+
+For a billing scope, these are the subscriptions the scope covers, and the billing role does not
+reach their emissions: grant Carbon Optimization Reader on them, or at a management group above
+them.
+
+## Reporting dimensions
+
+What each group-by dimension of a [cost report](/cost-reports/explore) holds for an Azure
+connection, and the Cost Details column it comes from.
+
+| Dimension | For Azure | From |
+|---|---|---|
+| **Provider** | `azure` | The connection |
+| **Provider name** | `Microsoft Azure`; for a Marketplace charge, the publisher | `PublisherType`, `PublisherName` |
+| **Sub-account** | The subscription's ID; at billing scope, the billing account's ID for a charge billed without a subscription | `SubscriptionId`, else `BillingAccountId` |
+| **Service** | The service, or the meter category when the row names none | `ServiceName`, else `MeterCategory` |
+| **Region** | The resource location's name, such as `West Europe`; `Global` for a charge without one | `ResourceLocation` |
+| **Resource** | The resource's name, or the last segment of its ID | `ResourceName`, else `ResourceId` |
+| **Charge category** | Usage (unused reservations and savings plans included), Purchase (refunds included), Tax or Credit; any other charge type is Adjustment | `ChargeType` |
+| **Service category** | The FOCUS category of the meter category; Cognitive Services, Foundry Models and Azure Machine Learning are AI and Machine Learning | `MeterCategory`, `MeterSubCategory` |
+| **SKU** | The meter's name, such as `gpt-4o-Input-global Tokens` | `MeterName` |
+| **SKU ID** | The meter's ID | `MeterId` |
+| **Resource type** | The resource's type, as Cost Details states it | `ResourceType` |
+| **Product family** | The service family, such as `Compute` or `Storage` | `ServiceFamily` |
+| **Resource group** | The resource group, read from the resource's ID in lower case, so `RG-App` and `rg-app` are one group | `ResourceId` |
+| **Invoice ID** | The invoice the line is billed on | `InvoiceId` |
+| **Invoice issuer** | The partner or reseller that invoices the line; `Microsoft` where none does | `PartnerName`, else `ResellerName` |
+| **Billing period** | The month invoiced, such as `2026-03` | `BillingPeriodStartDate` |
+| **Operation**, **Charge description** | Never filled; Cost Details states neither | |
+| **Tag** | Every key of the row's tags | `Tags` |
+| **Segment** | Your allocation rules | [Segments and allocation rules](/allocation/segments) |
+| **Cluster**, **Namespace** | Never filled; they hold Kubernetes cost ([Connect Kubernetes](/connect/kubernetes)) | |
+| **Virtual tag** | Your virtual tag rules | [Virtual tags](/allocation/virtual-tags) |
+
+An Azure meter billed per thousand or million tokens, unit `1K` or `1M` on a meter named `… Tokens`, has its usage stored as `Tokens`, one by one, so the **Usage** measure sums it with other providers' tokens.
+
+## Update or disconnect
+
+### After connecting
+
+The **Manage** tab lists the connection by its display name, with its tenant ID under **Tenant ID**
+and its **App ID**. Open the gear icon beside it to see whether the credentials still work, which
+workspaces the connection feeds, which billing months have been imported, and a **Subscriptions**
+card listing every subscription the principal reaches with what the connection does with each.
+
+A subscription the principal can see but cannot read cost for, or one another connection already
+imports, is listed as **Unavailable** with the reason, rather than appearing healthy and never
+producing data.
+
+For a billing scope, the page shows the scope the connection collects, and the **Subscriptions**
+card lists the subscriptions the scope's cost has named so far as **Covered**. A subscription whose
+cost another Azure connection already imports is named on both connections' pages, and its cost
+stays with that connection.
+
+**Run checks** on the connection page runs the checks again on request and reports each one
+separately, so a failure names the step that failed: signing in, or reading cost data. The run
+happens in the background, and the page updates itself when it finishes.
+
+### Switching between subscriptions and a billing scope
+
+A connection switches scope in place, and its credentials stay. To switch to a billing scope, grant
+the billing role first ([Connect at billing scope](#connect-at-billing-scope)), then use **Update
+credentials** on the connection page, choose **Billing account**, and enter the IDs. Costnative
+checks the scope with the stored credentials before storing it, and a refused check changes
+nothing. From then on the connection collects the billing scope and lists each subscription as
+**Covered** once the scope's cost names it. A former subscription the scope does not bill keeps the
+cost already imported for it and is free for another connection. Cost already imported per
+subscription is not counted twice: the billing scope's rows replace the subscriptions' rows of the
+same charges.
+
+To switch back, choose **Subscriptions** the same way, remove `settings` in Terraform, or send
+`"settings": null` to the Public API's `PATCH /v1/connections/{connectionId}`. The connection then collects
+its subscriptions again and imports their past cost anew, which replaces the billing scope's rows of
+the same charges; the purchases and tax it imported at the billing account stay.
+
+### Rotating or removing the credentials
+
+Reset the service principal's credential in Azure, then use **Update credentials** on the
+connection page. A connection made with Terraform has no secret to rotate
+([Connect with Terraform](#connect-with-terraform)). To retire the connection, remove it in
+Costnative and delete the role assignments and the service principal in Azure, or run
+`terraform destroy`. Removing it erases the cost it imported
+([Remove a connection](/connect/manage-connections#remove-a-connection)).
+
+## Troubleshooting
+
+One heading per message, as the connection page shows it: under the connection checks, or as the
+reason beside a subscription on the **Subscriptions** card, where Azure's own words end the reason.
+**Run checks** runs the checks again.
+
+### Costnative could not authenticate with the Azure credentials.
+
+The tenant ID, app ID or client secret is wrong, or the secret has expired. Reset the secret in Azure and use **Update credentials** on
+the connection page ([Rotating or removing the credentials](#rotating-or-removing-the-credentials)).
+
+### Costnative could not read savings recommendations from Azure.
+
+Cost still arrives, and the connection shows as degraded until this is fixed. Azure Advisor refused
+the service principal on the subscription the message beside the check names. Cost Management
+Reader, the role the connection already needs, includes `Microsoft.Advisor/recommendations/read`;
+assign it on that subscription again, or at a management group covering it. Advisor's cost
+recommendations then appear under **Savings** after the next daily read. A billing role does not
+reach Advisor, so a connection at billing scope needs Cost Management Reader on the subscriptions
+the scope covers ([Billing scope](#billing-scope)).
+
+### Costnative could not list the commitments Azure holds.
+
+Cost still arrives, and the connection stays **Healthy**. Azure refused the list of reservations, of
+savings plans, or both: the service principal lacks Reservations Reader at
+`/providers/Microsoft.Capacity` or Savings plan Reader at `/providers/Microsoft.BillingBenefits`, and
+the message beside the check names which. Both roles are optional; assign them as
+[Add the commitment roles](#add-the-commitment-roles) shows, then **Run checks**. Until then
+**Commitments** names the connection above **Commitments held**.
+
+### Costnative could not read cost data from Azure.
+
+Signing in worked, but the Cost Details report could not be read. The reason beside each
+subscription on the **Subscriptions** card names the cause, and for a billing scope the reason under
+the check does; the headings below are the usual ones.
+
+### The service principal cannot read Cost Management at this subscription
+
+The principal has no **Cost Management Reader** assignment on the subscription or on a management
+group above it, or the assignment is not in effect yet: role assignments take a moment to
+propagate, and a failure right after creating them is not proof that the credentials are wrong.
+Assign the role ([How Costnative connects](#how-costnative-connects)), then **Run checks** a minute
+later; with Terraform, run `terraform apply` again.
+
+### The subscription was not found, or the service principal cannot see it
+
+The subscription ID is wrong, the principal has no assignment on it at all, or the subscription is
+not under an Enterprise Agreement or a Microsoft Customer Agreement: Azure's Cost Details API, which
+Costnative reads, does not serve pay-as-you-go subscriptions ([Prerequisites](#prerequisites)).
+Azure's own answer ends the reason.
+
+### Azure rejected the Cost Details request for this subscription
+
+Azure accepted the sign-in and knows the subscription, but refuses the Cost Details report for it.
+That is what a pay-as-you-go subscription answers; Azure's own words at the end of the reason tell
+it apart from a mistyped ID.
+
+### The service principal cannot read Cost Management at this enrollment
+
+The connection collects an Enterprise Agreement enrollment, and the principal has no Enrollment
+reader assignment on its billing account. Assign it with the billing role assignment call
+([Connect at billing scope](#connect-at-billing-scope)); the Azure portal does not show this
+assignment, so it is no place to check for it. Then **Run checks**.
+
+### The service principal cannot read Cost Management at this billing scope
+
+The connection collects a Microsoft Customer Agreement billing account or billing profile, and the
+principal holds neither Billing account reader on the billing account nor Billing profile reader on
+the billing profile. Grant one in the Azure portal
+([Connect at billing scope](#connect-at-billing-scope)), then **Run checks**.
+
+### The billing account or billing profile was not found, or the service principal cannot see it
+
+The ID in the scope is wrong, or names a billing account or billing profile the principal holds no
+role on. Compare it with the IDs under Cost Management + Billing in the Azure portal
+([Billing scope](#billing-scope)), and correct it on the connection
+([Switching between subscriptions and a billing scope](#switching-between-subscriptions-and-a-billing-scope)).
+
+### Azure rejected the Cost Details request for this billing scope
+
+Azure accepted the sign-in and knows the scope, but refuses the Cost Details report for it. That is
+what a pay-as-you-go billing account on the Microsoft Online Services Program answers, and
+Costnative imports such an account at neither scope ([Prerequisites](#prerequisites)).
+
+### Azure subscription … is already collected by another Azure connection in this organization
+
+Another connection's principal already imports the subscription, so this one lists it as
+**Unavailable** and imports the rest; a principal that reaches only such subscriptions is refused.
+Remove the role assignment from one of the two principals, or move the subscriptions by updating
+the existing connection's credentials instead of adding a connection
+([How Costnative connects](#how-costnative-connects)).
+
+
+
+---
+
+## Document: Terraform
+
+Costnative-Objekte mit dem Terraform-Provider als Code verwalten, Cloud-Konten im selben Apply verbinden und im Produkt angelegte Objekte unter Terraform bringen.
+
+URL: /de/developers/terraform
+
+
+# Terraform
+
+Costnative veröffentlicht einen Terraform-Provider und drei Cost-Access-Module in der öffentlichen Terraform Registry. Die Registry enthält die vollständige Referenz zu jeder Ressource und jeder Eingabe; diese Seite zeigt, wie Sie sie einrichten, wie sie zusammenspielen und wie im Produkt angelegte Objekte unter Terraform kommen.
+
+## Bevor Sie beginnen
+
+<PlanAvailability feature="ApiTokens" plan="Pro" />
+
+- Das Token für den Provider mit der vollständigen Vorlage **Lesen und schreiben** zu erstellen erfordert die Organisationsrolle Eigentümer: Nur ein Eigentümer gibt einem Organisations-Token Workspace-Berechtigungen, und allen anderen bietet der Dialog die Vorlage beschränkt auf das an, was sie vergeben dürfen; siehe [API-Authentifizierung](/de/api/authentication).
+- Der Provider kann, was die Berechtigungen seines Tokens erlauben, und nichts darüber hinaus. Er liest das Token beim Start, und `terraform plan` bricht ab, bevor etwas geändert wird, wenn eine Ressource eine Berechtigung braucht, die dem Token fehlt, und nennt diese Berechtigung.
+
+## Token erstellen
+
+<Stepper>
+
+1. Öffnen Sie **Einstellungen**, dann **API-Token**, und wählen Sie **API-Token erstellen**.
+2. Geben Sie unter **Name** einen Namen ein, der sagt, wo das Token läuft, etwa den Namen der Pipeline.
+3. Wählen Sie unter **Vorlage** die Vorlage **Lesen und schreiben**. Diese Vorlage wählt unter **Berechtigungen** alles außer der Gruppe **Benutzer, Teams und Kanäle**, einschließlich **Integrationen verwalten**, **Integrationen zu Arbeitsbereichen hinzufügen** und **Integrationen aus Arbeitsbereichen entfernen**, die `costnative_workspace_connection` braucht. Um `costnative_team`, `costnative_team_member`, `costnative_team_workspace_access` oder `costnative_notification_channel` zu verwalten oder ein Mitglied mit `costnative_user` nachzuschlagen, wählen Sie zusätzlich die Berechtigungen dieser Gruppe.
+4. Wählen Sie den **Ablauf** und dann **API-Token erstellen**.
+5. Kopieren Sie das Token aus **Ihr API-Token**. Es wird nur einmal angezeigt.
+
+</Stepper>
+
+:::caution
+**Lesen und schreiben** lässt **Benutzer, Teams und Kanäle** aus, deshalb wird ein Token allein aus dieser Vorlage abgewiesen, wenn es ein `costnative_team`, ein `costnative_team_member`, einen `costnative_team_workspace_access` oder eine `costnative_notification_channel` liest, anlegt, ändert oder löscht, und wenn es ein Mitglied mit `costnative_user` nachschlägt: Personen, Teams und Kanäle zu lesen erfordert **Mitglieder anzeigen**. Alle anderen Ressourcen funktionieren mit **Lesen und schreiben**, auch `costnative_workspace_connection`.
+:::
+
+Halten Sie das Token aus der Versionsverwaltung heraus: Übergeben Sie es in der Umgebungsvariable `COSTNATIVE_TERRAFORM_TOKEN` oder in einer sensiblen Variable, die Ihre Pipeline aus ihrem Secret-Store füllt.
+
+## Provider konfigurieren
+
+```hcl
+terraform {
+  required_providers {
+    costnative = {
+      source  = "costnative/costnative"
+      version = "~> 0.1.0"
+    }
+  }
+}
+
+provider "costnative" {
+  # Jede Einstellung ist hier optional; die Umgebungsvariablen unten füllen sie stattdessen.
+  # api_token    = var.costnative_token
+  # workspace_id = "wsp_..."
+  # base_url  = "https://api.costnative.com"
+  # timeout   = 30
+}
+```
+
+Legen Sie den Provider fest, wie es die `version`-Zeile oben tut. Jedes Release erhöht nur die letzte Zahl der Version. Mit `~> 0.1.0` holt `terraform init -upgrade` deshalb jedes neue. Ein Release ergänzt nur, was eine Konfiguration ausdrücken kann. Was ein Release ändert, steht in den [Release Notes](https://github.com/costnative/terraform-provider-costnative/releases).
+
+| Einstellung | Umgebungsvariable | Was sie tut |
+|---|---|---|
+| `api_token` | `COSTNATIVE_TERRAFORM_TOKEN` | Das Token. An einer der beiden Stellen erforderlich. |
+| `workspace_id` | `COSTNATIVE_WORKSPACE_ID` | Die Workspace-ID, beginnend mit `wsp_`, die workspace-bezogene Ressourcen ohne eigene `workspace_id` verwenden. |
+| `base_url` | `COSTNATIVE_BASE_URL` | Die Adresse der Public API. Standard ist `https://api.costnative.com`. Muss https verwenden; einfaches http wird nur für `localhost`, `127.0.0.1` und `::1` akzeptiert. |
+| `timeout` | keine | Wie lange eine Anfrage dauern darf, in Sekunden. Standard ist 30. |
+
+Eine Einstellung im Provider-Block geht ihrer Umgebungsvariable vor.
+
+## AWS im selben Apply verbinden
+
+Jedes Cost-Access-Modul legt in Ihrem eigenen Cloud-Konto den Lesezugriff an, den Costnative braucht:
+
+- [`costnative/cost-access/aws`](https://registry.terraform.io/modules/costnative/cost-access/aws/latest): die IAM-Rolle, die Costnative übernimmt, und in einem Verwaltungskonto den Kostenexport, den es liest.
+- [`costnative/cost-access/azurerm`](https://registry.terraform.io/modules/costnative/cost-access/azurerm/latest): einen Service Principal mit Lesezugriff auf Kostendaten.
+- [`costnative/cost-access/google`](https://registry.terraform.io/modules/costnative/cost-access/google/latest): Lesezugriff auf einen Abrechnungsexport.
+
+Die Module enthalten den Costnative-Provider nicht, sodass kein Costnative-Token in eine Cloud-Pipeline gelangt, solange Sie keines hinzufügen. Zusammen mit dem Provider legt ein Apply den Zugriff und die Verbindung an. Für AWS:
+
+```hcl
+terraform {
+  required_providers {
+    aws = {
+      source = "hashicorp/aws"
+    }
+    costnative = {
+      source  = "costnative/costnative"
+      version = "~> 0.1.0"
+    }
+  }
+}
+
+provider "aws" {
+  region = "us-east-1"
+}
+
+provider "costnative" {}
+
+# Der Principal, dem Ihre Rolle vertrauen muss, und die External ID Ihrer Organisation.
+data "costnative_provider_trust_identity" "this" {
+  provider_key = "aws"
+}
+
+module "costnative_aws" {
+  source  = "costnative/cost-access/aws"
+  version = "~> 0.1.0"
+
+  trusted_principal_arn = data.costnative_provider_trust_identity.this.principal_arn
+  external_id           = data.costnative_provider_trust_identity.this.external_id
+  bucket_name           = "acme-costnative-export"
+}
+
+resource "costnative_connection" "aws" {
+  provider_key = "aws"
+  name         = "AWS"
+  credentials  = module.costnative_aws.credentials
+  settings     = module.costnative_aws.settings
+}
+```
+
+Die neue Verbindung erscheint unter **Integrationen**; dort legen Sie fest, welche Workspaces ihre Kosten sehen ([Verbindungen verwalten](/de/connect/manage-connections)). Die Provider-Seiten behandeln jede Cloud vollständig, mit und ohne Terraform: [AWS](/de/connect/aws), [Azure](/de/connect/azure), [Google Cloud](/de/connect/gcp).
+
+## Objekte verwalten
+
+| Ressource | Was sie verwaltet |
+|---|---|
+| `costnative_workspace` | Einen Workspace, seine Währungseinstellungen, seine Zeitzone und die automatische Synchronisierung |
+| `costnative_connection` | Eine Verbindung zu einem Cloud-Konto |
+| `costnative_workspace_connection` | Eine in einem Workspace aktivierte Verbindung, und welche ihrer Konten der Workspace liest |
+| `costnative_provider_trust_identity` | Das Google-Cloud-Dienstkonto, das Costnative für Ihre Organisation betreibt |
+| `costnative_cost_report` | Einen gespeicherten Kostenbericht |
+| `costnative_business_metric` | Eine Geschäftskennzahl, deren Kosten pro Einheit ein Bericht zeigt; ihre Werte werden per CSV oder API importiert |
+| `costnative_folder` | Einen Berichtsordner |
+| `costnative_dashboard` | Ein Dashboard und der gespeicherte Filter, durch den seine Bericht-Widgets gelesen werden |
+| `costnative_dashboard_widget` | Ein Widget auf einem Dashboard: ein gespeicherter Kostenbericht als Diagramm, Tabelle oder KPI, oder Text |
+| `costnative_saved_filter` | Einen gespeicherten Filter |
+| `costnative_savings_view` | Eine gespeicherte Ansicht der Einsparungsliste eines Workspace: eine Phase und ihre Filter unter einem Namen |
+| `costnative_budget` | Ein Budget und seine Schwellen |
+| `costnative_cost_alert` | Eine Kostenwarnung |
+| `costnative_segment` | Ein Segment |
+| `costnative_allocation_rule` | Eine Zuordnungsregel |
+| `costnative_virtual_tag` | Ein virtuelles Tag |
+| `costnative_tag_policy` | Die Tag-Richtlinie eines Workspaces: die erforderlichen Tag-Schlüssel, die seine Kosten tragen müssen |
+| `costnative_report_schedule` | Einen Kostenbericht, der nach Zeitplan an Benachrichtigungskanäle gesendet wird |
+| `costnative_notification_channel` | Einen Benachrichtigungskanal: E-Mail, Slack, Microsoft Teams oder ein Webhook |
+| `costnative_team` | Ein Team |
+| `costnative_team_member` | Ein Mitglied der Organisation in einem Team, mit seiner Rolle dort |
+| `costnative_team_workspace_access` | Den Zugriff eines Teams auf einen Workspace und das Dashboard, das seine Mitglieder dort öffnen |
+
+Datenquellen lesen Workspaces, Verbindungen, Kostendaten, Kostenzusammenfassungen, Anomalien, die Potenziale in der Einsparungsliste eines Workspaces (`costnative_savings_findings`), die Berechtigungen Ihres Tarifs und das, wem eine AWS-Rolle vertrauen muss (`costnative_provider_trust_identity`).
+
+<FeatureStatus feature="CommitmentCoverage" />
+
+`costnative_commitments` liest die Reservierungen, Savings Plans und Committed Use Discounts, die die Verbindungen eines Workspaces halten.
+
+Ein Workspace mit einem Bericht und einem Budget:
+
+```hcl
+resource "costnative_workspace" "production" {
+  name     = "Production"
+  currency = "EUR"
+}
+
+resource "costnative_cost_report" "by_service" {
+  workspace_id  = costnative_workspace.production.id
+  name          = "Monthly cost by service"
+  date_interval = "thisMonth"
+  granularity   = "day"
+  group_by      = [{ dimension = "serviceName" }]
+}
+
+resource "costnative_budget" "monthly" {
+  workspace_id = costnative_workspace.production.id
+  name         = "Monthly cloud budget"
+  amount       = 10000
+  currency     = "EUR"
+  start_date   = "2026-01-01"
+  alerts = [
+    { threshold_percent = 80 },
+    { threshold_percent = 100 },
+  ]
+}
+```
+
+## Bestehende Objekte unter Terraform bringen
+
+Ein im Produkt oder über die Public API angelegtes Objekt kann Terraform verwalten, ohne es neu anzulegen. Schreiben Sie zuerst seinen `resource`-Block und importieren Sie es dann per ID mit `terraform import` oder einem `import`-Block:
+
+```bash
+terraform import costnative_cost_report.by_service crp_4d5e6f
+```
+
+```hcl
+import {
+  to = costnative_budget.monthly
+  id = "bud_7g8h9i"
+}
+```
+
+Die Form der ID hängt von der Ressource ab:
+
+| Ressource | Import-ID |
+|---|---|
+| Jede Ressource, die unten nicht steht | Die ID des Objekts |
+| `costnative_workspace_connection` | `<Workspace-ID>:<ID der Workspace-Verbindung>` |
+| `costnative_dashboard_widget` | `<Dashboard-ID>:<Widget-ID>` |
+| `costnative_team_member` | `<Team-ID>:<Benutzer-ID>` |
+| `costnative_team_workspace_access` | `<Team-ID>:<Workspace-ID>` |
+| `costnative_tag_policy` | Die ID des Workspace: Ein Workspace hat eine Tag-Richtlinie |
+
+`costnative_provider_trust_identity` lässt sich nicht importieren und braucht keinen Import: Costnative legt ein Dienstkonto pro Organisation an, und die Ressource liest es.
+
+Die ID eines Workspace, einer Verbindung, eines Kostenberichts, eines Dashboards oder eines Budgets ist der letzte Teil der Adresse seiner Seite im Produkt: Die ID beginnt mit `wsp_`, `prv_`, `crp_`, `dsh_` oder `bud_`. Die Datenquellen `costnative_workspaces` und `costnative_connections` listen Workspaces und Verbindungen mit ihren IDs, und die Listen-Endpunkte der Public API liefern die ID jedes anderen Objekts; siehe die [API-Referenz](/api).
+
+Führen Sie nach einem Import `terraform plan` aus. Ein Unterschied, den der Plan zeigt, besteht zwischen Ihrer Konfiguration und dem Objekt, wie es ist; passen Sie die Konfiguration an, bis der Plan leer ist, es sei denn, Sie wollen das Objekt ändern.
+
+## Wie es sich verhält
+
+- Eine Änderung im Produkt an einem von Terraform verwalteten Objekt erscheint beim nächsten Plan als Drift. Ein im Produkt gelöschtes Objekt fällt aus dem State, und der nächste Plan legt es wieder an.
+- `costnative_connection` versucht es bis zu drei Minuten erneut, während sich neuer Cloud-Zugriff verbreitet, etwa eine Rolle oder eine Dataset-Freigabe, die früher im selben Apply angelegt wurde. Eine Änderung am `name` einer Verbindung benennt sie an Ort und Stelle um: Die Verbindung behält ihre ID und die Kosten, die sie erfasst hat.
+- Ein `costnative_connection` zu zerstören entfernt die Verbindung und löscht die von ihr importierten Kosten, wie [das Entfernen im Produkt](/de/connect/manage-connections#verbindung-entfernen).
+- Eine Änderung der `workspace_id` eines Kostenberichts legt den Bericht im neuen Workspace neu an.
+- Ein `costnative_workspace_connection` ohne `account_ids` liest die gesamte Verbindung, einschließlich später erkannter Konten. Eine leere Menge wird abgelehnt. Eine Änderung von `account_ids` oder `is_enabled` aktualisiert ihn an Ort und Stelle. Eine Änderung von `workspace_id` oder `connection_id` legt ihn neu an.
+- Ihn anzulegen oder seine `account_ids` zu ändern entscheidet, welche Konten der Organisation der Workspace liest, deshalb braucht es ein Organisations-Token mit **Integrationen verwalten**, und `terraform plan` lehnt dafür ein Workspace-Token ab. Ein Workspace-Token kann `is_enabled` ändern und die Ressource zerstören.
+- Mit `is_enabled = false` liest der Workspace die Kosten und Anomalien der Verbindung nicht mehr, und die Verbindung verlässt seinen automatischen Zeitplan. Die Verknüpfung und ihre `account_ids` bleiben, und `true` stellt beides wieder her.
+- Ihn zu zerstören beendet, dass dieser Workspace die Verbindung liest; die Verbindung, ihre Kosten und andere Workspaces bleiben unberührt.
+- Die API gibt die Zugangsdaten eines Kanals nie zurück: Sie nennt den Host einer Webhook-Adresse als `urlHost` und, ob ein Webhook signiert wird, als `hasSigningSecret`.
+- `costnative_notification_channel` behält die angewendeten Adressen und Secrets, deshalb erscheint ein im Produkt geänderter Zugangswert nicht als Drift, ein entferntes Signatur-Secret dagegen schon. Ein importierter Kanal hält keine davon, bis der nächste Apply die der Konfiguration schreibt.
+- Ein Kanal der Slack-App lässt sich nicht mit Terraform verwalten, weil die Konsole ihn hinzufügt, umbenennt und entfernt. Nennen Sie ihn über seine ID in `channel_ids`.
+- Wenn Sie `signing_secret` aus einem `webhook`-Block entfernen, wird der Webhook nicht mehr signiert. Ein Webhook, der ohne eines angelegt wird, bekommt ein Secret von Costnative, das in `generated_signing_secret` steht.
+- Der Terraform-State enthält die `secret_credentials` einer Verbindung, die Webhook-Adressen eines Kanals und das Signatur-Secret eines Webhooks im Klartext. Als sensibel markiert werden sie nur in der Plan-Ausgabe verborgen. Legen Sie den State deshalb in einem verschlüsselten Backend mit eingeschränktem Zugriff ab.
+- Die Mitglieder eines Teams sind `costnative_team_member`-Ressourcen; `costnative_team` verwaltet nur seinen Namen.
+- Eine `costnative_savings_view` hält eine Phase der Liste und ihre Filter fest, wie eine [gespeicherte Ansicht](/de/optimization/savings#gespeicherte-ansichten) im Produkt. Die meisten Filter nehmen mehrere Werte, etwa `sources`, `kinds` und `efforts`, und ein Filter, den Sie aus der Konfiguration entfernen, fällt auch in der Ansicht weg. Potenziale liest Terraform nur: `costnative_savings_findings` listet sie, und im Produkt [führen Sie ein Potenzial durch seine Status](/de/optimization/savings#ein-potenzial-durch-seine-status-führen).
+
+## Verwandte Seiten
+
+- [API-Authentifizierung](/de/api/authentication)
+- [API-Referenz](/api)
+- [Verbindungen verwalten](/de/connect/manage-connections)
+
+
+
+---
+
+## Document: Azure verbinden
+
+Geben Sie einem Dienstprinzipal Cost Management Reader auf den Abonnements, die importiert werden sollen, oder eine Leserolle auf Ihrem Abrechnungskonto mit Enterprise Agreement oder Microsoft Customer Agreement, und fügen Sie ihn Costnative als Verbindung hinzu.
+
+URL: /de/connect/azure
+
+
+# Azure verbinden
+
+Costnative liest Azure-Kosten über einen Dienstprinzipal, den Sie erstellen. Eine Verbindung ist ein
+Dienstprinzipal und importiert entweder jedes Abonnement, dessen Kosten dieser Prinzipal lesen darf,
+oder einen Abrechnungsbereich: die ganze Rechnung einer Enterprise-Agreement-Registrierung oder
+eines Abrechnungskontos oder Abrechnungsprofils unter einem Microsoft Customer Agreement. Mehrere
+Abonnements brauchen also keine mehreren Verbindungen. Ein Abonnement importiert nur eine
+Verbindung, und zwar die, die es zuerst importiert hat.
+
+## Wie Costnative verbindet
+
+Eine Verbindung erfasst einen von zwei Bereichen. Diesen wählen Sie beim Hinzufügen der Verbindung und
+können ihn später wechseln
+([Zwischen Abonnements und Abrechnungsbereich wechseln](#zwischen-abonnements-und-abrechnungsbereich-wechseln)):
+
+- **Abonnements** importiert jedes Abonnement, auf dem der Prinzipal eine Azure-Rolle hat. Gebühren,
+  die dem Abrechnungskonto statt einem Abonnement berechnet werden, fehlen
+  ([Was nicht importiert wird](#was-nicht-importiert-wird)).
+- **Abrechnungskonto** importiert einen Abrechnungsbereich: jedes dort abgerechnete Abonnement, in
+  jedem Verzeichnis, dazu die Käufe, Steuern und Gutschriften, die dem Abrechnungskonto oder
+  Abrechnungsprofil berechnet werden. Dafür braucht der Prinzipal eine Leserolle der Abrechnung auf
+  diesem Bereich.
+
+Damit Ihre Reservierungen und Sparpläne unter
+[Commitments](/de/optimization/commitments#gehaltene-commitments) erscheinen, weisen Sie dem
+Dienstprinzipal außerdem **Reservations Reader** und **Savings plan Reader** zu. Beide sind optional
+und nur lesend, und Microsoft vergibt sie einmal für den ganzen Microsoft-Entra-Mandanten statt auf
+einem Abonnement ([Commitment-Rollen vergeben](#commitment-rollen-vergeben)).
+
+### Abonnements
+
+Eine integrierte Rolle ist erforderlich, zwei sind optional:
+
+- **Cost Management Reader** ist erforderlich. Damit listet Costnative die Abonnements, denen der
+  Prinzipal zugewiesen ist, liest den Cost-Details-Bericht, auf dem der Import aufbaut, und liest
+  einmal täglich die Kostenempfehlungen von Azure Advisor nach **Einsparungen**.
+- **Carbon Optimization Reader** ist optional. Damit liest Costnative einmal im Monat die
+  Emissionen, die Azure für das Abonnement meldet, in den
+  [Bericht zum CO2-Fußabdruck](/de/reporting/carbon). Die Rolle liest Emissionsdaten und sonst
+  nichts.
+- **Reader** ist optional. Costnative nutzt die Rolle nicht, und sie gewährt Lesezugriff auf jede
+  Ressource im Abonnement. Lassen Sie sie weg, solange Ihre eigenen Richtlinien sie nicht verlangen.
+
+Keine der Rollen kann etwas in Ihrem Abonnement ändern. Vergeben Sie weder `Contributor` noch `Owner`.
+
+Weisen Sie die Rolle je Abonnement zu oder einmalig auf einer Verwaltungsgruppe, die die zu
+importierenden Abonnements umfasst. Eine Zuweisung auf Verwaltungsgruppenebene deckt auch später hinzugefügte
+Abonnements ab.
+
+Erreicht ein zweiter Dienstprinzipal Abonnements, die bereits eine andere Verbindung importiert,
+wird er trotzdem verbunden und importiert die übrigen; die gemeinsamen bleiben bei der ersten
+Verbindung. Ein Prinzipal, der nur solche Abonnements erreicht, wird abgelehnt. Um Abonnements auf
+einen neuen Prinzipal zu übertragen, aktualisieren Sie die Zugangsdaten der bestehenden Verbindung, statt
+eine neue hinzuzufügen.
+
+### Abrechnungsbereich
+
+Die Einstellung `billing_scope` der Verbindung nennt den Bereich, in einer von drei Formen:
+
+| Vertrag | Bereich | `billing_scope` | Rolle für den Dienstprinzipal |
+|---|---|---|---|
+| Enterprise Agreement | Die Registrierung | `billingAccounts/<Registrierungsnummer>` | Enrollment reader auf dem Abrechnungskonto |
+| Microsoft Customer Agreement | Das Abrechnungskonto | `billingAccounts/<Abrechnungskonto-ID>` | Billing account reader auf dem Abrechnungskonto |
+| Microsoft Customer Agreement | Ein Abrechnungsprofil | `billingAccounts/<Abrechnungskonto-ID>/billingProfiles/<Abrechnungsprofil-ID>` | Billing profile reader auf dem Abrechnungsprofil oder Billing account reader auf dem Abrechnungskonto |
+
+Im Azure-Portal steht unter Kostenverwaltung + Abrechnung die ID eines Abrechnungskontos auf seiner
+Seite Eigenschaften; bei einem Enterprise Agreement ist es die Registrierungsnummer. Die ID eines
+Abrechnungsprofils steht auf der Seite Eigenschaften des Abrechnungsprofils. Übernehmen Sie die IDs
+genau so, wie das Portal sie zeigt. Costnative lehnt Abteilungen und Registrierungskonten einer
+Registrierung, Rechnungsabschnitte eines Abrechnungsprofils und Verwaltungsgruppen ab: Die ersten
+drei enthalten nur Nutzung, die eine Abonnement-Verbindung ohnehin importiert, und den
+Cost-Details-Bericht von Azure gibt es für Verwaltungsgruppen nicht. Abrechnung über einen Cloud
+Solution Provider (CSP) wird nicht unterstützt.
+
+Laut Microsoft lesen diese Leserollen der Abrechnung die Kosten jedes Abonnements, das unter dem
+Bereich abgerechnet wird, auch in anderen Microsoft-Entra-Verzeichnissen, und dürfen in Cost
+Management zusätzlich Budgets und Exporte anlegen, ändern und löschen. Costnative nutzt die Rolle
+nur zum Lesen von Kosten und legt in Azure nichts an, ändert nichts und löscht nichts.
+
+Empfehlungen unter **Einsparungen** und der [Bericht zum CO2-Fußabdruck](/de/reporting/carbon)
+werden je Abonnement gelesen, und eine Rolle der Abrechnung reicht nicht bis dorthin. Bei einem
+Abrechnungsbereich liest Costnative sie für jedes Abonnement, das der Bereich umfasst, mit den
+Rollen, die auch eine Abonnement-Verbindung nutzt: Cost Management Reader für Empfehlungen und
+Carbon Optimization Reader für Emissionen, auf jedem Abonnement oder auf einer Verwaltungsgruppe
+darüber. Die Abonnements, die der Prinzipal nicht lesen kann, werden gemeldet, wie bei einer
+Abonnement-Verbindung.
+
+Ein Abonnement wird auch hier nur einmal importiert. Umfasst ein Abrechnungsbereich ein Abonnement,
+das bereits eine andere Azure-Verbindung Ihrer Organisation importiert, verwirft die Verbindung
+des Abrechnungsbereichs die Kosten dieses Abonnements, und die Seiten beider Verbindungen sagen das.
+Eine später hinzugefügte Abonnement-Verbindung listet die Abonnements, die bereits ein
+Abrechnungsbereich umfasst, als **Nicht verfügbar**. Auch eine Rechnung wird nur über eine
+Verbindung importiert: Ein Abrechnungsbereich, der einen Teil des Abrechnungsbereichs einer anderen
+Verbindung abrechnet, also dieselbe Registrierung oder ein MCA-Abrechnungskonto und eines seiner
+Abrechnungsprofile, wird abgelehnt, damit seine Käufe, Steuern und Gutschriften nicht doppelt zählen.
+Zwei Abrechnungsprofile eines Abrechnungskontos können zwei Verbindungen sein.
+
+## Was nicht importiert wird
+
+Eine Verbindung auf Abonnementebene liest Kosten je Abonnement. Gebühren, die dem Abrechnungskonto
+oder dem Abrechnungsprofil statt einem Abonnement berechnet werden, werden nicht importiert:
+Steuern, Käufe unter einem Microsoft Customer Agreement (Reservierungen, Sparpläne und
+Marketplace-Käufe auf dem Abrechnungsprofil) und andere Gebühren des Abrechnungsprofils. Ebenso
+wenig Gutschriften und Vorauszahlungen, etwa Azure-Guthabenangebote, Sponsorings und
+Vorauszahlungsguthaben: Microsoft verrechnet sie auf der Rechnung, beim Abrechnungskonto oder
+Abrechnungsprofil, daher zeigt **Gutschriften einbeziehen** keine davon. Ihre Azure-Summen in
+Costnative können deshalb um diese Gebühren unter und um diese Gutschriften über Ihrer Rechnung
+liegen.
+
+Eine Verbindung im [Abrechnungsbereich](#abrechnungsbereich) importiert die Käufe, Steuern und
+Gutschriften, die dem Abrechnungskonto oder Abrechnungsprofil berechnet werden, neben den Kosten
+jedes dort abgerechneten Abonnements.
+
+## Voraussetzungen
+
+- Die Organisationsrolle Eigentümer oder Integrationsverantwortliche Person in Costnative.
+- In Azure das Recht, in Ihrem Microsoft-Entra-Mandanten eine Anwendung zu registrieren.
+- Für Abonnements das Recht, auf den Abonnements oder der Verwaltungsgruppe, die importiert werden
+  sollen, Rollen zuzuweisen.
+- Für einen Abrechnungsbereich das Recht, seine Rolle der Abrechnung zu vergeben: die Rolle
+  enrollment writer auf einer Enterprise-Agreement-Registrierung, Billing account owner auf einem
+  Abrechnungskonto unter einem Microsoft Customer Agreement oder Billing profile owner auf dessen
+  Abrechnungsprofil.
+- Optional, für Reservierungen und Sparpläne unter **Commitments**: User Access Administrator auf der
+  Stammebene Ihres Mandanten, die eine Person mit der Rolle Global Administrator durch
+  [Erhöhen des Zugriffs](https://learn.microsoft.com/de-de/azure/role-based-access-control/elevate-access-global-admin)
+  erhält ([Commitment-Rollen vergeben](#commitment-rollen-vergeben)).
+- Ein Enterprise Agreement oder ein Microsoft Customer Agreement. Die Cost Details API von Azure,
+  die Costnative liest, bedient Pay-as-you-go-Abonnements im Microsoft Online Services Program in
+  keinem der beiden Bereiche, und die Verbindungsprüfung sagt das.
+
+## Verbinden
+
+### Mit der Azure CLI verbinden
+
+Prüfen Sie, in welchem Mandanten und Abonnement Sie arbeiten:
+
+```shell
+az account show --query '{tenantId:tenantId,subscriptionId:id,subscriptionName:name}' --output table
+```
+
+Erstellen Sie den Dienstprinzipal. Die Ausgabe enthält `appId`, `password` und `tenant`. Das Passwort
+lässt sich später nicht erneut abrufen, speichern Sie es also jetzt in Ihrem Passwortmanager.
+
+```shell
+az ad sp create-for-rbac --name "Costnative" --output json
+```
+
+Vergeben Sie ihm Cost Management Reader, auf jedem Abonnement, das importiert werden soll, oder einmalig
+auf einer Verwaltungsgruppe. Der zweite Befehl ist optional: Er vergibt Carbon Optimization Reader
+auf derselben Ebene, für den Bericht zum CO2-Fußabdruck.
+
+<CodeTabs>
+
+```shell title="Abonnement"
+SUBSCRIPTION_ID="$(az account show --query id --output tsv)"
+APP_ID="<die appId aus dem vorherigen Schritt>"
+
+az role assignment create --assignee "$APP_ID" \
+  --role "Cost Management Reader" --scope "/subscriptions/$SUBSCRIPTION_ID"
+
+az role assignment create --assignee "$APP_ID" \
+  --role "Carbon Optimization Reader" --scope "/subscriptions/$SUBSCRIPTION_ID"
+```
+
+```shell title="Verwaltungsgruppe"
+MANAGEMENT_GROUP_ID="<Ihre Verwaltungsgruppen-ID>"
+APP_ID="<die appId aus dem vorherigen Schritt>"
+
+az role assignment create --assignee "$APP_ID" \
+  --role "Cost Management Reader" \
+  --scope "/providers/Microsoft.Management/managementGroups/$MANAGEMENT_GROUP_ID"
+
+az role assignment create --assignee "$APP_ID" \
+  --role "Carbon Optimization Reader" \
+  --scope "/providers/Microsoft.Management/managementGroups/$MANAGEMENT_GROUP_ID"
+```
+
+</CodeTabs>
+
+Rollenzuweisungen brauchen einen Moment, bis sie wirksam sind. Ein Autorisierungsfehler unmittelbar
+danach bedeutet nicht, dass die Zugangsdaten falsch sind.
+
+Fügen Sie dann die Verbindung in Costnative hinzu:
+
+<Stepper>
+
+1. Öffnen Sie **Einstellungen**, dann **Integrationen**, und wählen Sie **Azure**.
+2. Öffnen Sie den Tab **Verbinden** und wählen Sie **Dienstprinzipal hinzufügen**.
+3. Füllen Sie die vier Felder aus:
+
+   | Feld | Wert |
+   |---|---|
+   | **Anzeigename** | Vorausgefüllt mit Microsoft Azure, oder mit Microsoft Azure 2 und höher, wenn eine Verbindung schon so heißt; übernehmen Sie ihn oder geben Sie einen beliebigen Namen ein, etwa Production |
+   | **Microsoft-Entra-Mandanten-ID** | `tenant` des Dienstprinzipals |
+   | **App-ID des Dienstprinzipals** | `appId` des Dienstprinzipals |
+   | **Kennwort des Dienstprinzipals** | `password` des Dienstprinzipals |
+
+4. Wählen Sie **Verbindung testen**, um jede Prüfung zu sehen, oder **Verbinden**, um zu speichern.
+
+</Stepper>
+
+<Framed caption="Der Dialog Dienstprinzipal hinzufügen, geöffnet aus dem Tab Verbinden.">
+  ![Der Dialog Dienstprinzipal hinzufügen mit dem Anzeigename Microsoft Azure, den leeren Feldern Microsoft-Entra-Mandanten-ID, App-ID des Dienstprinzipals und Kennwort des Dienstprinzipals, die jeweils sagen, woher ihr Wert kommt, dem Bereich Abonnements sowie den Schaltflächen Abbrechen, Verbindung testen und Verbinden](/screenshots/de/azure-add-account.png)
+</Framed>
+
+Es gibt kein Abonnementfeld: Welche Abonnements importiert werden, entscheiden Ihre
+Rollenzuweisungen, und Costnative liest das aus Azure. Costnative prüft die Zugangsdaten vor dem
+Speichern gegen die Cost-Details-API. Eine Verbindung, die gespeichert wird, kann Ihre Kosten also
+lesen. Antwortet Azure bei dieser Prüfung nicht, wird die Verbindung trotzdem gespeichert und
+automatisch erneut geprüft.
+
+### Im Abrechnungsbereich verbinden
+
+Erstellen Sie den Dienstprinzipal mit `az ad sp create-for-rbac`, wie
+[Mit der Azure CLI verbinden](#mit-der-azure-cli-verbinden) zeigt. Seine Rollenzuweisungen auf
+Abonnements braucht es nur für Empfehlungen und CO2-Emissionen
+([Abrechnungsbereich](#abrechnungsbereich)). Vergeben Sie ihm dann die Rolle der Abrechnung.
+
+Bei einem Enterprise Agreement ist das die Rolle Enrollment reader. Ein Dienstprinzipal erhält sie
+nur über die API für Rollenzuweisungen der Abrechnung von Azure: Das Azure-Portal bietet sie für
+einen Dienstprinzipal nicht an und zeigt die Zuweisung auch nicht. Führen Sie Folgendes als Person
+mit der Rolle enrollment writer auf der Registrierung aus:
+
+```shell
+ENROLLMENT_NUMBER="<Ihre Registrierungsnummer>"
+APP_ID="<die appId des Dienstprinzipals>"
+TENANT_ID="<der tenant des Dienstprinzipals>"
+PRINCIPAL_ID="$(az ad sp show --id "$APP_ID" --query id --output tsv)"
+ASSIGNMENT_ID="$(uuidgen | tr '[:upper:]' '[:lower:]')"
+
+az rest --method put \
+  --url "https://management.azure.com/providers/Microsoft.Billing/billingAccounts/$ENROLLMENT_NUMBER/billingRoleAssignments/$ASSIGNMENT_ID?api-version=2019-10-01-preview" \
+  --body "{\"properties\": {
+    \"principalId\": \"$PRINCIPAL_ID\",
+    \"principalTenantId\": \"$TENANT_ID\",
+    \"roleDefinitionId\": \"/providers/Microsoft.Billing/billingAccounts/$ENROLLMENT_NUMBER/billingRoleDefinitions/24f8edb6-1668-4659-b5e2-40bb5f3a7d7e\"
+  }}"
+```
+
+`principalId` ist die Objekt-ID des Dienstprinzipals, die Microsoft Entra ID unter
+Unternehmensanwendungen zeigt und die `az ad sp show` zurückgibt. Mit der Objekt-ID der Anwendung
+unter App-Registrierungen schlägt der Aufruf fehl. `24f8edb6-1668-4659-b5e2-40bb5f3a7d7e` ist die
+Rolle Enrollment reader, und die Antwort `200 OK` bedeutet, dass sie zugewiesen ist.
+
+Bei einem Microsoft Customer Agreement vergeben Sie die Rolle im Azure-Portal, wie für eine Person:
+
+<Stepper>
+
+1. Öffnen Sie Kostenverwaltung + Abrechnung und wählen Sie das Abrechnungskonto oder, für ein
+   Abrechnungsprofil als Bereich, das Abrechnungsprofil unter Abrechnungsprofile.
+2. Wählen Sie Zugriffssteuerung (IAM), dann Hinzufügen.
+3. Wählen Sie Billing account reader auf dem Abrechnungskonto oder Billing profile reader auf dem
+   Abrechnungsprofil.
+4. Suchen Sie den Dienstprinzipal über seinen Namen, `Costnative`, wenn Sie ihn wie oben erstellt
+   haben, wählen Sie ihn aus und wählen Sie Hinzufügen.
+
+</Stepper>
+
+Fügen Sie die Verbindung dann in Costnative hinzu, wie
+[Mit der Azure CLI verbinden](#mit-der-azure-cli-verbinden) zeigt: Wählen Sie im Dialog
+**Dienstprinzipal hinzufügen** die Option **Abrechnungskonto**, dann Ihren Vertrag, und geben Sie die IDs ein. Costnative
+prüft vor dem Speichern, ob der Prinzipal den Cost-Details-Bericht im Bereich lesen kann. Abonnements
+findet es dabei noch keine: Die Abonnements erscheinen, sobald ihre Kosten ankommen
+([Nach dem Verbinden](#nach-dem-verbinden)).
+
+### Commitment-Rollen vergeben
+
+Optional. Mit zwei weiteren Rollen listet Costnative Ihre Azure-Reservierungen und -Sparpläne unter
+[Commitments](/de/optimization/commitments#gehaltene-commitments). Microsoft vergibt sie nicht auf
+einem Abonnement, sondern einmal für den ganzen Microsoft-Entra-Mandanten, auf einer eigenen Ebene:
+
+| Rolle | Bereich | Was sie liest |
+|---|---|---|
+| **Reservations Reader** | `/providers/Microsoft.Capacity` | Jede Reservierung im Mandanten |
+| **Savings plan Reader** | `/providers/Microsoft.BillingBenefits` | Jeden Sparplan im Mandanten |
+
+Beide sind nur lesend: Keine von beiden kann eine Reservierung oder einen Sparplan kaufen, ändern
+oder kündigen. Um eine Rolle auf diesen Ebenen zuzuweisen, brauchen Sie User Access Administrator auf
+der Stammebene des Mandanten, die eine Person mit der Rolle Global Administrator durch
+[Erhöhen des Zugriffs](https://learn.microsoft.com/de-de/azure/role-based-access-control/elevate-access-global-admin)
+erhält. Im Azure-Portal können nur Personen mit der Rolle Global Administrator sie zuweisen.
+Microsoft beschreibt die Zuweisung mit Azure PowerShell
+([Reservierungen](https://learn.microsoft.com/de-de/azure/cost-management-billing/reservations/manage-reservations-rbac-powershell),
+[Sparpläne](https://learn.microsoft.com/de-de/azure/cost-management-billing/savings-plan/permission-view-manage)).
+Führen Sie sie mit diesem Zugriff aus:
+
+```powershell
+Connect-AzAccount -Tenant "<der tenant des Dienstprinzipals>"
+$PrincipalId = (Get-AzADServicePrincipal -ApplicationId "<die appId des Dienstprinzipals>").Id
+
+New-AzRoleAssignment -PrincipalId $PrincipalId -RoleDefinitionName "Reservations Reader" -Scope "/providers/Microsoft.Capacity"
+New-AzRoleAssignment -PrincipalId $PrincipalId -RoleDefinitionName "Savings plan Reader" -Scope "/providers/Microsoft.BillingBenefits"
+```
+
+`-PrincipalId` ist die Objekt-ID des Dienstprinzipals, die Microsoft Entra ID unter
+Unternehmensanwendungen zeigt. Das Azure-Portal zeigt so erstellte Zuweisungen nicht an;
+`Get-AzRoleAssignment -ObjectId $PrincipalId` listet sie. Mit Terraform setzen Sie stattdessen
+`grant_commitments = true` am Modul ([Mit Terraform verbinden](#mit-terraform-verbinden)) und führen
+das Apply mit demselben Zugriff aus. Ohne die Rollen kommen Kosten und alles andere weiterhin an
+wie bisher.
+
+### Mit Terraform verbinden
+
+Das Modul `costnative/cost-access/azurerm` registriert die Anwendung, fügt ihr die
+Verbundanmeldeinformationen hinzu, die Costnative vertrauen, und weist die Rollen zu. Ein geheimer
+Clientschlüssel entsteht dabei nicht, auch nicht im State. Die Ressource `costnative_provider_trust_identity` liefert
+den Antragstellerbezeichner, dem die Verbundanmeldeinformationen vertrauen, und die Ausgabe
+`credentials` des Moduls speist `costnative_connection` direkt:
+
+```hcl
+provider "azurerm" {
+  subscription_id = "<zu importierendes Abonnement>"
+  features {}
+}
+
+provider "azuread" {}
+
+resource "costnative_provider_trust_identity" "azure" {
+  provider_key = "azure"
+}
+
+module "costnative_azure" {
+  source  = "costnative/cost-access/azurerm"
+  version = "~> 0.1.0"
+
+  federated_subject = costnative_provider_trust_identity.azure.subject
+
+  # Die Abonnements eines Mandanten, Verwaltungsgruppen, deren Abonnements die Rollen erben, oder
+  # beides, alle über diese eine Verbindung importiert.
+  subscription_ids     = ["<zu importierendes Abonnement>"]
+  management_group_ids = []
+
+  # Optional: true vergibt auch die Commitment-Rollen für den Mandanten, was erhöhten Zugriff braucht.
+  grant_commitments = false
+}
+
+resource "costnative_connection" "azure" {
+  provider_key = "azure"
+  name         = "Azure"
+  credentials  = module.costnative_azure.credentials
+  settings     = module.costnative_azure.settings
+}
+```
+
+| Eingabe oder Ausgabe des Moduls | Was sie bewirkt |
+|---|---|
+| `subscription_ids` | Die Abonnements eines Mandanten, die die Rollen erhalten |
+| `management_group_ids` | Verwaltungsgruppen, angegeben mit ihrer ID, deren Abonnements die Rollen erben, auch später hinzugefügte. Die ID der Stammverwaltungsgruppe ist die Mandanten-ID. Eine Zuweisung dort braucht Owner oder User Access Administrator auf der Gruppe |
+| `grant_carbon` | Weist neben Cost Management Reader auch Carbon Optimization Reader zu. `false` hält die Abonnements aus dem Bericht zum CO2-Fußabdruck heraus |
+| `grant_commitments`, `grant_idle_resources` | `true` weist auch die [optionalen Rollen](/de/connect/azure/optional-roles#mit-terraform) zu |
+| `name` | Der Anzeigename der Anwendung, standardmäßig `costnative`. Im Mandanten darf es ihn noch nicht geben |
+| `assignment_scopes` | Eine Ausgabe: jeder Bereich, auf dem das Modul die Rollen zugewiesen hat |
+
+Einen geheimen Clientschlüssel bietet das Modul nicht an. Für einen Mandanten, der keine
+Verbundanmeldeinformationen erlaubt, nutzen Sie [die Azure CLI](#mit-der-azure-cli-verbinden).
+
+`costnative_connection` versucht es bis zu zehn Minuten erneut, während Azure eine neue Rollenzuweisung
+oder neue Anmeldeinformationen übernimmt.
+
+## Daten und Aktualität
+
+Beim Verbinden werden die Kosten jedes Abonnements so weit zurück importiert, wie der rückwirkende
+Import Ihres Tarifs reicht, höchstens sechs Monate
+([Verbindungen verwalten](/de/connect/manage-connections#wie-es-sich-verhält)). Eine später vergebene
+Rolle auf einem weiteren Abonnement braucht keine neue Verbindung: Das Abonnement erscheint nach der
+nächsten Prüfung, und seine erste Erfassung reicht auf dieselbe Weise zurück, gerechnet ab dem Tag,
+an dem es erscheint.
+
+Ein Abrechnungsbereich wird auf dieselbe Weise rückwirkend importiert. Ein Abonnement, das später zur
+Registrierung oder zum Abrechnungsprofil hinzukommt, braucht keine neue Rolle: Seine Kosten kommen
+mit dem Rest der Rechnung.
+
+:::note
+Ein Tag eines Abonnements oder des Abrechnungsbereichs, den eine Verbindung erfasst, seine Berichte
+über tatsächliche und amortisierte Kosten zusammen, darf höchstens 2.560.000 Zeilen und 4 GiB
+Kostendaten enthalten. Ein Abrechnungsbereich bringt den ganzen Tag einer Registrierung oder eines
+Abrechnungsprofils unter diese eine Grenze. Ein größerer Tag stoppt die Verbindung mit einem Fehler,
+der den Tag nennt, statt ihn nur zum Teil zu importieren; wenden Sie sich über das
+[Kontaktformular](https://costnative.com/de/kontakt) an den Costnative-Support.
+:::
+
+### Reservierungen und Sparpläne
+
+Mit den [Commitment-Rollen](#commitment-rollen-vergeben) listet Costnative die Reservierungen und
+Sparpläne des Mandanten unter **Gehaltene Commitments**
+([Commitments](/de/optimization/commitments#gehaltene-commitments)). Azure listet jedes Commitment im
+Mandanten, daher listet eine Verbindung die, die auf einen gemeinsamen Bereich oder eine
+Verwaltungsgruppe angewendet sind, und die, die auf ein einzelnes Abonnement angewendet sind, nur
+dann, wenn die Verbindung dieses Abonnement importiert.
+
+### CO2-Emissionen
+
+Azure veröffentlicht die Emissionen jedes Monats bis zum 19. des Folgemonats und stellt die letzten
+zwölf Monate bereit. Costnative liest sie am 22.
+([CO2-Fußabdruck](/de/reporting/carbon#wie-es-sich-verhält)), für jedes Abonnement, das die
+Verbindung importiert. Jedes davon braucht Carbon Optimization Reader: Fehlt die Rolle bei einem,
+verweigert Azure dieses Abonnement, und der Monat der Verbindung wird als Ganzes verweigert statt
+unvollständig gezeigt. Der Bericht zum CO2-Fußabdruck nennt dann die Abonnements, die die Rolle
+brauchen. Azure nennt für diese Zahlen keine Bilanzierungsmethode und keine Dienstkategorie, daher
+zeigt der Bericht sie als **Methode nicht angegeben** und nach Ressourcentyp.
+
+Bei einem Abrechnungsbereich sind das die Abonnements, die der Bereich umfasst, und die Rolle der
+Abrechnung reicht nicht bis zu ihren Emissionen: Vergeben Sie Carbon Optimization Reader auf ihnen oder auf
+einer Verwaltungsgruppe darüber.
+
+## Berichtsdimensionen
+
+Was jede Gruppierungsdimension eines [Kostenberichts](/de/cost-reports/explore) für eine
+Azure-Verbindung enthält und aus welcher Spalte von Cost Details sie stammt.
+
+| Dimension | Bei Azure | Quelle |
+|---|---|---|
+| **Anbieter** | `azure` | Die Verbindung |
+| **Anbietername** | `Microsoft Azure`; bei einer Marketplace-Position der Publisher | `PublisherType`, `PublisherName` |
+| **Unterkonto** | Die ID des Abonnements; im Abrechnungsbereich bei einer Position ohne Abonnement die ID des Abrechnungskontos | `SubscriptionId`, sonst `BillingAccountId` |
+| **Dienst** | Der Dienst oder, wenn die Zeile keinen nennt, die Meter-Kategorie | `ServiceName`, sonst `MeterCategory` |
+| **Region** | Der Name des Ressourcenstandorts, etwa `West Europe`; `Global` bei einer Position ohne Standort | `ResourceLocation` |
+| **Ressource** | Der Name der Ressource oder das letzte Segment ihrer ID | `ResourceName`, sonst `ResourceId` |
+| **Kostenkategorie** | Usage (ungenutzte Reservierungen und Savings Plans eingeschlossen), Purchase (Erstattungen eingeschlossen), Tax oder Credit; jeder andere Charge Type ist Adjustment | `ChargeType` |
+| **Dienstkategorie** | Die FOCUS-Kategorie der Zählerkategorie; Cognitive Services, Foundry Models und Azure Machine Learning sind AI and Machine Learning | `MeterCategory`, `MeterSubCategory` |
+| **SKU** | Der Name des Zählers, etwa `gpt-4o-Input-global Tokens` | `MeterName` |
+| **SKU-ID** | Die ID des Zählers | `MeterId` |
+| **Ressourcentyp** | Der Typ der Ressource, wie Cost Details ihn angibt | `ResourceType` |
+| **Produktfamilie** | Die Dienstfamilie, etwa `Compute` oder `Storage` | `ServiceFamily` |
+| **Ressourcengruppe** | Die Ressourcengruppe, aus der ID der Ressource in Kleinbuchstaben gelesen, sodass `RG-App` und `rg-app` eine Gruppe sind | `ResourceId` |
+| **Rechnungs-ID** | Die Rechnung, auf der die Position abgerechnet wird | `InvoiceId` |
+| **Rechnungssteller** | Der Partner oder Wiederverkäufer, der die Position in Rechnung stellt; `Microsoft`, wo es keinen gibt | `PartnerName`, sonst `ResellerName` |
+| **Abrechnungszeitraum** | Der abgerechnete Monat, etwa `2026-03` | `BillingPeriodStartDate` |
+| **Vorgang**, **Kostenbeschreibung** | Nie gefüllt; Cost Details gibt keines davon an | |
+| **Tag** | Jeder Schlüssel der Tags der Zeile | `Tags` |
+| **Segment** | Ihre Zuordnungsregeln | [Segmente und Zuordnungsregeln](/de/allocation/segments) |
+| **Cluster**, **Namespace** | Nie gefüllt; sie tragen Kubernetes-Kosten ([Kubernetes verbinden](/de/connect/kubernetes)) | |
+| **Virtueller Tag** | Ihre Regeln für virtuelle Tags | [Virtuelle Tags](/de/allocation/virtual-tags) |
+
+Ein Azure-Zähler, der je tausend oder je Million Tokens abrechnet, Einheit `1K` oder `1M` bei einem Zähler namens `… Tokens`, wird mit seiner Nutzung als `Tokens` gespeichert, einzeln gezählt, sodass die Messgröße **Nutzung** sie mit den Tokens anderer Anbieter summiert.
+
+## Aktualisieren oder trennen
+
+### Nach dem Verbinden
+
+Der Tab **Verwalten** listet die Verbindung unter ihrem Anzeigenamen, mit ihrer Mandanten-ID in
+einer eigenen Spalte und ihrer **App-ID**. Über das Zahnrad daneben sehen Sie, ob die Zugangsdaten
+noch funktionieren, welche Workspaces die Verbindung speist, welche Abrechnungsmonate importiert
+wurden und eine Karte **Abonnements** mit jedem Abonnement, das der Prinzipal erreicht, und was die
+Verbindung mit jedem tut.
+
+Ein Abonnement, das der Prinzipal zwar sieht, dessen Kosten er aber nicht lesen kann, oder eines, das
+bereits eine andere Verbindung importiert, wird als **Nicht verfügbar** mit Begründung gelistet,
+statt gesund auszusehen und nie Daten zu liefern. Was Azure selbst dazu meldet, steht im Wortlaut
+von Azure am Ende der Begründung.
+
+Bei einem Abrechnungsbereich zeigt die Seite den Bereich, den die Verbindung erfasst, und die Karte
+**Abonnements** listet die Abonnements, die die Kosten des Bereichs bisher genannt haben, als
+**Abgedeckt**. Ein Abonnement, dessen Kosten bereits eine andere Azure-Verbindung importiert, wird
+auf den Seiten beider Verbindungen genannt, und seine Kosten bleiben bei dieser Verbindung.
+
+**Prüfungen ausführen** auf der Verbindungsseite führt die Prüfungen auf Anfrage erneut aus und
+meldet jede einzeln, sodass ein Fehler den fehlgeschlagenen Schritt benennt: die Anmeldung oder das
+Lesen der Kostendaten. Die Ausführung läuft im Hintergrund, und die Seite aktualisiert sich selbst,
+sobald sie fertig ist.
+
+### Zwischen Abonnements und Abrechnungsbereich wechseln
+
+Eine Verbindung wechselt ihren Bereich an Ort und Stelle, und ihre Zugangsdaten bleiben. Um zu einem
+Abrechnungsbereich zu wechseln, vergeben Sie zuerst die Rolle der
+Abrechnung ([Im Abrechnungsbereich verbinden](#im-abrechnungsbereich-verbinden)), nutzen Sie dann
+**Zugangsdaten aktualisieren** auf der Verbindungsseite, wählen Sie **Abrechnungskonto** und geben
+Sie die IDs ein. Costnative
+prüft den Bereich mit den gespeicherten Zugangsdaten, bevor es ihn speichert, und eine abgelehnte
+Prüfung ändert nichts. Ab dann erfasst die Verbindung den Abrechnungsbereich und listet jedes
+Abonnement als **Abgedeckt**, sobald die Kosten des Bereichs es nennen. Ein bisheriges Abonnement,
+das der Bereich nicht abrechnet, behält die bereits dafür importierten Kosten und steht einer anderen
+Verbindung frei. Bereits je Abonnement importierte Kosten zählen nicht doppelt: Die Zeilen des
+Abrechnungsbereichs ersetzen die Zeilen der Abonnements für dieselben Gebühren.
+
+Um zurückzuwechseln, wählen Sie auf dieselbe Weise **Abonnements**, entfernen Sie `settings` in
+Terraform oder senden Sie `"settings": null` an `PATCH /v1/connections/{connectionId}` der Public API. Die Verbindung erfasst
+dann wieder ihre Abonnements und importiert deren vergangene Kosten neu, was die Zeilen des
+Abrechnungsbereichs für dieselben Gebühren ersetzt; die Käufe und Steuern, die sie beim
+Abrechnungskonto importiert hat, bleiben.
+
+### Zugangsdaten wechseln oder entfernen
+
+Setzen Sie die Zugangsdaten des Dienstprinzipals in Azure zurück und nutzen Sie dann
+**Zugangsdaten aktualisieren** auf der Verbindungsseite. Eine mit Terraform angelegte Verbindung hat
+kein Secret, das zu wechseln wäre ([Mit Terraform verbinden](#mit-terraform-verbinden)). Zum
+Stilllegen entfernen Sie die Verbindung in Costnative und löschen in Azure die Rollenzuweisungen
+und den Dienstprinzipal, oder Sie führen `terraform destroy` aus. Das Entfernen löscht die von ihr
+importierten Kosten ([Verbindung entfernen](/de/connect/manage-connections#verbindung-entfernen)).
+
+## Fehlerbehebung
+
+Eine Überschrift je Meldung, wie die Verbindungsseite sie zeigt: unter den Verbindungsprüfungen oder
+als Begründung neben einem Abonnement auf der Karte **Abonnements**, wo der Wortlaut von Azure die
+Begründung beendet. **Prüfungen ausführen** führt die Prüfungen erneut aus.
+
+### Costnative konnte sich nicht mit den Azure-Zugangsdaten anmelden.
+
+Mandanten-ID, App-ID oder Client-Secret sind falsch, oder das Secret ist abgelaufen. Setzen Sie das Secret in Azure zurück und verwenden Sie
+**Zugangsdaten aktualisieren** auf der Verbindungsseite
+([Zugangsdaten wechseln oder entfernen](#zugangsdaten-wechseln-oder-entfernen)).
+
+### Costnative konnte keine Sparempfehlungen von Azure lesen.
+
+Kosten kommen weiterhin an, und die Verbindung gilt als beeinträchtigt, bis das behoben ist. Azure
+Advisor hat den Dienstprinzipal auf dem Abonnement abgewiesen, das die Meldung neben der Prüfung
+nennt. Cost Management Reader, die Rolle, die die Verbindung ohnehin braucht, enthält
+`Microsoft.Advisor/recommendations/read`; weisen Sie sie auf diesem Abonnement erneut zu oder auf einer
+Verwaltungsgruppe, die es umfasst. Die Kostenempfehlungen von Advisor erscheinen danach nach dem
+nächsten täglichen Abruf unter **Einsparungen**. Eine Rolle der Abrechnung reicht nicht bis zu
+Advisor, daher braucht eine Verbindung im Abrechnungsbereich Cost Management Reader auf den
+Abonnements, die der Bereich umfasst ([Abrechnungsbereich](#abrechnungsbereich)).
+
+### Costnative konnte die Commitments von Azure nicht lesen.
+
+Kosten kommen weiterhin an, und die Verbindung bleibt **In Ordnung**. Azure hat die Liste der
+Reservierungen, der Sparpläne oder beide abgewiesen: Dem Dienstprinzipal fehlt Reservations Reader
+auf `/providers/Microsoft.Capacity` oder Savings plan Reader auf `/providers/Microsoft.BillingBenefits`,
+und die Meldung neben der Prüfung nennt, welche. Beide Rollen sind optional; weisen Sie sie zu, wie
+[Commitment-Rollen vergeben](#commitment-rollen-vergeben) zeigt, und wählen Sie dann
+**Prüfungen ausführen**. Bis dahin nennt **Commitments** die Verbindung über **Gehaltene Commitments**.
+
+### Costnative konnte keine Kostendaten von Azure lesen.
+
+Die Anmeldung hat funktioniert, aber der Cost-Details-Bericht ließ sich nicht lesen. Die Begründung
+neben jedem Abonnement auf der Karte **Abonnements** nennt die Ursache, bei einem Abrechnungsbereich
+die Begründung unter der Prüfung; die folgenden Überschriften sind die üblichen.
+
+### Der Dienstprinzipal kann Cost Management für dieses Abonnement nicht lesen
+
+Der Prinzipal hat keine Zuweisung von **Cost Management Reader** auf dem Abonnement oder einer
+Verwaltungsgruppe darüber, oder die Zuweisung ist noch nicht wirksam: Rollenzuweisungen brauchen
+einen Moment, und ein Fehler unmittelbar nach dem Anlegen beweist nicht, dass die Zugangsdaten falsch
+sind. Weisen Sie die Rolle zu ([Wie Costnative verbindet](#wie-costnative-verbindet)) und wählen
+Sie eine Minute später **Prüfungen ausführen**; mit Terraform führen Sie `terraform apply`
+erneut aus.
+
+### Das Abonnement wurde nicht gefunden, oder der Dienstprinzipal sieht es nicht
+
+Die Abonnement-ID ist falsch, der Prinzipal hat gar keine Zuweisung darauf, oder das Abonnement
+liegt nicht unter einem Enterprise Agreement oder einem Microsoft Customer Agreement: Die Cost
+Details API von Azure, die Costnative liest, bedient keine Pay-as-you-go-Abonnements
+([Voraussetzungen](#voraussetzungen)). Die Antwort von Azure beendet die Begründung.
+
+### Azure hat die Cost-Details-Anfrage für dieses Abonnement abgelehnt
+
+Azure hat die Anmeldung angenommen und kennt das Abonnement, verweigert aber den Cost-Details-Bericht
+dafür. So antwortet ein Pay-as-you-go-Abonnement; der Wortlaut von Azure am Ende der Begründung
+unterscheidet das von einer vertippten ID.
+
+### Der Dienstprinzipal kann Cost Management für diese Registrierung nicht lesen
+
+Die Verbindung erfasst eine Enterprise-Agreement-Registrierung, und der Prinzipal hat keine
+Zuweisung von Enrollment reader auf ihrem Abrechnungskonto. Weisen Sie die Rolle mit dem Aufruf
+für Rollenzuweisungen der Abrechnung zu
+([Im Abrechnungsbereich verbinden](#im-abrechnungsbereich-verbinden)); das Azure-Portal zeigt diese
+Zuweisung nicht, dort lässt sie sich also nicht prüfen. Wählen Sie dann **Prüfungen ausführen**.
+
+### Der Dienstprinzipal kann Cost Management für diesen Abrechnungsbereich nicht lesen
+
+Die Verbindung erfasst ein Abrechnungskonto oder Abrechnungsprofil unter einem Microsoft Customer
+Agreement, und der Prinzipal hat weder Billing account reader auf dem Abrechnungskonto noch Billing
+profile reader auf dem Abrechnungsprofil. Vergeben Sie eine davon im Azure-Portal
+([Im Abrechnungsbereich verbinden](#im-abrechnungsbereich-verbinden)) und wählen Sie dann **Prüfungen
+ausführen**.
+
+### Das Abrechnungskonto oder Abrechnungsprofil wurde nicht gefunden, oder der Dienstprinzipal sieht es nicht
+
+Die ID im Bereich ist falsch oder nennt ein Abrechnungskonto oder Abrechnungsprofil, auf dem der
+Prinzipal keine Rolle hat. Vergleichen Sie sie mit den IDs unter Kostenverwaltung + Abrechnung im
+Azure-Portal ([Abrechnungsbereich](#abrechnungsbereich)) und korrigieren Sie sie an der Verbindung
+([Zwischen Abonnements und Abrechnungsbereich wechseln](#zwischen-abonnements-und-abrechnungsbereich-wechseln)).
+
+### Azure hat die Cost-Details-Anfrage für diesen Abrechnungsbereich abgelehnt
+
+Azure hat die Anmeldung angenommen und kennt den Bereich, verweigert aber den Cost-Details-Bericht
+dafür. So antwortet ein Pay-as-you-go-Abrechnungskonto im Microsoft Online Services Program, und
+ein solches Konto importiert Costnative in keinem der beiden Bereiche
+([Voraussetzungen](#voraussetzungen)).
+
+### Das Azure-Abonnement … wird bereits von einer anderen Azure-Verbindung in dieser Organisation erfasst
+
+Der Prinzipal einer anderen Verbindung importiert das Abonnement bereits, daher listet diese es als
+**Nicht verfügbar** und importiert die übrigen; ein Prinzipal, der nur solche Abonnements erreicht,
+wird abgelehnt. Entfernen Sie die Rollenzuweisung bei einem der beiden Prinzipale, oder verschieben Sie
+die Abonnements, indem Sie die Zugangsdaten der bestehenden Verbindung aktualisieren, statt eine
+Verbindung hinzuzufügen ([Wie Costnative verbindet](#wie-costnative-verbindet)).
+
+---
+
+## Document: costnative_budget Resource - Costnative
+
+Manages a Costnative budget: a start date, a cadence of interval_count days, weeks, months or years, and an amount for each period, either one amount for every period or periods listed one by one. measure says what the amounts count: money in currency for a cost budget, or a quantity of usage_unit on a saved cost report's rows for a usage budget. Needs a token with createBudget, viewBudgets, updateBudget and deleteBudget on the workspace.
+
+URL: https://registry.terraform.io/providers/costnative/costnative/latest/docs/resources/budget
+
+
+# costnative_budget (Resource)
+
+Manages a Costnative budget: a start date, a cadence of interval_count days, weeks, months or years, and an amount for each period, either one amount for every period or periods listed one by one. measure says what the amounts count: money in currency for a cost budget, or a quantity of usage_unit on a saved cost report's rows for a usage budget. Needs a token with `createBudget`, `viewBudgets`, `updateBudget` and `deleteBudget` on the workspace.
+
+## Example Usage
+
+```terraform
+# The same amount every month from the start date; interval_count and interval_unit default to
+# one month.
+resource "costnative_budget" "monthly" {
+  name       = "Monthly Cloud Budget"
+  amount     = "10000"
+  currency   = "EUR"
+  start_date = "2026-01-01"
+
+  # The cost the budget counts: billed, effective (the default), list or contracted. Its spend,
+  # forecast and thresholds all count it. A budget over a saved cost report counts its report's.
+  cost_basis = "billed"
+
+  # Alert thresholds, as percentages of the current period's amount: the actual ones, held against
+  # the spend so far, lowest first, then the forecast ones, which notify once a period when the
+  # forecast for the period's end reaches them. Changing them updates the budget in place.
+  #
+  # Each threshold sends to its own channels: here the team's Slack hears 50%, finance's email 100%.
+  # One that names none sends only the in-product notification.
+  alerts = [
+    { threshold_percent = 50, channel_ids = ["app_AAAAAAAAAAAAAAAAAAAAAA"] },
+    { threshold_percent = 80 },
+    { threshold_percent = 100, channel_ids = ["app_BBBBBBBBBBBBBBBBBBBBBB"] },
+    { threshold_percent = 100, basis = "forecast" },
+  ]
+
+  # On Monday morning each of the channels also hears where the budget stands, in one message with
+  # the other budgets that name it.
+  send_weekly_summary = true
+}
+
+resource "costnative_segment" "platform" {
+  name        = "Platform"
+  product     = "Core API"
+  cost_center = "CC-1001"
+}
+
+# A budget that tracks one allocation segment's cost, a quarter at a time, with an amount for each
+# quarter. After the last one, the last amount carries on.
+resource "costnative_budget" "platform" {
+  name           = "Platform quarterly"
+  currency       = "EUR"
+  start_date     = "2026-01-01"
+  interval_count = 3
+  interval_unit  = "month"
+  segment_id     = costnative_segment.platform.id
+
+  periods = [
+    { start_date = "2026-01-01", amount = "25000" },
+    { start_date = "2026-04-01", amount = "27500" },
+  ]
+}
+
+resource "costnative_cost_report" "production_compute" {
+  name   = "Production compute"
+  filter = "costs.service = 'Amazon Elastic Compute Cloud'"
+}
+
+# A budget that counts what one saved cost report counts: its filter, virtual tags and money
+# settings. A report carries at most one cost budget and one usage budget.
+resource "costnative_budget" "production_compute" {
+  name           = "Production compute"
+  amount         = "8000"
+  currency       = "EUR"
+  cost_report_id = costnative_cost_report.production_compute.id
+}
+
+resource "costnative_cost_report" "ai_spend" {
+  name = "AI spend"
+}
+
+# A usage budget counts one usage unit on a saved cost report's rows instead of money: five million
+# tokens a month. Its amounts are quantities in usage_unit; currency is still required, and nothing
+# the budget counts is in it.
+resource "costnative_budget" "ai_tokens" {
+  name           = "AI tokens"
+  measure        = "usage"
+  usage_unit     = "Tokens"
+  amount         = "5000000"
+  currency       = "EUR"
+  cost_report_id = costnative_cost_report.ai_spend.id
+}
+
+resource "costnative_team" "payments" {
+  name = "Payments"
+}
+
+# A budget split by service into lines, each with its own amount, owning team and channels.
+# "Everything else" is each month's amount minus its lines, so no cost of the workspace escapes it.
+# With is_open_ended false the budget ends after its last stored period.
+resource "costnative_budget" "by_service" {
+  name          = "Cloud by service"
+  amount        = "20000"
+  currency      = "EUR"
+  start_date    = "2026-01-01"
+  is_open_ended = false
+
+  split_by = { dimension = "serviceName" }
+  lines = {
+    "Amazon Elastic Compute Cloud" = {
+      amount      = "9000"
+      team_id     = costnative_team.payments.id
+      channel_ids = ["app_AAAAAAAAAAAAAAAAAAAAAA"]
+    }
+    "Amazon Relational Database Service" = { amount = "4000" }
+  }
+}
+```
+
+<!-- schema generated by tfplugindocs -->
+## Schema
+
+### Required
+
+- `currency` (String) Currency of the amount (ISO 4217). Changing it recreates the budget. A usage budget keeps it, but nothing it counts is in it: its amounts are quantities in usage_unit.
+- `name` (String) Budget name.
+
+### Optional
+
+- `alerts` (Attributes List) Alert thresholds, at least one: the actual ones lowest first, then the forecast ones lowest first, each percent once per basis. Defaults to actual thresholds at 50, 80 and 100 percent. Changing them updates the budget in place: a threshold kept at the same percent and basis keeps whether it fired this period, a new one starts armed, and one left out is removed. (see [below for nested schema](#nestedatt--alerts))
+- `amount` (String) The same amount for every period, as a decimal string with at most two decimals ("1250.50"), so it is never rounded through a float: money in currency, or for a usage budget a quantity in usage_unit. The same number at another scale shows as a change in the plan and sends nothing. Exactly one of amount and periods.
+- `cost_basis` (String) Which cost a workspace or segment cost budget counts: `billed`, `effective`, `list` or `contracted`; its spend, forecast and thresholds all count it. List and contracted count only the rows whose source states them, and the budget names the providers left out. Defaults to `effective`. Null on a budget over cost_report_id, which counts its report's cost basis, and on a usage budget; both refuse it.
+- `cost_report_id` (String) Saved cost report whose total the budget tracks: its filter, virtual tags and money settings. Conflicts with segment_id; a usage budget requires it. A report carries at most one cost budget and one usage budget. Changing or removing it moves the same budget in place.
+- `interval_count` (Number) How many interval_units each period lasts: a quarter is 3 months. Defaults to 1. Changing it recreates the budget.
+- `interval_unit` (String) Unit of the cadence: `day`, `week`, `month` or `year`. Defaults to `month`. Changing it recreates the budget.
+- `is_open_ended` (Boolean) Whether a day after the last stored period falls in a period carrying the last amount on (true, the default) or the budget ends with its last stored period (false).
+- `lines` (Attributes Map) Up to 50 lines by the value of `split_by` each one budgets, such as `Amazon Elastic Compute Cloud` for serviceName, each with its own amount, owning team and channels. "Everything else" is each period's amount minus its lines, so no period's lines may add up to more than its amount. Changing them updates the budget in place: a line kept at the same value keeps whether it fired this period, a new one starts armed, and one left out is removed. (see [below for nested schema](#nestedatt--lines))
+- `measure` (String) What the amounts count: `cost`, money in currency, or `usage`, a quantity of usage_unit on cost_report_id's rows. Defaults to `cost`. Changing it recreates the budget.
+- `message_note` (String) A note the budget adds to its messages, one line of up to 300 characters. Everyone who reads its channels sees it. Removing it clears it in place.
+- `notify_user_id` (String) ID of the member (usr_...) the budget's messages are for, who must be able to view the workspace. They are mentioned where Costnative's Slack app posts and they linked their Slack account, and named elsewhere. Removing it clears it in place.
+- `periods` (Attributes List) An amount per period: the cadence's periods in order from start_date, none skipped. A day after the last period falls in a period carrying the last amount. Exactly one of amount and periods; with amount, the periods the API generates from it stay out of state. (see [below for nested schema](#nestedatt--periods))
+- `segment_id` (String) Allocation segment whose cost the budget tracks. Omit to track the whole workspace. A usage budget takes none. Changing or removing it moves the same budget in place.
+- `send_weekly_summary` (Boolean) Whether the channels in alerts and lines are told on Monday from 08:00, in the workspace's time zone, where the budget stands, in one message with their other budgets. A webhook gets none. Defaults to false.
+- `split_by` (Attributes) The cost dimension a cost budget's lines split its cost by. Lines require it; a usage budget takes none. Changing it drops the lines unless lines gives new ones; removing it removes every line, and the amounts stay. (see [below for nested schema](#nestedatt--split_by))
+- `start_date` (String) First day of the first period (YYYY-MM-DD). Defaults to today. Changing it recreates the budget.
+- `usage_unit` (String) The one usage unit a usage budget counts, such as Tokens or GPU-Hours, compared exactly with the unit its report's rows carry. Required when measure is usage and refused when it is cost. Changing it keeps the same budget and its periods' amounts.
+- `workspace_id` (String) ID of the workspace it is in (wsp_...). Without it, it is created in the provider's workspace_id, or in the workspace of a workspace token, and stays there when the provider names another one later. Another workspace replaces it.
+
+### Read-Only
+
+- `created_at` (String) Creation timestamp.
+- `id` (String) Budget ID (bud_...).
+
+<a id="nestedatt--alerts"></a>
+### Nested Schema for `alerts`
+
+Required:
+
+- `threshold_percent` (Number) Alert threshold as a percentage of the current period's amount (1-200). When several are crossed at once, each channel hears once, about the highest crossed threshold that names it, the actual one at an equal percent.
+
+Optional:
+
+- `basis` (String) What the threshold is held against: `actual`, the spend so far in the period, or `forecast`, the forecast for the period's end, which notifies once a period when it reaches the threshold. Defaults to `actual`. A usage budget takes no forecast threshold.
+- `channel_ids` (Set of String) Notification channels this threshold delivers to, none unless set. Each channel hears a crossing once, about the highest crossed threshold that names it.
+
+
+<a id="nestedatt--lines"></a>
+### Nested Schema for `lines`
+
+Optional:
+
+- `amount` (String) The line's amount for every stored period, as a decimal string with at most two decimals; 0 is allowed. Exactly one of amount and amounts.
+- `amounts` (Attributes List) The line's amount for each stored period, by the day the period starts. (see [below for nested schema](#nestedatt--lines--amounts))
+- `channel_ids` (Set of String) Notification channels the line's spend thresholds deliver to, besides the in-product notification.
+- `team_id` (String) The team owning the line.
+
+<a id="nestedatt--lines--amounts"></a>
+### Nested Schema for `lines.amounts`
+
+Required:
+
+- `amount` (String) The line's amount for that period, as a decimal string with at most two decimals.
+- `start_date` (String) First day of the stored period (YYYY-MM-DD).
+
+
+
+<a id="nestedatt--periods"></a>
+### Nested Schema for `periods`
+
+Required:
+
+- `amount` (String) The period's amount, as a decimal string with at most two decimals, in what measure counts.
+- `start_date` (String) First day of the period (YYYY-MM-DD). It ends the day before the next one of the cadence starts.
+
+
+<a id="nestedatt--split_by"></a>
+### Nested Schema for `split_by`
+
+Required:
+
+- `dimension` (String) One of `provider`, `providerName`, `subAccount`, `serviceName`, `region`, `resourceName`, `chargeCategory`, `tag`, `virtualTag`, `segment`, `cluster`, `namespace`, `billingAccount`, `serviceCategory`, `serviceSubcategory`, `usageUnit`, `chargeClass`, `tagged`, `resourceId`, `commitmentStatus`, `commitmentType`, `pricingCategory`, `sku`, `commitmentId`, `operation`, `chargeDescription`, `resourceType`, `productFamily`, `skuId`, `invoiceId`, `invoiceIssuer`, `billingPeriod`, `resourceGroup`, `availabilityZone`, `chargeFrequency`, `marketplace`, `regionCountry`, `workload`, `nodePool`, `machineType`, `machineFamily`, `lookupColumn`, `purchaseOption`, `connection`. `cluster` and `namespace` group Kubernetes cost by the cluster and namespace it was allocated to.
+
+Optional:
+
+- `key` (String) What the dimension needs to name a group. Only `tag`, `virtualTag` and `lookupColumn` take one: the tag key, at most 142 characters, for `tag`, the `id` of a `costnative_virtual_tag`, not its `key`, for `virtualTag`, and the `id` of a `costnative_lookup_table` and one of its column names, joined by a dot, for `lookupColumn`.
+
+## Import
+
+Import is supported using the following syntax:
+
+In Terraform v1.5.0 and later, the [`import` block](https://developer.hashicorp.com/terraform/language/import) can be used with the `id` attribute, for example:
+
+```terraform
+import {
+  to = costnative_budget.monthly
+  id = "bud_0000000000000000000001"
+}
+```
+
+The [`terraform import` command](https://developer.hashicorp.com/terraform/cli/commands/import) can be used, for example:
+
+```shell
+terraform import costnative_budget.monthly bud_0000000000000000000001
+```
+
+This page describes the provider's next release; the Terraform Registry page at the URL above is the published one.
+
+---
+
+## Document: costnative_workspace Data Source - Costnative
+
+Reads a workspace by ID or name.
+
+URL: https://registry.terraform.io/providers/costnative/costnative/latest/docs/data-sources/workspace
+
+
+# costnative_workspace (Data Source)
+
+Reads a workspace by ID or name.
+
+## Example Usage
+
+```terraform
+# Lookup workspace by name
+data "costnative_workspace" "production" {
+  name = "Production"
+}
+
+# Use in other resources
+resource "costnative_budget" "prod_budget" {
+  workspace_id = data.costnative_workspace.production.id
+  name         = "Production Budget"
+  amount       = "50000"
+  currency     = data.costnative_workspace.production.currency
+}
+
+output "workspace_currency" {
+  value = data.costnative_workspace.production.currency
+}
+```
+
+<!-- schema generated by tfplugindocs -->
+## Schema
+
+### Optional
+
+- `id` (String) The workspace's ID (wsp_...). Set either id or name.
+- `name` (String) The workspace's name, compared exactly, case included. Set either id or name.
+
+### Read-Only
+
+- `created_at` (String) Creation timestamp.
+- `currency` (String) The currency the workspace shows its costs in, by its ISO 4217 code.
+- `idle_capacity_spread` (String) Where every figure of this workspace puts each Kubernetes cluster's idle capacity: `off`, its own Idle capacity line, or spread `byCluster` or `byNode` onto the workloads that ran there.
+- `is_collection_enabled` (Boolean) Whether Costnative collects the workspace's cost on its own schedule.
+- `spread_commitment_discounts` (Boolean) Whether every effective figure of this workspace spreads each day's AWS Savings Plan and Reserved Instance discount evenly across the usage it could cover.
+- `time_zone` (String) IANA time zone the workspace's calendar runs in, such as Europe/Berlin.
+- `updated_at` (String) Last update timestamp.
+
+This page describes the provider's next release; the Terraform Registry page at the URL above is the published one.

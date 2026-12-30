@@ -1,0 +1,2759 @@
+{
+  "create_allocation_rule": {
+    "call": [
+      "POST /v1/allocation-rules",
+      "POST /v1/allocation-rules filter: \"costs.provider = 'aws'\"",
+      "POST /v1/allocation-rules isEnabled: false",
+      "POST /v1/allocation-rules name: \"EKS\"",
+      "POST /v1/allocation-rules segmentId: \"seg_aaaaaaaaaaaaaaaaaaaaaa\"",
+      "POST /v1/allocation-rules workspaceId: \"wsp_aaaaaaaaaaaaaaaaaaaaaa\""
+    ],
+    "with": {
+      "is_enabled": [
+        "POST /v1/allocation-rules isEnabled: true",
+        "- POST /v1/allocation-rules isEnabled: false"
+      ],
+      "priority": [
+        "POST /v1/allocation-rules priority: 3"
+      ]
+    }
+  },
+  "create_budget": {
+    "call": [
+      "POST /v1/budgets",
+      "POST /v1/budgets amount: \"5000\"",
+      "POST /v1/budgets name: \"Platform\"",
+      "POST /v1/budgets workspaceId: \"wsp_aaaaaaaaaaaaaaaaaaaaaa\""
+    ],
+    "with": {
+      "alert_thresholds": [
+        "POST /v1/budgets alerts: [{\"basis\":\"actual\",\"thresholdPercent\":80},{\"basis\":\"forecast\",\"thresholdPercent\":100}]"
+      ],
+      "channel_ids": [
+        "POST /v1/budgets alerts: [{\"basis\":\"actual\",\"channelIds\":[\"app_aaaaaaaaaaaaaaaaaaaaaa\"],\"thresholdPercent\":50},{\"basis\":\"actual\",\"channelIds\":[\"app_aaaaaaaaaaaaaaaaaaaaaa\"],\"thresholdPercent\":80},{\"basis\":\"actual\",\"channelIds\":[\"app_aaaaaaaaaaaaaaaaaaaaaa\"],\"thresholdPercent\":100}]"
+      ],
+      "cost_basis": [
+        "POST /v1/budgets costBasis: \"contracted\""
+      ],
+      "cost_report_id": [
+        "POST /v1/budgets costReportId: \"crp_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "currency": [
+        "POST /v1/budgets currency: \"USD\""
+      ],
+      "interval_count": [
+        "POST /v1/budgets intervalCount: 3"
+      ],
+      "interval_unit": [
+        "POST /v1/budgets intervalUnit: \"year\""
+      ],
+      "measure": [
+        "POST /v1/budgets measure: \"usage\""
+      ],
+      "message_note": [
+        "POST /v1/budgets messageNote: \"message_note\""
+      ],
+      "notify_user_id": [
+        "POST /v1/budgets notifyUserId: \"usr_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "segment_id": [
+        "POST /v1/budgets segmentId: \"seg_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "send_weekly_summary": [
+        "POST /v1/budgets sendWeeklySummary: true"
+      ],
+      "start_date": [
+        "POST /v1/budgets startDate: \"2026-10-31\""
+      ],
+      "usage_unit": [
+        "POST /v1/budgets usageUnit: \"usage_unit\""
+      ]
+    }
+  },
+  "create_business_metric": {
+    "call": [
+      "POST /v1/business-metrics",
+      "POST /v1/business-metrics name: \"Orders\"",
+      "POST /v1/business-metrics unit: \"order\"",
+      "POST /v1/business-metrics workspaceId: \"wsp_aaaaaaaaaaaaaaaaaaaaaa\""
+    ],
+    "with": {
+      "gap_fill": [
+        "POST /v1/business-metrics gapFill: \"carryForward\""
+      ],
+      "granularity": [
+        "POST /v1/business-metrics granularity: \"hour\""
+      ],
+      "label_columns": [
+        "POST /v1/business-metrics labelColumns: [\"label_columns\"]"
+      ],
+      "roll_up": [
+        "POST /v1/business-metrics rollUp: \"last\""
+      ]
+    }
+  },
+  "create_cost_alert": {
+    "call": [
+      "POST /v1/cost-alerts",
+      "POST /v1/cost-alerts condition: {\"comparisonMode\":\"none\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1}",
+      "POST /v1/cost-alerts name: \"EC2\"",
+      "POST /v1/cost-alerts threshold: {\"amount\":\"100\"}",
+      "POST /v1/cost-alerts type: \"cost\"",
+      "POST /v1/cost-alerts workspaceId: \"wsp_aaaaaaaaaaaaaaaaaaaaaa\""
+    ],
+    "with": {
+      "blocks": [
+        "POST /v1/cost-alerts blocks: [{\"groupBy\":[{\"dimension\":\"serviceName\"}],\"limit\":5,\"type\":\"changes\"}]"
+      ],
+      "channel_ids": [
+        "POST /v1/cost-alerts channelIds: [\"app_aaaaaaaaaaaaaaaaaaaaaa\"]"
+      ],
+      "comparison_filter": [
+        "POST /v1/cost-alerts condition: {\"comparisonFilter\":\"costs.provider = 'aws'\",\"comparisonMode\":\"filter\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1}",
+        "- POST /v1/cost-alerts condition: {\"comparisonMode\":\"none\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1}"
+      ],
+      "connection_ids": [
+        "POST /v1/cost-alerts connectionIds: [\"prv_aaaaaaaaaaaaaaaaaaaaaa\"]"
+      ],
+      "consecutive_days": [
+        "POST /v1/cost-alerts consecutiveDays: 2"
+      ],
+      "cost_basis": [
+        "POST /v1/cost-alerts costBasis: \"contracted\""
+      ],
+      "days_of_week": [
+        "POST /v1/cost-alerts condition: {\"comparisonMode\":\"none\",\"daysOfWeek\":[\"saturday\"],\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1}",
+        "- POST /v1/cost-alerts condition: {\"comparisonMode\":\"none\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1}"
+      ],
+      "evaluation_interval_minutes": [
+        "POST /v1/cost-alerts evaluationIntervalMinutes: 60"
+      ],
+      "filter": [
+        "POST /v1/cost-alerts filter: \"costs.provider = 'aws'\""
+      ],
+      "group_by": [
+        "POST /v1/cost-alerts groupBy: [{\"dimension\":\"serviceName\"}]"
+      ],
+      "include_unsettled_days": [
+        "POST /v1/cost-alerts includeUnsettledDays: true"
+      ],
+      "min_amount": [
+        "POST /v1/cost-alerts minAmount: \"10\""
+      ],
+      "min_spend": [
+        "POST /v1/cost-alerts minSpend: \"20\""
+      ],
+      "new_value_days": [
+        "POST /v1/cost-alerts newValueDays: 30"
+      ],
+      "notify_on_recovery": [
+        "POST /v1/cost-alerts notifyOnRecovery: true"
+      ],
+      "period_to_date": [
+        "POST /v1/cost-alerts condition: {\"comparisonMode\":\"none\",\"direction\":\"increases\",\"measure\":\"cost\",\"periodToDate\":\"quarter\"}",
+        "- POST /v1/cost-alerts condition: {\"comparisonMode\":\"none\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1}"
+      ],
+      "saved_filter_id": [
+        "POST /v1/cost-alerts savedFilterId: \"flt_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "severity": [
+        "POST /v1/cost-alerts severity: \"critical\""
+      ],
+      "shift_days": [
+        "POST /v1/cost-alerts condition: {\"comparisonMode\":\"shiftDays\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1,\"shiftDays\":7}",
+        "- POST /v1/cost-alerts condition: {\"comparisonMode\":\"none\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1}"
+      ],
+      "threshold_percent": [
+        "POST /v1/cost-alerts threshold: {\"percent\":3}",
+        "- POST /v1/cost-alerts threshold: {\"amount\":\"100\"}"
+      ],
+      "threshold_percentage_points": [
+        "POST /v1/cost-alerts threshold: {\"percentagePoints\":3}",
+        "- POST /v1/cost-alerts threshold: {\"amount\":\"100\"}"
+      ],
+      "unit_cost_business_metric_id": [
+        "POST /v1/cost-alerts unitCost: {\"businessMetricId\":\"bmt_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "unit_cost_label_filter": [
+        "POST /v1/cost-alerts unitCost: {\"businessMetricId\":\"bmt_aaaaaaaaaaaaaaaaaaaaaa\",\"labelFilter\":[{\"key\":\"region\",\"values\":[\"eu\"]}]}"
+      ],
+      "unit_cost_scale": [
+        "POST /v1/cost-alerts unitCost: {\"businessMetricId\":\"bmt_aaaaaaaaaaaaaaaaaaaaaa\",\"scale\":1000}"
+      ],
+      "usage_unit": [
+        "POST /v1/cost-alerts condition: {\"comparisonMode\":\"none\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1,\"usageUnit\":\"usage_unit\"}",
+        "- POST /v1/cost-alerts condition: {\"comparisonMode\":\"none\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1}"
+      ]
+    }
+  },
+  "create_cost_report": {
+    "call": [
+      "POST /v1/cost-reports",
+      "POST /v1/cost-reports name: \"Monthly\"",
+      "POST /v1/cost-reports workspaceId: \"wsp_aaaaaaaaaaaaaaaaaaaaaa\""
+    ],
+    "with": {
+      "chart_type": [
+        "POST /v1/cost-reports chartType: \"waterfall\""
+      ],
+      "comparison_mode": [
+        "POST /v1/cost-reports settings: {\"comparison\":{\"mode\":\"samePeriodLastYear\"}}"
+      ],
+      "cost_basis": [
+        "POST /v1/cost-reports settings: {\"costBasis\":\"contracted\"}"
+      ],
+      "count_of": [
+        "POST /v1/cost-reports settings: {\"countOf\":{\"dimension\":\"subAccount\"}}"
+      ],
+      "date_range": [
+        "POST /v1/cost-reports dateRange: \"throughYearEnd\""
+      ],
+      "end_date": [
+        "POST /v1/cost-reports endDate: \"2026-10-31\""
+      ],
+      "filter": [
+        "POST /v1/cost-reports filter: \"costs.provider = 'aws'\""
+      ],
+      "folder_id": [
+        "POST /v1/cost-reports folderId: \"fld_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "granularity": [
+        "POST /v1/cost-reports granularity: \"hour\""
+      ],
+      "group_by": [
+        "POST /v1/cost-reports groupBy: [{\"dimension\":\"serviceName\"},{\"dimension\":\"tag\",\"key\":\"team\"}]"
+      ],
+      "include_credits": [
+        "POST /v1/cost-reports settings: {\"includeCredits\":true}"
+      ],
+      "include_refunds": [
+        "POST /v1/cost-reports settings: {\"includeRefunds\":true}"
+      ],
+      "include_tax": [
+        "POST /v1/cost-reports settings: {\"includeTax\":true}"
+      ],
+      "measure": [
+        "POST /v1/cost-reports settings: {\"measure\":\"normalizedUsage\"}"
+      ],
+      "saved_filter_id": [
+        "POST /v1/cost-reports savedFilterId: \"flt_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "shared_cost_display": [
+        "POST /v1/cost-reports settings: {\"sharedCostDisplay\":\"shownOnItsOwn\"}"
+      ],
+      "show_estimates": [
+        "POST /v1/cost-reports settings: {\"showEstimates\":true}"
+      ],
+      "show_forecast": [
+        "POST /v1/cost-reports settings: {\"showForecast\":true}"
+      ],
+      "start_date": [
+        "POST /v1/cost-reports startDate: \"2026-10-31\""
+      ],
+      "unit_cost_business_metric_id": [
+        "POST /v1/cost-reports settings: {\"unitCost\":{\"businessMetricId\":\"bmt_aaaaaaaaaaaaaaaaaaaaaa\"}}"
+      ]
+    }
+  },
+  "create_dashboard": {
+    "call": [
+      "POST /v1/dashboards",
+      "POST /v1/dashboards name: \"Platform\"",
+      "POST /v1/dashboards workspaceId: \"wsp_aaaaaaaaaaaaaaaaaaaaaa\""
+    ],
+    "with": {
+      "comparison_mode": [
+        "POST /v1/dashboards comparisonMode: \"samePeriodLastYear\""
+      ],
+      "cost_basis": [
+        "POST /v1/dashboards costBasis: \"contracted\""
+      ],
+      "date_range": [
+        "POST /v1/dashboards dateRange: \"throughYearEnd\""
+      ],
+      "description": [
+        "POST /v1/dashboards description: \"description\""
+      ],
+      "end_date": [
+        "POST /v1/dashboards endDate: \"2026-10-31\""
+      ],
+      "filter": [
+        "POST /v1/dashboards filter: \"costs.provider = 'aws'\""
+      ],
+      "granularity": [
+        "POST /v1/dashboards granularity: \"hour\""
+      ],
+      "group_by": [
+        "POST /v1/dashboards groupBy: [{\"dimension\":\"serviceName\"},{\"dimension\":\"tag\",\"key\":\"team\"}]"
+      ],
+      "owner_user_id": [
+        "POST /v1/dashboards ownerUserId: \"usr_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "start_date": [
+        "POST /v1/dashboards startDate: \"2026-10-31\""
+      ],
+      "tags": [
+        "POST /v1/dashboards tags: [\"tags\"]"
+      ]
+    }
+  },
+  "create_dashboard_widget": {
+    "call": [
+      "GET /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa",
+      "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets",
+      "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}",
+      "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets position: {\"height\":4,\"width\":6,\"x\":0,\"y\":2}",
+      "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets title: \"Monthly\""
+    ],
+    "with": {
+      "budget_id": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets budget: {\"budgetId\":\"bud_aaaaaaaaaaaaaaaaaaaaaa\"}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "changes_direction": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"changes\":{\"direction\":\"decreases\"}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "changes_group_by": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"changes\":{\"groupBy\":[{\"dimension\":\"serviceName\"}]}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "changes_layout": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"changes\":{\"layout\":\"table\"}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "changes_limit": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"changes\":{\"limit\":5}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "changes_min_amount": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"changes\":{\"minAmount\":\"10\"}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "changes_min_percent": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"changes\":{\"minPercent\":5}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "chart_limit": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"chart\":{\"limit\":3}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "chart_show_legend": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"chart\":{\"showLegend\":true}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "display": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"display\":\"changes\"}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "kpi_calculation_id": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"kpi\":{\"calculationId\":\"clc_aaaaaaaaaaaaaaaaaaaaaa\"}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "kpi_figure": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"kpi\":{\"figure\":\"forecast\"}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "palette": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"palette\":\"monochrome\"}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "position_height": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets position: {\"height\":3,\"width\":6,\"x\":1,\"y\":1}",
+        "- GET /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets position: {\"height\":4,\"width\":6,\"x\":0,\"y\":2}"
+      ],
+      "position_width": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets position: {\"height\":4,\"width\":3,\"x\":1,\"y\":1}",
+        "- GET /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets position: {\"height\":4,\"width\":6,\"x\":0,\"y\":2}"
+      ],
+      "position_x": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets position: {\"height\":4,\"width\":6,\"x\":3,\"y\":1}",
+        "- GET /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets position: {\"height\":4,\"width\":6,\"x\":0,\"y\":2}"
+      ],
+      "position_y": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets position: {\"height\":4,\"width\":6,\"x\":1,\"y\":3}",
+        "- GET /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets position: {\"height\":4,\"width\":6,\"x\":0,\"y\":2}"
+      ],
+      "range_comparison_mode": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"range\":{\"comparisonMode\":\"samePeriodLastYear\"}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "range_date_range": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"range\":{\"dateRange\":\"throughYearEnd\"}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "range_end_date": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"range\":{\"endDate\":\"2026-10-31\"}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "range_granularity": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"range\":{\"granularity\":\"hour\"}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "range_start_date": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"range\":{\"startDate\":\"2026-10-31\"}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "savings_view_id": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets savingsView: {\"savingsViewId\":\"svw_aaaaaaaaaaaaaaaaaaaaaa\"}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "table_decimals": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"table\":{\"decimals\":3}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "table_hide_empty_rows": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"table\":{\"hideEmptyRows\":true}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "table_limit": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"table\":{\"limit\":3}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "table_show_change": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"table\":{\"showChange\":true}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "table_show_change_percent": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"table\":{\"showChangePercent\":true}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "table_show_previous_cost": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"table\":{\"showPreviousCost\":true}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "table_sort": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"table\":{\"sort\":\"name\"}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "table_sort_direction": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"table\":{\"sortDirection\":\"descending\"}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "table_view": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"table\":{\"view\":\"period\"}}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "text_content": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets text: {\"content\":\"text_content\"}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "use_dashboard_grouping": [
+        "POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\",\"options\":{\"useDashboardGrouping\":true}}",
+        "- POST /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets costReport: {\"costReportId\":\"crp_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ]
+    }
+  },
+  "create_folder": {
+    "call": [
+      "POST /v1/folders",
+      "POST /v1/folders name: \"Platform\"",
+      "POST /v1/folders workspaceId: \"wsp_aaaaaaaaaaaaaaaaaaaaaa\""
+    ],
+    "with": {
+      "parent_folder_id": [
+        "POST /v1/folders parentFolderId: \"fld_aaaaaaaaaaaaaaaaaaaaaa\""
+      ]
+    }
+  },
+  "create_note": {
+    "call": [
+      "POST /v1/notes",
+      "POST /v1/notes startDate: \"2026-10-01\"",
+      "POST /v1/notes text: \"Deploy\"",
+      "POST /v1/notes workspaceId: \"wsp_aaaaaaaaaaaaaaaaaaaaaa\""
+    ],
+    "with": {
+      "category": [
+        "POST /v1/notes category: \"provider\""
+      ],
+      "context": [
+        "POST /v1/notes context: [{\"key\":\"service\",\"value\":\"checkout\"}]"
+      ],
+      "cost_report_ids": [
+        "POST /v1/notes costReportIds: [\"crp_aaaaaaaaaaaaaaaaaaaaaa\"]"
+      ],
+      "end_date": [
+        "POST /v1/notes endDate: \"2026-10-31\""
+      ],
+      "filter": [
+        "POST /v1/notes filter: \"costs.provider = 'aws'\""
+      ],
+      "occurred_at": [
+        "POST /v1/notes occurredAt: \"2026-10-01T08:00:00Z\""
+      ],
+      "tags": [
+        "POST /v1/notes tags: [\"tags\"]"
+      ],
+      "url": [
+        "POST /v1/notes url: \"https://example.test/deploy\""
+      ]
+    }
+  },
+  "create_report_schedule": {
+    "call": [
+      "POST /v1/report-schedules",
+      "POST /v1/report-schedules channelIds: [\"app_aaaaaaaaaaaaaaaaaaaaaa\"]",
+      "POST /v1/report-schedules costReportId: \"crp_aaaaaaaaaaaaaaaaaaaaaa\"",
+      "POST /v1/report-schedules frequency: \"weekly\"",
+      "POST /v1/report-schedules name: \"Monday\"",
+      "POST /v1/report-schedules workspaceId: \"wsp_aaaaaaaaaaaaaaaaaaaaaa\""
+    ],
+    "with": {
+      "blocks": [
+        "POST /v1/report-schedules blocks: [{\"groupBy\":[{\"dimension\":\"serviceName\"}],\"limit\":5,\"type\":\"changes\"}]"
+      ],
+      "dashboard_id": [
+        "POST /v1/report-schedules dashboardId: \"dsh_aaaaaaaaaaaaaaaaaaaaaa\"",
+        "- POST /v1/report-schedules costReportId: \"crp_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "day_of_month": [
+        "POST /v1/report-schedules dayOfMonth: 15"
+      ],
+      "day_of_week": [
+        "POST /v1/report-schedules dayOfWeek: \"saturday\""
+      ],
+      "delivery_hour": [
+        "POST /v1/report-schedules deliveryHour: 9"
+      ],
+      "time_zone": [
+        "POST /v1/report-schedules timeZone: \"Europe/Berlin\""
+      ],
+      "week_of_month": [
+        "POST /v1/report-schedules weekOfMonth: \"last\""
+      ]
+    }
+  },
+  "create_saved_filter": {
+    "call": [
+      "POST /v1/saved-filters",
+      "POST /v1/saved-filters filter: \"costs.provider = 'aws'\"",
+      "POST /v1/saved-filters name: \"EC2\"",
+      "POST /v1/saved-filters workspaceId: \"wsp_aaaaaaaaaaaaaaaaaaaaaa\""
+    ]
+  },
+  "create_segment": {
+    "call": [
+      "POST /v1/segments",
+      "POST /v1/segments costCenter: \"cc-1\"",
+      "POST /v1/segments name: \"platform\"",
+      "POST /v1/segments product: \"shop\"",
+      "POST /v1/segments workspaceId: \"wsp_aaaaaaaaaaaaaaaaaaaaaa\""
+    ],
+    "with": {
+      "is_shared": [
+        "POST /v1/segments isShared: true"
+      ],
+      "split_method": [
+        "POST /v1/segments split: {\"method\":\"percent\"}"
+      ],
+      "split_targets": [
+        "POST /v1/segments split: {\"targets\":[{\"segmentId\":\"seg_aaaaaaaaaaaaaaaaaaaaaa\"}]}"
+      ],
+      "team_id": [
+        "POST /v1/segments teamId: \"team_aaaaaaaaaaaaaaaaaaaaaa\""
+      ]
+    }
+  },
+  "create_virtual_tag": {
+    "call": [
+      "POST /v1/virtual-tags",
+      "POST /v1/virtual-tags key: \"team\"",
+      "POST /v1/virtual-tags providerTagKeys: [\"owner\"]",
+      "POST /v1/virtual-tags workspaceId: \"wsp_aaaaaaaaaaaaaaaaaaaaaa\""
+    ],
+    "with": {
+      "default_value": [
+        "POST /v1/virtual-tags defaultValue: \"default_value\""
+      ],
+      "description": [
+        "POST /v1/virtual-tags description: \"description\""
+      ],
+      "rules": [
+        "POST /v1/virtual-tags rules: [{\"filter\":\"costs.provider = 'aws'\",\"value\":\"platform\"}]"
+      ],
+      "value_mappings": [
+        "POST /v1/virtual-tags valueMappings: [{\"spellings\":[\"prod\",\"prd\"],\"value\":\"production\"}]"
+      ]
+    }
+  },
+  "get_allocation_coverage": {
+    "call": [
+      "GET /v1/allocation/coverage",
+      "GET /v1/allocation/coverage ? endDate=2026-10-31",
+      "GET /v1/allocation/coverage ? startDate=2026-10-24",
+      "GET /v1/allocation/coverage ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "cost_basis": [
+        "GET /v1/allocation/coverage ? costBasis=effective"
+      ]
+    }
+  },
+  "get_bigquery_job": {
+    "call": [
+      "GET /v1/bigquery/jobs/job_...",
+      "GET /v1/bigquery/jobs/job_... ? location=EU",
+      "GET /v1/bigquery/jobs/job_... ? projectId=my-project",
+      "GET /v1/bigquery/jobs/job_... ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ]
+  },
+  "get_budget_grid": {
+    "call": [
+      "GET /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa/grid",
+      "GET /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa/grid ? periodCount=2"
+    ],
+    "with": {
+      "budget_version_id": [
+        "GET /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa/grid ? budgetVersionId=bdv_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "start_date": [
+        "GET /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa/grid ? startDate=2026-10-31"
+      ]
+    }
+  },
+  "get_calculation_data": {
+    "call": [
+      "GET /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa/calculations/clc_aaaaaaaaaaaaaaaaaaaaaa/data"
+    ]
+  },
+  "get_commitment_coverage": {
+    "call": [
+      "GET /v1/commitments/coverage",
+      "GET /v1/commitments/coverage ? endDate=2026-10-31",
+      "GET /v1/commitments/coverage ? granularity=month",
+      "GET /v1/commitments/coverage ? startDate=2026-10-24",
+      "GET /v1/commitments/coverage ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "filter": [
+        "GET /v1/commitments/coverage ? filter=costs.provider = 'aws'"
+      ],
+      "granularity": [
+        "GET /v1/commitments/coverage ? granularity=quarter",
+        "- GET /v1/commitments/coverage ? granularity=month"
+      ],
+      "group_by": [
+        "GET /v1/commitments/coverage ? groupBy=serviceName"
+      ],
+      "on_demand_scope": [
+        "GET /v1/commitments/coverage ? onDemandScope=all"
+      ]
+    }
+  },
+  "get_cost_change": {
+    "call": [
+      "GET /v1/costs/change",
+      "GET /v1/costs/change ? month=2026-09",
+      "GET /v1/costs/change ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "cost_basis": [
+        "GET /v1/costs/change ? costBasis=effective"
+      ],
+      "group_by": [
+        "GET /v1/costs/change ? groupBy=resourceName"
+      ]
+    }
+  },
+  "get_cost_change_tree": {
+    "call": [
+      "GET /v1/costs/change-tree",
+      "GET /v1/costs/change-tree ? groupBy=serviceName",
+      "GET /v1/costs/change-tree ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "comparison_mode": [
+        "GET /v1/costs/change-tree ? comparisonMode=samePeriodLastYear"
+      ],
+      "cost_basis": [
+        "GET /v1/costs/change-tree ? costBasis=contracted"
+      ],
+      "cost_report_id": [
+        "GET /v1/costs/change-tree ? costReportId=crp_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "end_date": [
+        "GET /v1/costs/change-tree ? endDate=2026-10-31"
+      ],
+      "filter": [
+        "GET /v1/costs/change-tree ? filter=costs.provider = 'aws'"
+      ],
+      "start_date": [
+        "GET /v1/costs/change-tree ? startDate=2026-10-31"
+      ]
+    }
+  },
+  "get_cost_forecast": {
+    "call": [
+      "GET /v1/costs/forecast",
+      "GET /v1/costs/forecast ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "cost_basis": [
+        "GET /v1/costs/forecast ? costBasis=contracted"
+      ],
+      "include_accuracy": [
+        "GET /v1/costs/forecast ? includeAccuracy=true"
+      ],
+      "month_count": [
+        "GET /v1/costs/forecast ? monthCount=3"
+      ]
+    }
+  },
+  "get_cost_report_data": {
+    "call": [
+      "GET /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa/data"
+    ]
+  },
+  "get_cost_report_sql": {
+    "call": [
+      "GET /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa/sql",
+      "GET /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa/sql ? dialect=duckDb"
+    ]
+  },
+  "get_cost_summary": {
+    "call": [
+      "GET /v1/costs/summary",
+      "GET /v1/costs/summary ? dateRange=last7Days",
+      "GET /v1/costs/summary ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "cost_basis": [
+        "GET /v1/costs/summary ? costBasis=contracted"
+      ],
+      "end_date": [
+        "GET /v1/costs/summary ? endDate=2026-10-31"
+      ],
+      "filter": [
+        "GET /v1/costs/summary ? filter=costs.provider = 'aws'"
+      ],
+      "start_date": [
+        "GET /v1/costs/summary ? startDate=2026-10-31"
+      ]
+    }
+  },
+  "get_dashboard_widget_data": {
+    "call": [
+      "GET /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_.../data"
+    ]
+  },
+  "get_kubernetes_efficiency": {
+    "call": [
+      "GET /v1/kubernetes/efficiency",
+      "GET /v1/kubernetes/efficiency ? endDate=2026-10-31",
+      "GET /v1/kubernetes/efficiency ? groupBy=cluster",
+      "GET /v1/kubernetes/efficiency ? startDate=2026-10-24",
+      "GET /v1/kubernetes/efficiency ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "filter": [
+        "GET /v1/kubernetes/efficiency ? filter=costs.provider = 'aws'"
+      ]
+    }
+  },
+  "get_plan_usage": {
+    "call": [
+      "GET /v1/plan",
+      "GET /v1/usage"
+    ]
+  },
+  "get_savings_finding_remediation": {
+    "call": [
+      "GET /v1/savings-findings/sav_aaaaaaaaaaaaaaaaaaaaaa/remediation"
+    ]
+  },
+  "get_tag_policy": {
+    "call": [
+      "GET /v1/workspaces/wsp_aaaaaaaaaaaaaaaaaaaaaa/tag-policy"
+    ]
+  },
+  "get_workspace_context": {
+    "call": [
+      "GET /v1/workspaces/wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/workspace-connections",
+      "GET /v1/workspace-connections ? limit=100",
+      "GET /v1/workspace-connections ? page=1",
+      "GET /v1/workspace-connections ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/connections",
+      "GET /v1/connections ? limit=100",
+      "GET /v1/connections ? page=1",
+      "GET /v1/cost-reports",
+      "GET /v1/cost-reports ? limit=100",
+      "GET /v1/cost-reports ? page=1",
+      "GET /v1/cost-reports ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/dashboards",
+      "GET /v1/dashboards ? limit=100",
+      "GET /v1/dashboards ? page=1",
+      "GET /v1/dashboards ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/segments",
+      "GET /v1/segments ? limit=100",
+      "GET /v1/segments ? page=1",
+      "GET /v1/segments ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/budgets",
+      "GET /v1/budgets ? limit=100",
+      "GET /v1/budgets ? page=1",
+      "GET /v1/budgets ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/cost-alerts",
+      "GET /v1/cost-alerts ? limit=100",
+      "GET /v1/cost-alerts ? page=1",
+      "GET /v1/cost-alerts ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/business-metrics",
+      "GET /v1/business-metrics ? limit=100",
+      "GET /v1/business-metrics ? page=1",
+      "GET /v1/business-metrics ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/workspaces/wsp_aaaaaaaaaaaaaaaaaaaaaa/tag-policy"
+    ]
+  },
+  "import_business_metric_values": {
+    "call": [
+      "POST /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa/values",
+      "POST /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa/values values: [{\"amount\":\"42\",\"date\":\"2026-10-01\"}]"
+    ]
+  },
+  "list_allocation_rules": {
+    "call": [
+      "GET /v1/allocation-rules",
+      "GET /v1/allocation-rules ? limit=100",
+      "GET /v1/allocation-rules ? page=1",
+      "GET /v1/allocation-rules ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "allocation_rule_id": [
+        "GET /v1/allocation-rules/alr_aaaaaaaaaaaaaaaaaaaaaa",
+        "- GET /v1/allocation-rules",
+        "- GET /v1/allocation-rules ? limit=100",
+        "- GET /v1/allocation-rules ? page=1",
+        "- GET /v1/allocation-rules ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "limit": [
+        "GET /v1/allocation-rules ? limit=5",
+        "- GET /v1/allocation-rules ? limit=100"
+      ],
+      "page": [
+        "GET /v1/allocation-rules ? page=2",
+        "- GET /v1/allocation-rules ? page=1"
+      ]
+    }
+  },
+  "list_anomalies": {
+    "call": [
+      "GET /v1/anomalies",
+      "GET /v1/anomalies ? limit=38",
+      "GET /v1/anomalies ? page=1",
+      "GET /v1/anomalies ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "anomaly_id": [
+        "GET /v1/anomalies/ano_aaaaaaaaaaaaaaaaaaaaaa",
+        "- GET /v1/anomalies",
+        "- GET /v1/anomalies ? limit=38",
+        "- GET /v1/anomalies ? page=1",
+        "- GET /v1/anomalies ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "connection_ids": [
+        "GET /v1/anomalies ? connectionIds=prv_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "end_date": [
+        "GET /v1/anomalies ? endDate=2026-10-31"
+      ],
+      "limit": [
+        "GET /v1/anomalies ? limit=5",
+        "- GET /v1/anomalies ? limit=38"
+      ],
+      "page": [
+        "GET /v1/anomalies ? page=2",
+        "- GET /v1/anomalies ? page=1"
+      ],
+      "severities": [
+        "GET /v1/anomalies ? severities=critical"
+      ],
+      "start_date": [
+        "GET /v1/anomalies ? startDate=2026-10-31"
+      ],
+      "statuses": [
+        "GET /v1/anomalies ? statuses=ignored"
+      ]
+    }
+  },
+  "list_bigquery_jobs": {
+    "call": [
+      "GET /v1/bigquery/jobs",
+      "GET /v1/bigquery/jobs ? endDate=2026-10-31",
+      "GET /v1/bigquery/jobs ? limit=38",
+      "GET /v1/bigquery/jobs ? page=1",
+      "GET /v1/bigquery/jobs ? startDate=2026-10-24",
+      "GET /v1/bigquery/jobs ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "group_by": [
+        "GET /v1/bigquery/jobs ? groupBy=label:node_id"
+      ],
+      "limit": [
+        "GET /v1/bigquery/jobs ? limit=5",
+        "- GET /v1/bigquery/jobs ? limit=38"
+      ],
+      "page": [
+        "GET /v1/bigquery/jobs ? page=2",
+        "- GET /v1/bigquery/jobs ? page=1"
+      ],
+      "sort": [
+        "GET /v1/bigquery/jobs ? sort=computeIntensity"
+      ]
+    }
+  },
+  "list_billed_resources": {
+    "call": [
+      "GET /v1/billed-resources",
+      "GET /v1/billed-resources ? limit=38",
+      "GET /v1/billed-resources ? page=1",
+      "GET /v1/billed-resources ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "filter": [
+        "GET /v1/billed-resources ? filter=costs.provider = 'aws'"
+      ],
+      "limit": [
+        "GET /v1/billed-resources ? limit=5",
+        "- GET /v1/billed-resources ? limit=38"
+      ],
+      "page": [
+        "GET /v1/billed-resources ? page=2",
+        "- GET /v1/billed-resources ? page=1"
+      ],
+      "search": [
+        "GET /v1/billed-resources ? search=search"
+      ]
+    }
+  },
+  "list_budgets": {
+    "call": [
+      "GET /v1/budgets",
+      "GET /v1/budgets ? limit=38",
+      "GET /v1/budgets ? page=1",
+      "GET /v1/budgets ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "budget_id": [
+        "GET /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa",
+        "- GET /v1/budgets",
+        "- GET /v1/budgets ? limit=38",
+        "- GET /v1/budgets ? page=1",
+        "- GET /v1/budgets ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "limit": [
+        "GET /v1/budgets ? limit=5",
+        "- GET /v1/budgets ? limit=38"
+      ],
+      "page": [
+        "GET /v1/budgets ? page=2",
+        "- GET /v1/budgets ? page=1"
+      ]
+    }
+  },
+  "list_business_metric_values": {
+    "call": [
+      "GET /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa/values",
+      "GET /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa/values ? limit=100",
+      "GET /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa/values ? page=1"
+    ],
+    "with": {
+      "end_date": [
+        "GET /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa/values ? endDate=2026-10-31"
+      ],
+      "granularity": [
+        "GET /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa/values ? granularity=hour"
+      ],
+      "limit": [
+        "GET /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa/values ? limit=5",
+        "- GET /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa/values ? limit=100"
+      ],
+      "page": [
+        "GET /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa/values ? page=2",
+        "- GET /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa/values ? page=1"
+      ],
+      "start_date": [
+        "GET /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa/values ? startDate=2026-10-31"
+      ]
+    }
+  },
+  "list_business_metrics": {
+    "call": [
+      "GET /v1/business-metrics",
+      "GET /v1/business-metrics ? limit=100",
+      "GET /v1/business-metrics ? page=1",
+      "GET /v1/business-metrics ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "business_metric_id": [
+        "GET /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa",
+        "- GET /v1/business-metrics",
+        "- GET /v1/business-metrics ? limit=100",
+        "- GET /v1/business-metrics ? page=1",
+        "- GET /v1/business-metrics ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "limit": [
+        "GET /v1/business-metrics ? limit=5",
+        "- GET /v1/business-metrics ? limit=100"
+      ],
+      "page": [
+        "GET /v1/business-metrics ? page=2",
+        "- GET /v1/business-metrics ? page=1"
+      ]
+    }
+  },
+  "list_calculations": {
+    "call": [
+      "GET /v1/calculations",
+      "GET /v1/calculations ? limit=38",
+      "GET /v1/calculations ? page=1",
+      "GET /v1/calculations ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "calculation_id": [
+        "GET /v1/calculations/clc_aaaaaaaaaaaaaaaaaaaaaa",
+        "- GET /v1/calculations",
+        "- GET /v1/calculations ? limit=38",
+        "- GET /v1/calculations ? page=1",
+        "- GET /v1/calculations ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "limit": [
+        "GET /v1/calculations ? limit=5",
+        "- GET /v1/calculations ? limit=38"
+      ],
+      "page": [
+        "GET /v1/calculations ? page=2",
+        "- GET /v1/calculations ? page=1"
+      ]
+    }
+  },
+  "list_change_events": {
+    "call": [
+      "GET /v1/change-events",
+      "GET /v1/change-events ? endDate=2026-10-31",
+      "GET /v1/change-events ? limit=100",
+      "GET /v1/change-events ? page=1",
+      "GET /v1/change-events ? startDate=2026-10-24",
+      "GET /v1/change-events ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "limit": [
+        "GET /v1/change-events ? limit=5",
+        "- GET /v1/change-events ? limit=100"
+      ],
+      "page": [
+        "GET /v1/change-events ? page=2",
+        "- GET /v1/change-events ? page=1"
+      ]
+    }
+  },
+  "list_collection_status": {
+    "call": [
+      "GET /v1/connections/collection-status",
+      "GET /v1/connections/collection-status ? limit=38",
+      "GET /v1/connections/collection-status ? page=1"
+    ],
+    "with": {
+      "connection_id": [
+        "GET /v1/connections/prv_aaaaaaaaaaaaaaaaaaaaaa/collection-status",
+        "- GET /v1/connections/collection-status",
+        "- GET /v1/connections/collection-status ? limit=38",
+        "- GET /v1/connections/collection-status ? page=1"
+      ],
+      "limit": [
+        "GET /v1/connections/collection-status ? limit=5",
+        "- GET /v1/connections/collection-status ? limit=38"
+      ],
+      "page": [
+        "GET /v1/connections/collection-status ? page=2",
+        "- GET /v1/connections/collection-status ? page=1"
+      ]
+    }
+  },
+  "list_commitments": {
+    "call": [
+      "GET /v1/commitments",
+      "GET /v1/commitments ? limit=38",
+      "GET /v1/commitments ? page=1",
+      "GET /v1/commitments ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "account_ids": [
+        "GET /v1/commitments ? accountIds=account_ids"
+      ],
+      "limit": [
+        "GET /v1/commitments ? limit=5",
+        "- GET /v1/commitments ? limit=38"
+      ],
+      "page": [
+        "GET /v1/commitments ? page=2",
+        "- GET /v1/commitments ? page=1"
+      ],
+      "payment_options": [
+        "GET /v1/commitments ? paymentOptions=noUpfront"
+      ],
+      "providers": [
+        "GET /v1/commitments ? providers=aws"
+      ],
+      "regions": [
+        "GET /v1/commitments ? regions=regions"
+      ],
+      "service_names": [
+        "GET /v1/commitments ? serviceNames=service_names"
+      ],
+      "statuses": [
+        "GET /v1/commitments ? statuses=unknown"
+      ],
+      "term_years": [
+        "GET /v1/commitments ? termYears=5"
+      ],
+      "types": [
+        "GET /v1/commitments ? types=consumptionCommitment"
+      ]
+    }
+  },
+  "list_connections": {
+    "call": [
+      "GET /v1/connections",
+      "GET /v1/connections ? limit=100",
+      "GET /v1/connections ? page=1"
+    ],
+    "with": {
+      "connection_id": [
+        "GET /v1/connections/prv_aaaaaaaaaaaaaaaaaaaaaa",
+        "- GET /v1/connections",
+        "- GET /v1/connections ? limit=100",
+        "- GET /v1/connections ? page=1"
+      ],
+      "limit": [
+        "GET /v1/connections ? limit=5",
+        "- GET /v1/connections ? limit=100"
+      ],
+      "page": [
+        "GET /v1/connections ? page=2",
+        "- GET /v1/connections ? page=1"
+      ]
+    }
+  },
+  "list_cost_adjustments": {
+    "call": [
+      "GET /v1/cost-adjustments",
+      "GET /v1/cost-adjustments ? limit=100",
+      "GET /v1/cost-adjustments ? page=1"
+    ],
+    "with": {
+      "limit": [
+        "GET /v1/cost-adjustments ? limit=5",
+        "- GET /v1/cost-adjustments ? limit=100"
+      ],
+      "page": [
+        "GET /v1/cost-adjustments ? page=2",
+        "- GET /v1/cost-adjustments ? page=1"
+      ]
+    }
+  },
+  "list_cost_alert_firings": {
+    "call": [
+      "GET /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa/firings",
+      "GET /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa/firings ? limit=38",
+      "GET /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa/firings ? page=1"
+    ],
+    "with": {
+      "limit": [
+        "GET /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa/firings ? limit=5",
+        "- GET /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa/firings ? limit=38"
+      ],
+      "page": [
+        "GET /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa/firings ? page=2",
+        "- GET /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa/firings ? page=1"
+      ]
+    }
+  },
+  "list_cost_alerts": {
+    "call": [
+      "GET /v1/cost-alerts",
+      "GET /v1/cost-alerts ? limit=100",
+      "GET /v1/cost-alerts ? page=1",
+      "GET /v1/cost-alerts ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "cost_alert_id": [
+        "GET /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa",
+        "- GET /v1/cost-alerts",
+        "- GET /v1/cost-alerts ? limit=100",
+        "- GET /v1/cost-alerts ? page=1",
+        "- GET /v1/cost-alerts ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "include_archived": [
+        "GET /v1/cost-alerts ? includeArchived=true"
+      ],
+      "limit": [
+        "GET /v1/cost-alerts ? limit=5",
+        "- GET /v1/cost-alerts ? limit=100"
+      ],
+      "page": [
+        "GET /v1/cost-alerts ? page=2",
+        "- GET /v1/cost-alerts ? page=1"
+      ]
+    }
+  },
+  "list_cost_estimates": {
+    "call": [
+      "GET /v1/cost-estimates",
+      "GET /v1/cost-estimates ? limit=38",
+      "GET /v1/cost-estimates ? page=1",
+      "GET /v1/cost-estimates ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "cost_estimate_id": [
+        "GET /v1/cost-estimates/est_aaaaaaaaaaaaaaaaaaaaaa",
+        "- GET /v1/cost-estimates",
+        "- GET /v1/cost-estimates ? limit=38",
+        "- GET /v1/cost-estimates ? page=1",
+        "- GET /v1/cost-estimates ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "limit": [
+        "GET /v1/cost-estimates ? limit=5",
+        "- GET /v1/cost-estimates ? limit=38"
+      ],
+      "page": [
+        "GET /v1/cost-estimates ? page=2",
+        "- GET /v1/cost-estimates ? page=1"
+      ],
+      "repository": [
+        "GET /v1/cost-estimates ? repository=repository"
+      ],
+      "statuses": [
+        "GET /v1/cost-estimates ? statuses=expired"
+      ]
+    }
+  },
+  "list_cost_report_recorded_months": {
+    "call": [
+      "GET /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa/recorded-months",
+      "GET /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa/recorded-months ? limit=100",
+      "GET /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa/recorded-months ? page=1"
+    ],
+    "with": {
+      "limit": [
+        "GET /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa/recorded-months ? limit=5",
+        "- GET /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa/recorded-months ? limit=100"
+      ],
+      "month": [
+        "GET /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa/recorded-months/2026-10",
+        "- GET /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa/recorded-months",
+        "- GET /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa/recorded-months ? limit=100",
+        "- GET /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa/recorded-months ? page=1"
+      ],
+      "page": [
+        "GET /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa/recorded-months ? page=2",
+        "- GET /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa/recorded-months ? page=1"
+      ]
+    }
+  },
+  "list_cost_reports": {
+    "call": [
+      "GET /v1/cost-reports",
+      "GET /v1/cost-reports ? limit=38",
+      "GET /v1/cost-reports ? page=1",
+      "GET /v1/cost-reports ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "cost_report_id": [
+        "GET /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa",
+        "- GET /v1/cost-reports",
+        "- GET /v1/cost-reports ? limit=38",
+        "- GET /v1/cost-reports ? page=1",
+        "- GET /v1/cost-reports ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "limit": [
+        "GET /v1/cost-reports ? limit=5",
+        "- GET /v1/cost-reports ? limit=38"
+      ],
+      "page": [
+        "GET /v1/cost-reports ? page=2",
+        "- GET /v1/cost-reports ? page=1"
+      ]
+    }
+  },
+  "list_dashboards": {
+    "call": [
+      "GET /v1/dashboards",
+      "GET /v1/dashboards ? limit=100",
+      "GET /v1/dashboards ? page=1",
+      "GET /v1/dashboards ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "dashboard_id": [
+        "GET /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa",
+        "- GET /v1/dashboards",
+        "- GET /v1/dashboards ? limit=100",
+        "- GET /v1/dashboards ? page=1",
+        "- GET /v1/dashboards ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "limit": [
+        "GET /v1/dashboards ? limit=5",
+        "- GET /v1/dashboards ? limit=100"
+      ],
+      "page": [
+        "GET /v1/dashboards ? page=2",
+        "- GET /v1/dashboards ? page=1"
+      ]
+    }
+  },
+  "list_dimension_values": {
+    "call": [
+      "GET /v1/costs/dimension-values",
+      "GET /v1/costs/dimension-values ? dimension=serviceName",
+      "GET /v1/costs/dimension-values ? endDate=2026-10-31",
+      "GET /v1/costs/dimension-values ? limit=100",
+      "GET /v1/costs/dimension-values ? page=1",
+      "GET /v1/costs/dimension-values ? startDate=2026-10-24",
+      "GET /v1/costs/dimension-values ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "cost_basis": [
+        "GET /v1/costs/dimension-values ? costBasis=contracted"
+      ],
+      "filter": [
+        "GET /v1/costs/dimension-values ? filter=costs.provider = 'aws'"
+      ],
+      "limit": [
+        "GET /v1/costs/dimension-values ? limit=5",
+        "- GET /v1/costs/dimension-values ? limit=100"
+      ],
+      "page": [
+        "GET /v1/costs/dimension-values ? page=2",
+        "- GET /v1/costs/dimension-values ? page=1"
+      ],
+      "search": [
+        "GET /v1/costs/dimension-values ? search=search"
+      ]
+    }
+  },
+  "list_lookup_tables": {
+    "call": [
+      "GET /v1/lookup-tables",
+      "GET /v1/lookup-tables ? limit=100",
+      "GET /v1/lookup-tables ? page=1",
+      "GET /v1/lookup-tables ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "limit": [
+        "GET /v1/lookup-tables ? limit=5",
+        "- GET /v1/lookup-tables ? limit=100"
+      ],
+      "lookup_table_id": [
+        "GET /v1/lookup-tables/alk_aaaaaaaaaaaaaaaaaaaaaa",
+        "- GET /v1/lookup-tables",
+        "- GET /v1/lookup-tables ? limit=100",
+        "- GET /v1/lookup-tables ? page=1",
+        "- GET /v1/lookup-tables ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "page": [
+        "GET /v1/lookup-tables ? page=2",
+        "- GET /v1/lookup-tables ? page=1"
+      ]
+    }
+  },
+  "list_notes": {
+    "call": [
+      "GET /v1/notes",
+      "GET /v1/notes ? limit=38",
+      "GET /v1/notes ? page=1",
+      "GET /v1/notes ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "categories": [
+        "GET /v1/notes ? categories=provider"
+      ],
+      "cost_report_id": [
+        "GET /v1/notes ? costReportId=crp_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "end_date": [
+        "GET /v1/notes ? endDate=2026-10-31"
+      ],
+      "include_resolved": [
+        "GET /v1/notes ? includeResolved=true"
+      ],
+      "limit": [
+        "GET /v1/notes ? limit=5",
+        "- GET /v1/notes ? limit=38"
+      ],
+      "note_id": [
+        "GET /v1/notes/ann_aaaaaaaaaaaaaaaaaaaaaa",
+        "- GET /v1/notes",
+        "- GET /v1/notes ? limit=38",
+        "- GET /v1/notes ? page=1",
+        "- GET /v1/notes ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "page": [
+        "GET /v1/notes ? page=2",
+        "- GET /v1/notes ? page=1"
+      ],
+      "search": [
+        "GET /v1/notes ? search=search"
+      ],
+      "sources": [
+        "GET /v1/notes ? sources=costAlert"
+      ],
+      "start_date": [
+        "GET /v1/notes ? startDate=2026-10-31"
+      ],
+      "tags": [
+        "GET /v1/notes ? tags=tags"
+      ]
+    }
+  },
+  "list_notification_channels": {
+    "call": [
+      "GET /v1/notification-channels",
+      "GET /v1/notification-channels ? limit=100",
+      "GET /v1/notification-channels ? page=1"
+    ],
+    "with": {
+      "limit": [
+        "GET /v1/notification-channels ? limit=5",
+        "- GET /v1/notification-channels ? limit=100"
+      ],
+      "page": [
+        "GET /v1/notification-channels ? page=2",
+        "- GET /v1/notification-channels ? page=1"
+      ]
+    }
+  },
+  "list_report_schedule_runs": {
+    "call": [
+      "GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs",
+      "GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs ? limit=38",
+      "GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs ? page=1"
+    ],
+    "with": {
+      "channel_type": [
+        "GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs/rsr_aaaaaaaaaaaaaaaaaaaaaa/message",
+        "GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs/rsr_aaaaaaaaaaaaaaaaaaaaaa/message ? channelType=teams",
+        "- GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs",
+        "- GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs ? limit=38",
+        "- GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs ? page=1"
+      ],
+      "language": [
+        "GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs/rsr_aaaaaaaaaaaaaaaaaaaaaa/message",
+        "GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs/rsr_aaaaaaaaaaaaaaaaaaaaaa/message ? language=de",
+        "- GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs",
+        "- GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs ? limit=38",
+        "- GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs ? page=1"
+      ],
+      "limit": [
+        "GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs ? limit=5",
+        "- GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs ? limit=38"
+      ],
+      "page": [
+        "GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs ? page=2",
+        "- GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs ? page=1"
+      ],
+      "run_id": [
+        "GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs/rsr_aaaaaaaaaaaaaaaaaaaaaa/message",
+        "- GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs",
+        "- GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs ? limit=38",
+        "- GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs ? page=1"
+      ]
+    }
+  },
+  "list_report_schedules": {
+    "call": [
+      "GET /v1/report-schedules",
+      "GET /v1/report-schedules ? limit=38",
+      "GET /v1/report-schedules ? page=1",
+      "GET /v1/report-schedules ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "cost_report_id": [
+        "GET /v1/report-schedules ? costReportId=crp_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "dashboard_id": [
+        "GET /v1/report-schedules ? dashboardId=dsh_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "limit": [
+        "GET /v1/report-schedules ? limit=5",
+        "- GET /v1/report-schedules ? limit=38"
+      ],
+      "page": [
+        "GET /v1/report-schedules ? page=2",
+        "- GET /v1/report-schedules ? page=1"
+      ],
+      "report_schedule_id": [
+        "GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa",
+        "- GET /v1/report-schedules",
+        "- GET /v1/report-schedules ? limit=38",
+        "- GET /v1/report-schedules ? page=1",
+        "- GET /v1/report-schedules ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    }
+  },
+  "list_saved_filters": {
+    "call": [
+      "GET /v1/saved-filters",
+      "GET /v1/saved-filters ? limit=100",
+      "GET /v1/saved-filters ? page=1",
+      "GET /v1/saved-filters ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "limit": [
+        "GET /v1/saved-filters ? limit=5",
+        "- GET /v1/saved-filters ? limit=100"
+      ],
+      "page": [
+        "GET /v1/saved-filters ? page=2",
+        "- GET /v1/saved-filters ? page=1"
+      ],
+      "saved_filter_id": [
+        "GET /v1/saved-filters/flt_aaaaaaaaaaaaaaaaaaaaaa",
+        "- GET /v1/saved-filters",
+        "- GET /v1/saved-filters ? limit=100",
+        "- GET /v1/saved-filters ? page=1",
+        "- GET /v1/saved-filters ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    }
+  },
+  "list_savings_findings": {
+    "call": [
+      "GET /v1/savings-findings",
+      "GET /v1/savings-findings ? limit=38",
+      "GET /v1/savings-findings ? page=1",
+      "GET /v1/savings-findings ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "account_ids": [
+        "GET /v1/savings-findings ? accountIds=account_ids"
+      ],
+      "connection_ids": [
+        "GET /v1/savings-findings ? connectionIds=prv_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "cost_estimate_id": [
+        "GET /v1/savings-findings ? costEstimateId=est_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "efforts": [
+        "GET /v1/savings-findings ? efforts=high"
+      ],
+      "end_date": [
+        "GET /v1/savings-findings ? endDate=2026-10-31"
+      ],
+      "found_within_days": [
+        "GET /v1/savings-findings ? foundWithinDays=3"
+      ],
+      "limit": [
+        "GET /v1/savings-findings ? limit=5",
+        "- GET /v1/savings-findings ? limit=38"
+      ],
+      "min_monthly_saving": [
+        "GET /v1/savings-findings ? minMonthlySaving=50"
+      ],
+      "owner_name": [
+        "GET /v1/savings-findings ? ownerName=owner_name"
+      ],
+      "owner_segment_id": [
+        "GET /v1/savings-findings ? ownerSegmentId=seg_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "page": [
+        "GET /v1/savings-findings ? page=2",
+        "- GET /v1/savings-findings ? page=1"
+      ],
+      "regions": [
+        "GET /v1/savings-findings ? regions=regions"
+      ],
+      "savings_finding_id": [
+        "GET /v1/savings-findings/sav_aaaaaaaaaaaaaaaaaaaaaa",
+        "- GET /v1/savings-findings",
+        "- GET /v1/savings-findings ? limit=38",
+        "- GET /v1/savings-findings ? page=1",
+        "- GET /v1/savings-findings ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+      ],
+      "sort": [
+        "GET /v1/savings-findings ? sort=largestSaving"
+      ],
+      "sources": [
+        "GET /v1/savings-findings ? sources=gitHubCopilotSeats"
+      ],
+      "stages": [
+        "GET /v1/savings-findings ? stages=closed"
+      ],
+      "start_date": [
+        "GET /v1/savings-findings ? startDate=2026-10-31"
+      ],
+      "types": [
+        "GET /v1/savings-findings ? types=other"
+      ],
+      "without_owner": [
+        "GET /v1/savings-findings ? withoutOwner=true"
+      ]
+    }
+  },
+  "list_segments": {
+    "call": [
+      "GET /v1/segments",
+      "GET /v1/segments ? limit=100",
+      "GET /v1/segments ? page=1",
+      "GET /v1/segments ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "limit": [
+        "GET /v1/segments ? limit=5",
+        "- GET /v1/segments ? limit=100"
+      ],
+      "page": [
+        "GET /v1/segments ? page=2",
+        "- GET /v1/segments ? page=1"
+      ],
+      "segment_id": [
+        "GET /v1/segments/seg_aaaaaaaaaaaaaaaaaaaaaa",
+        "- GET /v1/segments",
+        "- GET /v1/segments ? limit=100",
+        "- GET /v1/segments ? page=1",
+        "- GET /v1/segments ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    }
+  },
+  "list_tag_keys": {
+    "call": [
+      "GET /v1/tag-keys",
+      "GET /v1/tag-keys ? limit=100",
+      "GET /v1/tag-keys ? page=1"
+    ],
+    "with": {
+      "limit": [
+        "GET /v1/tag-keys ? limit=5",
+        "- GET /v1/tag-keys ? limit=100"
+      ],
+      "page": [
+        "GET /v1/tag-keys ? page=2",
+        "- GET /v1/tag-keys ? page=1"
+      ]
+    }
+  },
+  "list_teams": {
+    "call": [
+      "GET /v1/teams",
+      "GET /v1/teams ? limit=100",
+      "GET /v1/teams ? page=1"
+    ],
+    "with": {
+      "limit": [
+        "GET /v1/teams ? limit=5",
+        "- GET /v1/teams ? limit=100"
+      ],
+      "page": [
+        "GET /v1/teams ? page=2",
+        "- GET /v1/teams ? page=1"
+      ]
+    }
+  },
+  "list_virtual_tags": {
+    "call": [
+      "GET /v1/virtual-tags",
+      "GET /v1/virtual-tags ? limit=100",
+      "GET /v1/virtual-tags ? page=1",
+      "GET /v1/virtual-tags ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "limit": [
+        "GET /v1/virtual-tags ? limit=5",
+        "- GET /v1/virtual-tags ? limit=100"
+      ],
+      "page": [
+        "GET /v1/virtual-tags ? page=2",
+        "- GET /v1/virtual-tags ? page=1"
+      ],
+      "virtual_tag_id": [
+        "GET /v1/virtual-tags/vtag_aaaaaaaaaaaaaaaaaaaaaa",
+        "- GET /v1/virtual-tags",
+        "- GET /v1/virtual-tags ? limit=100",
+        "- GET /v1/virtual-tags ? page=1",
+        "- GET /v1/virtual-tags ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    }
+  },
+  "list_workspaces": {
+    "call": [
+      "GET /v1/workspaces",
+      "GET /v1/workspaces ? limit=38",
+      "GET /v1/workspaces ? page=1"
+    ],
+    "with": {
+      "limit": [
+        "GET /v1/workspaces ? limit=5",
+        "- GET /v1/workspaces ? limit=38"
+      ],
+      "page": [
+        "GET /v1/workspaces ? page=2",
+        "- GET /v1/workspaces ? page=1"
+      ]
+    }
+  },
+  "mark_cost_alert_firing_expected": {
+    "call": [
+      "POST /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa/firings/alrt_evt_aaaaaaaaaaaaaaaaaaaaaa/mark-expected"
+    ],
+    "with": {
+      "expected_until_date": [
+        "POST /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa/firings/alrt_evt_aaaaaaaaaaaaaaaaaaaaaa/mark-expected expectedUntilDate: \"2026-10-31\""
+      ],
+      "note": [
+        "POST /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa/firings/alrt_evt_aaaaaaaaaaaaaaaaaaaaaa/mark-expected note: \"note\""
+      ]
+    }
+  },
+  "preview_allocation_rule": {
+    "call": [
+      "POST /v1/allocation-rules/preview",
+      "POST /v1/allocation-rules/preview endDate: \"2026-10-31\"",
+      "POST /v1/allocation-rules/preview filter: \"costs.provider = 'aws'\"",
+      "POST /v1/allocation-rules/preview segmentId: \"seg_aaaaaaaaaaaaaaaaaaaaaa\"",
+      "POST /v1/allocation-rules/preview startDate: \"2026-10-01\"",
+      "POST /v1/allocation-rules/preview workspaceId: \"wsp_aaaaaaaaaaaaaaaaaaaaaa\""
+    ],
+    "with": {
+      "allocation_rule_id": [
+        "POST /v1/allocation-rules/preview allocationRuleId: \"alr_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "priority": [
+        "POST /v1/allocation-rules/preview priority: 3"
+      ]
+    }
+  },
+  "preview_cost_alert": {
+    "call": [
+      "POST /v1/cost-alerts/preview",
+      "POST /v1/cost-alerts/preview condition: {\"comparisonMode\":\"none\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1}",
+      "POST /v1/cost-alerts/preview threshold: {\"amount\":\"100\"}",
+      "POST /v1/cost-alerts/preview type: \"cost\"",
+      "POST /v1/cost-alerts/preview workspaceId: \"wsp_aaaaaaaaaaaaaaaaaaaaaa\""
+    ],
+    "with": {
+      "channel_type": [
+        "POST /v1/cost-alerts/preview channelType: \"teams\""
+      ],
+      "comparison_filter": [
+        "POST /v1/cost-alerts/preview condition: {\"comparisonFilter\":\"costs.provider = 'aws'\",\"comparisonMode\":\"filter\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1}",
+        "- POST /v1/cost-alerts/preview condition: {\"comparisonMode\":\"none\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1}"
+      ],
+      "connection_ids": [
+        "POST /v1/cost-alerts/preview connectionIds: [\"prv_aaaaaaaaaaaaaaaaaaaaaa\"]"
+      ],
+      "consecutive_days": [
+        "POST /v1/cost-alerts/preview consecutiveDays: 2"
+      ],
+      "cost_basis": [
+        "POST /v1/cost-alerts/preview costBasis: \"contracted\""
+      ],
+      "day_count": [
+        "POST /v1/cost-alerts/preview dayCount: 30"
+      ],
+      "days_of_week": [
+        "POST /v1/cost-alerts/preview condition: {\"comparisonMode\":\"none\",\"daysOfWeek\":[\"saturday\"],\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1}",
+        "- POST /v1/cost-alerts/preview condition: {\"comparisonMode\":\"none\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1}"
+      ],
+      "filter": [
+        "POST /v1/cost-alerts/preview filter: \"costs.provider = 'aws'\""
+      ],
+      "group_by": [
+        "POST /v1/cost-alerts/preview groupBy: [{\"dimension\":\"serviceName\"}]"
+      ],
+      "include_unsettled_days": [
+        "POST /v1/cost-alerts/preview includeUnsettledDays: true"
+      ],
+      "message_date": [
+        "POST /v1/cost-alerts/preview messageDate: \"2026-10-02\""
+      ],
+      "min_amount": [
+        "POST /v1/cost-alerts/preview minAmount: \"10\""
+      ],
+      "min_spend": [
+        "POST /v1/cost-alerts/preview minSpend: \"20\""
+      ],
+      "name": [
+        "POST /v1/cost-alerts/preview name: \"name\""
+      ],
+      "new_value_days": [
+        "POST /v1/cost-alerts/preview newValueDays: 30"
+      ],
+      "period_to_date": [
+        "POST /v1/cost-alerts/preview condition: {\"comparisonMode\":\"none\",\"direction\":\"increases\",\"measure\":\"cost\",\"periodToDate\":\"quarter\"}",
+        "- POST /v1/cost-alerts/preview condition: {\"comparisonMode\":\"none\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1}"
+      ],
+      "saved_filter_id": [
+        "POST /v1/cost-alerts/preview savedFilterId: \"flt_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "severity": [
+        "POST /v1/cost-alerts/preview severity: \"critical\""
+      ],
+      "shift_days": [
+        "POST /v1/cost-alerts/preview condition: {\"comparisonMode\":\"shiftDays\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1,\"shiftDays\":7}",
+        "- POST /v1/cost-alerts/preview condition: {\"comparisonMode\":\"none\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1}"
+      ],
+      "threshold_percent": [
+        "POST /v1/cost-alerts/preview threshold: {\"percent\":3}",
+        "- POST /v1/cost-alerts/preview threshold: {\"amount\":\"100\"}"
+      ],
+      "threshold_percentage_points": [
+        "POST /v1/cost-alerts/preview threshold: {\"percentagePoints\":3}",
+        "- POST /v1/cost-alerts/preview threshold: {\"amount\":\"100\"}"
+      ],
+      "unit_cost_business_metric_id": [
+        "POST /v1/cost-alerts/preview unitCost: {\"businessMetricId\":\"bmt_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "unit_cost_label_filter": [
+        "POST /v1/cost-alerts/preview unitCost: {\"businessMetricId\":\"bmt_aaaaaaaaaaaaaaaaaaaaaa\",\"labelFilter\":[{\"key\":\"region\",\"values\":[\"eu\"]}]}"
+      ],
+      "unit_cost_scale": [
+        "POST /v1/cost-alerts/preview unitCost: {\"businessMetricId\":\"bmt_aaaaaaaaaaaaaaaaaaaaaa\",\"scale\":1000}"
+      ],
+      "usage_unit": [
+        "POST /v1/cost-alerts/preview condition: {\"comparisonMode\":\"none\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1,\"usageUnit\":\"usage_unit\"}",
+        "- POST /v1/cost-alerts/preview condition: {\"comparisonMode\":\"none\",\"direction\":\"increases\",\"measure\":\"cost\",\"rollingDays\":1}"
+      ]
+    }
+  },
+  "preview_cost_report": {
+    "call": [
+      "POST /v1/cost-reports/preview",
+      "POST /v1/cost-reports/preview dateRange: \"lastMonth\"",
+      "POST /v1/cost-reports/preview workspaceId: \"wsp_aaaaaaaaaaaaaaaaaaaaaa\""
+    ],
+    "with": {
+      "chart_type": [
+        "POST /v1/cost-reports/preview chartType: \"waterfall\""
+      ],
+      "comparison_mode": [
+        "POST /v1/cost-reports/preview settings: {\"comparison\":{\"mode\":\"samePeriodLastYear\"}}"
+      ],
+      "cost_basis": [
+        "POST /v1/cost-reports/preview settings: {\"costBasis\":\"contracted\"}"
+      ],
+      "count_of": [
+        "POST /v1/cost-reports/preview settings: {\"countOf\":{\"dimension\":\"subAccount\"}}"
+      ],
+      "end_date": [
+        "POST /v1/cost-reports/preview endDate: \"2026-10-31\""
+      ],
+      "filter": [
+        "POST /v1/cost-reports/preview filter: \"costs.provider = 'aws'\"",
+        "POST /v1/cost-filters/translate",
+        "POST /v1/cost-filters/translate filter: \"costs.provider = 'aws'\""
+      ],
+      "granularity": [
+        "POST /v1/cost-reports/preview granularity: \"hour\""
+      ],
+      "group_by": [
+        "POST /v1/cost-reports/preview groupBy: [{\"dimension\":\"serviceName\"},{\"dimension\":\"tag\",\"key\":\"team\"}]"
+      ],
+      "include_credits": [
+        "POST /v1/cost-reports/preview settings: {\"includeCredits\":true}"
+      ],
+      "include_refunds": [
+        "POST /v1/cost-reports/preview settings: {\"includeRefunds\":true}"
+      ],
+      "include_tax": [
+        "POST /v1/cost-reports/preview settings: {\"includeTax\":true}"
+      ],
+      "measure": [
+        "POST /v1/cost-reports/preview settings: {\"measure\":\"normalizedUsage\"}"
+      ],
+      "saved_filter_id": [
+        "POST /v1/cost-reports/preview savedFilterId: \"flt_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "shared_cost_display": [
+        "POST /v1/cost-reports/preview settings: {\"sharedCostDisplay\":\"shownOnItsOwn\"}"
+      ],
+      "show_estimates": [
+        "POST /v1/cost-reports/preview settings: {\"showEstimates\":true}"
+      ],
+      "show_forecast": [
+        "POST /v1/cost-reports/preview settings: {\"showForecast\":true}"
+      ],
+      "start_date": [
+        "POST /v1/cost-reports/preview startDate: \"2026-10-31\""
+      ],
+      "unit_cost_business_metric_id": [
+        "POST /v1/cost-reports/preview settings: {\"unitCost\":{\"businessMetricId\":\"bmt_aaaaaaaaaaaaaaaaaaaaaa\"}}"
+      ]
+    }
+  },
+  "preview_report_schedule": {
+    "call": [
+      "POST /v1/report-schedules/preview",
+      "POST /v1/report-schedules/preview costReportId: \"crp_aaaaaaaaaaaaaaaaaaaaaa\"",
+      "POST /v1/report-schedules/preview frequency: \"monthly\""
+    ],
+    "with": {
+      "blocks": [
+        "POST /v1/report-schedules/preview blocks: [{\"groupBy\":[{\"dimension\":\"serviceName\"}],\"limit\":5,\"type\":\"changes\"}]"
+      ],
+      "channel_type": [
+        "POST /v1/report-schedules/preview channelType: \"teams\""
+      ],
+      "language": [
+        "POST /v1/report-schedules/preview language: \"de\""
+      ],
+      "name": [
+        "POST /v1/report-schedules/preview name: \"name\""
+      ],
+      "time_zone": [
+        "POST /v1/report-schedules/preview timeZone: \"Europe/Berlin\""
+      ]
+    }
+  },
+  "preview_virtual_tag": {
+    "call": [
+      "POST /v1/virtual-tags/preview",
+      "POST /v1/virtual-tags/preview key: \"team\"",
+      "POST /v1/virtual-tags/preview providerTagKeys: [\"owner\"]",
+      "POST /v1/virtual-tags/preview workspaceId: \"wsp_aaaaaaaaaaaaaaaaaaaaaa\""
+    ],
+    "with": {
+      "end_date": [
+        "POST /v1/virtual-tags/preview endDate: \"2026-10-31\""
+      ],
+      "rules": [
+        "POST /v1/virtual-tags/preview rules: [{\"filter\":\"costs.provider = 'aws'\",\"value\":\"platform\"}]"
+      ],
+      "start_date": [
+        "POST /v1/virtual-tags/preview startDate: \"2026-10-31\""
+      ],
+      "value_mappings": [
+        "POST /v1/virtual-tags/preview valueMappings: [{\"spellings\":[\"prod\",\"prd\"],\"value\":\"production\"}]"
+      ]
+    }
+  },
+  "query_costs": {
+    "call": [
+      "GET /v1/costs",
+      "GET /v1/costs ? endDate=2026-10-31",
+      "GET /v1/costs ? limit=110",
+      "GET /v1/costs ? page=1",
+      "GET /v1/costs ? startDate=2026-10-24",
+      "GET /v1/costs ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "cost_basis": [
+        "GET /v1/costs ? costBasis=contracted"
+      ],
+      "count_of": [
+        "GET /v1/costs ? countOf=subAccount"
+      ],
+      "date_range": [
+        "GET /v1/costs ? dateRange=throughYearEnd"
+      ],
+      "filter": [
+        "GET /v1/costs ? filter=costs.provider = 'aws'"
+      ],
+      "granularity": [
+        "GET /v1/costs ? granularity=hour"
+      ],
+      "group_by": [
+        "GET /v1/costs ? groupBy=serviceName,tag:team"
+      ],
+      "limit": [
+        "GET /v1/costs ? limit=5",
+        "- GET /v1/costs ? limit=110"
+      ],
+      "measure": [
+        "GET /v1/costs ? measure=normalizedUsage"
+      ],
+      "page": [
+        "GET /v1/costs ? page=2",
+        "- GET /v1/costs ? page=1"
+      ]
+    }
+  },
+  "search_saved_objects": {
+    "call": [
+      "GET /v1/cost-reports",
+      "GET /v1/cost-reports ? limit=100",
+      "GET /v1/cost-reports ? page=1",
+      "GET /v1/cost-reports ? search=cost",
+      "GET /v1/cost-reports ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/saved-filters",
+      "GET /v1/saved-filters ? limit=100",
+      "GET /v1/saved-filters ? page=1",
+      "GET /v1/saved-filters ? search=cost",
+      "GET /v1/saved-filters ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/folders",
+      "GET /v1/folders ? limit=100",
+      "GET /v1/folders ? page=1",
+      "GET /v1/folders ? search=cost",
+      "GET /v1/folders ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/dashboards",
+      "GET /v1/dashboards ? limit=100",
+      "GET /v1/dashboards ? page=1",
+      "GET /v1/dashboards ? search=cost",
+      "GET /v1/dashboards ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/budgets",
+      "GET /v1/budgets ? limit=100",
+      "GET /v1/budgets ? page=1",
+      "GET /v1/budgets ? search=cost",
+      "GET /v1/budgets ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/segments",
+      "GET /v1/segments ? limit=100",
+      "GET /v1/segments ? page=1",
+      "GET /v1/segments ? search=cost",
+      "GET /v1/segments ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/virtual-tags",
+      "GET /v1/virtual-tags ? limit=100",
+      "GET /v1/virtual-tags ? page=1",
+      "GET /v1/virtual-tags ? search=cost",
+      "GET /v1/virtual-tags ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/cost-alerts",
+      "GET /v1/cost-alerts ? limit=100",
+      "GET /v1/cost-alerts ? page=1",
+      "GET /v1/cost-alerts ? search=cost",
+      "GET /v1/cost-alerts ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/notes",
+      "GET /v1/notes ? includeResolved=true",
+      "GET /v1/notes ? limit=100",
+      "GET /v1/notes ? page=1",
+      "GET /v1/notes ? search=cost",
+      "GET /v1/notes ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/business-metrics",
+      "GET /v1/business-metrics ? limit=100",
+      "GET /v1/business-metrics ? page=1",
+      "GET /v1/business-metrics ? search=cost",
+      "GET /v1/business-metrics ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/savings-views",
+      "GET /v1/savings-views ? limit=100",
+      "GET /v1/savings-views ? page=1",
+      "GET /v1/savings-views ? search=cost",
+      "GET /v1/savings-views ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/report-schedules",
+      "GET /v1/report-schedules ? limit=100",
+      "GET /v1/report-schedules ? page=1",
+      "GET /v1/report-schedules ? search=cost",
+      "GET /v1/report-schedules ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ]
+  },
+  "send_cost_alert_test": {
+    "call": [
+      "POST /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa/test"
+    ]
+  },
+  "send_report_schedule": {
+    "call": [
+      "POST /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/send"
+    ],
+    "with": {
+      "channel_ids": [
+        "POST /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs/rsr_aaaaaaaaaaaaaaaaaaaaaa/resend",
+        "POST /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs/rsr_aaaaaaaaaaaaaaaaaaaaaa/resend channelIds: [\"app_aaaaaaaaaaaaaaaaaaaaaa\"]",
+        "- POST /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/send"
+      ],
+      "run_id": [
+        "POST /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/runs/rsr_aaaaaaaaaaaaaaaaaaaaaa/resend",
+        "- POST /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa/send"
+      ]
+    }
+  },
+  "set_savings_finding_status": {
+    "call": [
+      "POST /v1/savings-findings/sav_aaaaaaaaaaaaaaaaaaaaaa/accept"
+    ],
+    "with": {
+      "implemented_date": [
+        "POST /v1/savings-findings/sav_aaaaaaaaaaaaaaaaaaaaaa/implement",
+        "POST /v1/savings-findings/sav_aaaaaaaaaaaaaaaaaaaaaa/implement implementedDate: \"2026-10-31\"",
+        "- POST /v1/savings-findings/sav_aaaaaaaaaaaaaaaaaaaaaa/accept"
+      ],
+      "reason": [
+        "POST /v1/savings-findings/sav_aaaaaaaaaaaaaaaaaaaaaa/decline",
+        "POST /v1/savings-findings/sav_aaaaaaaaaaaaaaaaaaaaaa/decline reason: \"reason\"",
+        "- POST /v1/savings-findings/sav_aaaaaaaaaaaaaaaaaaaaaa/accept"
+      ]
+    }
+  },
+  "set_team_default_dashboard": {
+    "call": [
+      "GET /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa",
+      "PATCH /v1/teams/team_aaaaaaaaaaaaaaaaaaaaaa/workspaces/wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "PATCH /v1/teams/team_aaaaaaaaaaaaaaaaaaaaaa/workspaces/wsp_aaaaaaaaaaaaaaaaaaaaaa defaultDashboardId: \"dsh_aaaaaaaaaaaaaaaaaaaaaa\""
+    ],
+    "with": {
+      "clear": [
+        "PATCH /v1/teams/team_aaaaaaaaaaaaaaaaaaaaaa/workspaces/wsp_aaaaaaaaaaaaaaaaaaaaaa defaultDashboardId: null",
+        "- PATCH /v1/teams/team_aaaaaaaaaaaaaaaaaaaaaa/workspaces/wsp_aaaaaaaaaaaaaaaaaaaaaa defaultDashboardId: \"dsh_aaaaaaaaaaaaaaaaaaaaaa\""
+      ]
+    }
+  },
+  "suggest_group_by": {
+    "call": [
+      "GET /v1/costs/change",
+      "GET /v1/costs/change ? groupBy=serviceName",
+      "GET /v1/costs/change ? limit=3",
+      "GET /v1/costs/change ? month=2026-09",
+      "GET /v1/costs/change ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/costs/change",
+      "GET /v1/costs/change ? groupBy=resourceName",
+      "GET /v1/costs/change ? limit=3",
+      "GET /v1/costs/change ? month=2026-09",
+      "GET /v1/costs/change ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/costs/change",
+      "GET /v1/costs/change ? groupBy=subAccount",
+      "GET /v1/costs/change ? limit=3",
+      "GET /v1/costs/change ? month=2026-09",
+      "GET /v1/costs/change ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa",
+      "GET /v1/costs/change",
+      "GET /v1/costs/change ? groupBy=segment",
+      "GET /v1/costs/change ? limit=3",
+      "GET /v1/costs/change ? month=2026-09",
+      "GET /v1/costs/change ? workspaceId=wsp_aaaaaaaaaaaaaaaaaaaaaa"
+    ],
+    "with": {
+      "cost_basis": [
+        "GET /v1/costs/change ? costBasis=effective",
+        "GET /v1/costs/change ? costBasis=effective",
+        "GET /v1/costs/change ? costBasis=effective",
+        "GET /v1/costs/change ? costBasis=effective"
+      ]
+    }
+  },
+  "trace_cost_line": {
+    "call": [
+      "POST /v1/allocation/trace",
+      "POST /v1/allocation/trace costLine: {\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}",
+      "POST /v1/allocation/trace workspaceId: \"wsp_aaaaaaaaaaaaaaaaaaaaaa\""
+    ],
+    "with": {
+      "billing_account_id": [
+        "POST /v1/allocation/trace costLine: {\"billingAccountId\":\"billing_account_id\",\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}",
+        "- POST /v1/allocation/trace costLine: {\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}"
+      ],
+      "candidate_rule_filter": [
+        "POST /v1/allocation/trace candidateRule: {\"filter\":\"costs.provider = 'aws'\",\"priority\":3,\"segmentId\":\"seg_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "candidate_rule_priority": [
+        "POST /v1/allocation/trace candidateRule: {\"filter\":\"costs.provider = 'aws'\",\"priority\":3,\"segmentId\":\"seg_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "candidate_rule_segment_id": [
+        "POST /v1/allocation/trace candidateRule: {\"filter\":\"costs.provider = 'aws'\",\"priority\":3,\"segmentId\":\"seg_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "charge_category": [
+        "POST /v1/allocation/trace costLine: {\"chargeCategory\":\"charge_category\",\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}",
+        "- POST /v1/allocation/trace costLine: {\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}"
+      ],
+      "charge_date": [
+        "POST /v1/allocation/trace costLine: {\"chargeDate\":\"2026-10-01\",\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}",
+        "- POST /v1/allocation/trace costLine: {\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}"
+      ],
+      "cluster": [
+        "POST /v1/allocation/trace costLine: {\"cluster\":\"cluster\",\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}",
+        "- POST /v1/allocation/trace costLine: {\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}"
+      ],
+      "draft_virtual_tag_id": [
+        "POST /v1/allocation/trace draftVirtualTagId: \"vtag_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "namespace": [
+        "POST /v1/allocation/trace costLine: {\"namespace\":\"namespace\",\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}",
+        "- POST /v1/allocation/trace costLine: {\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}"
+      ],
+      "provider": [
+        "POST /v1/allocation/trace costLine: {\"provider\":\"aws\",\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}",
+        "- POST /v1/allocation/trace costLine: {\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}"
+      ],
+      "region": [
+        "POST /v1/allocation/trace costLine: {\"region\":\"region\",\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}",
+        "- POST /v1/allocation/trace costLine: {\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}"
+      ],
+      "resource_group": [
+        "POST /v1/allocation/trace costLine: {\"resourceGroup\":\"resource_group\",\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}",
+        "- POST /v1/allocation/trace costLine: {\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}"
+      ],
+      "service_category": [
+        "POST /v1/allocation/trace costLine: {\"serviceCategory\":\"service_category\",\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}",
+        "- POST /v1/allocation/trace costLine: {\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}"
+      ],
+      "sub_account_id": [
+        "POST /v1/allocation/trace costLine: {\"serviceName\":\"Amazon Elastic Compute Cloud\",\"subAccountId\":\"sub_account_id\",\"tags\":{}}",
+        "- POST /v1/allocation/trace costLine: {\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}"
+      ],
+      "tags": [
+        "POST /v1/allocation/trace costLine: {\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{\"env\":\"prod\"}}",
+        "- POST /v1/allocation/trace costLine: {\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}"
+      ],
+      "usage_unit": [
+        "POST /v1/allocation/trace costLine: {\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{},\"usageUnit\":\"usage_unit\"}",
+        "- POST /v1/allocation/trace costLine: {\"serviceName\":\"Amazon Elastic Compute Cloud\",\"tags\":{}}"
+      ]
+    }
+  },
+  "update_allocation_rule": {
+    "call": [
+      "PATCH /v1/allocation-rules/alr_aaaaaaaaaaaaaaaaaaaaaa",
+      "PATCH /v1/allocation-rules/alr_aaaaaaaaaaaaaaaaaaaaaa name: \"Renamed\""
+    ],
+    "with": {
+      "filter": [
+        "PATCH /v1/allocation-rules/alr_aaaaaaaaaaaaaaaaaaaaaa filter: \"costs.provider = 'aws'\""
+      ],
+      "is_enabled": [
+        "PATCH /v1/allocation-rules/alr_aaaaaaaaaaaaaaaaaaaaaa isEnabled: true"
+      ],
+      "priority": [
+        "PATCH /v1/allocation-rules/alr_aaaaaaaaaaaaaaaaaaaaaa priority: 3"
+      ],
+      "segment_id": [
+        "PATCH /v1/allocation-rules/alr_aaaaaaaaaaaaaaaaaaaaaa segmentId: \"seg_aaaaaaaaaaaaaaaaaaaaaa\""
+      ]
+    }
+  },
+  "update_anomaly": {
+    "call": [
+      "PATCH /v1/anomalies/ano_aaaaaaaaaaaaaaaaaaaaaa",
+      "PATCH /v1/anomalies/ano_aaaaaaaaaaaaaaaaaaaaaa ignoreReason: \"A planned load test\"",
+      "PATCH /v1/anomalies/ano_aaaaaaaaaaaaaaaaaaaaaa status: \"ignored\""
+    ]
+  },
+  "update_budget": {
+    "call": [
+      "PATCH /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa",
+      "PATCH /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa name: \"Renamed\""
+    ],
+    "with": {
+      "add_alert_thresholds": [
+        "GET /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa",
+        "PATCH /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa alerts: [{\"basis\":\"actual\",\"thresholdPercent\":1},{\"basis\":\"actual\",\"thresholdPercent\":90}]"
+      ],
+      "amount": [
+        "PATCH /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa amount: \"5000\""
+      ],
+      "change_alert_thresholds": [
+        "GET /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa",
+        "PATCH /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa alerts: [{\"basis\":\"actual\",\"channelIds\":[\"app_aaaaaaaaaaaaaaaaaaaaaa\"],\"thresholdPercent\":90}]"
+      ],
+      "clear": [
+        "PATCH /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa notifyUserId: null"
+      ],
+      "cost_basis": [
+        "PATCH /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa costBasis: \"contracted\""
+      ],
+      "cost_report_id": [
+        "PATCH /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa costReportId: \"crp_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "message_note": [
+        "PATCH /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa messageNote: \"message_note\""
+      ],
+      "notify_user_id": [
+        "PATCH /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa notifyUserId: \"usr_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "segment_id": [
+        "PATCH /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa segmentId: \"seg_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "send_weekly_summary": [
+        "PATCH /v1/budgets/bud_aaaaaaaaaaaaaaaaaaaaaa sendWeeklySummary: true"
+      ]
+    }
+  },
+  "update_business_metric": {
+    "call": [
+      "PATCH /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa",
+      "PATCH /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa name: \"Renamed\""
+    ],
+    "with": {
+      "gap_fill": [
+        "PATCH /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa gapFill: \"carryForward\""
+      ],
+      "roll_up": [
+        "PATCH /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa rollUp: \"last\""
+      ],
+      "unit": [
+        "PATCH /v1/business-metrics/bmt_aaaaaaaaaaaaaaaaaaaaaa unit: \"unit\""
+      ]
+    }
+  },
+  "update_cost_alert": {
+    "call": [
+      "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa",
+      "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa name: \"Renamed\""
+    ],
+    "with": {
+      "add_channel_ids": [
+        "GET /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa",
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa channelIds: [\"app_aaaaaaaaaaaaaaaaaaaaaa\"]"
+      ],
+      "blocks": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa blocks: [{\"groupBy\":[{\"dimension\":\"serviceName\"}],\"limit\":5,\"type\":\"changes\"}]"
+      ],
+      "clear": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa condition: {\"daysOfWeek\":null}"
+      ],
+      "comparison_filter": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa condition: {\"comparisonFilter\":\"costs.provider = 'aws'\",\"comparisonMode\":\"filter\",\"shiftDays\":null}"
+      ],
+      "comparison_mode": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa condition: {\"comparisonMode\":\"filter\",\"shiftDays\":null}"
+      ],
+      "connection_ids": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa connectionIds: [\"prv_aaaaaaaaaaaaaaaaaaaaaa\"]"
+      ],
+      "consecutive_days": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa consecutiveDays: 2"
+      ],
+      "cost_basis": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa costBasis: \"contracted\""
+      ],
+      "days_of_week": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa condition: {\"daysOfWeek\":[\"saturday\"]}"
+      ],
+      "direction": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa condition: {\"direction\":\"decreases\"}"
+      ],
+      "evaluation_interval_minutes": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa evaluationIntervalMinutes: 60"
+      ],
+      "filter": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa filter: \"costs.provider = 'aws'\""
+      ],
+      "group_by": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa groupBy: [{\"dimension\":\"serviceName\"}]"
+      ],
+      "include_unsettled_days": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa includeUnsettledDays: true"
+      ],
+      "is_archived": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa isArchived: true"
+      ],
+      "is_enabled": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa isEnabled: true"
+      ],
+      "measure": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa condition: {\"measure\":\"usage\"}"
+      ],
+      "min_amount": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa minAmount: \"10\""
+      ],
+      "min_spend": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa minSpend: \"20\""
+      ],
+      "new_value_days": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa newValueDays: 30"
+      ],
+      "notify_on_recovery": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa notifyOnRecovery: true"
+      ],
+      "period_to_date": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa condition: {\"periodToDate\":\"quarter\",\"rollingDays\":null}"
+      ],
+      "resumes_at": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa isEnabled: false",
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa resumesAt: \"2026-10-03T08:00:00Z\""
+      ],
+      "rolling_days": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa condition: {\"periodToDate\":null,\"rollingDays\":7}"
+      ],
+      "saved_filter_id": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa savedFilterId: \"flt_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "severity": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa severity: \"critical\""
+      ],
+      "shift_days": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa condition: {\"comparisonFilter\":null,\"comparisonMode\":\"shiftDays\",\"shiftDays\":7}"
+      ],
+      "threshold_amount": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa threshold: {\"amount\":\"250\"}"
+      ],
+      "threshold_percent": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa threshold: {\"percent\":3}"
+      ],
+      "threshold_percentage_points": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa threshold: {\"percentagePoints\":3}"
+      ],
+      "type": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa type: \"anomaly\""
+      ],
+      "unit_cost_business_metric_id": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa unitCost: {\"businessMetricId\":\"bmt_aaaaaaaaaaaaaaaaaaaaaa\"}"
+      ],
+      "unit_cost_label_filter": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa unitCost: {\"businessMetricId\":\"bmt_aaaaaaaaaaaaaaaaaaaaaa\",\"labelFilter\":[{\"key\":\"region\",\"values\":[\"eu\"]}]}"
+      ],
+      "unit_cost_scale": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa unitCost: {\"businessMetricId\":\"bmt_aaaaaaaaaaaaaaaaaaaaaa\",\"scale\":1000}"
+      ],
+      "usage_unit": [
+        "PATCH /v1/cost-alerts/alrt_aaaaaaaaaaaaaaaaaaaaaa condition: {\"usageUnit\":\"usage_unit\"}"
+      ]
+    }
+  },
+  "update_cost_report": {
+    "call": [
+      "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa",
+      "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa name: \"Renamed\""
+    ],
+    "with": {
+      "chart_type": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa chartType: \"waterfall\""
+      ],
+      "clear": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa groupBy: []"
+      ],
+      "comparison_mode": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa settings: {\"comparison\":{\"mode\":\"samePeriodLastYear\"}}"
+      ],
+      "cost_basis": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa settings: {\"costBasis\":\"contracted\"}"
+      ],
+      "count_of": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa settings: {\"countOf\":{\"dimension\":\"subAccount\"}}"
+      ],
+      "date_range": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa dateRange: \"throughYearEnd\""
+      ],
+      "end_date": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa endDate: \"2026-10-31\""
+      ],
+      "filter": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa filter: \"costs.provider = 'aws'\""
+      ],
+      "folder_id": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa folderId: \"fld_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "granularity": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa granularity: \"hour\""
+      ],
+      "group_by": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa groupBy: [{\"dimension\":\"serviceName\"},{\"dimension\":\"tag\",\"key\":\"team\"}]"
+      ],
+      "include_credits": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa settings: {\"includeCredits\":true}"
+      ],
+      "include_refunds": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa settings: {\"includeRefunds\":true}"
+      ],
+      "include_tax": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa settings: {\"includeTax\":true}"
+      ],
+      "measure": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa settings: {\"measure\":\"normalizedUsage\"}"
+      ],
+      "saved_filter_id": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa savedFilterId: \"flt_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "shared_cost_display": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa settings: {\"sharedCostDisplay\":\"shownOnItsOwn\"}"
+      ],
+      "show_estimates": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa settings: {\"showEstimates\":true}"
+      ],
+      "show_forecast": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa settings: {\"showForecast\":true}"
+      ],
+      "start_date": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa startDate: \"2026-10-31\""
+      ],
+      "unit_cost_business_metric_id": [
+        "PATCH /v1/cost-reports/crp_aaaaaaaaaaaaaaaaaaaaaa settings: {\"unitCost\":{\"businessMetricId\":\"bmt_aaaaaaaaaaaaaaaaaaaaaa\"}}"
+      ]
+    }
+  },
+  "update_dashboard": {
+    "call": [
+      "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa",
+      "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa name: \"Renamed\""
+    ],
+    "with": {
+      "clear": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa groupBy: []"
+      ],
+      "comparison_mode": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa comparisonMode: \"samePeriodLastYear\""
+      ],
+      "cost_basis": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa costBasis: \"contracted\""
+      ],
+      "date_range": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa dateRange: \"throughYearEnd\""
+      ],
+      "description": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa description: \"description\""
+      ],
+      "end_date": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa endDate: \"2026-10-31\""
+      ],
+      "filter": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa filter: \"costs.provider = 'aws'\""
+      ],
+      "granularity": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa granularity: \"hour\""
+      ],
+      "group_by": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa groupBy: [{\"dimension\":\"serviceName\"},{\"dimension\":\"tag\",\"key\":\"team\"}]"
+      ],
+      "owner_user_id": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa ownerUserId: \"usr_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "saved_filter_id": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa savedFilterId: \"flt_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "start_date": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa startDate: \"2026-10-31\""
+      ],
+      "tags": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa tags: [\"tags\"]"
+      ]
+    }
+  },
+  "update_dashboard_widget": {
+    "call": [
+      "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa",
+      "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa title: \"Renamed\""
+    ],
+    "with": {
+      "changes_direction": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"changes\":{\"direction\":\"decreases\"}}}"
+      ],
+      "changes_group_by": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"changes\":{\"groupBy\":[{\"dimension\":\"serviceName\"}]}}}"
+      ],
+      "changes_layout": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"changes\":{\"layout\":\"table\"}}}"
+      ],
+      "changes_limit": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"changes\":{\"limit\":5}}}"
+      ],
+      "changes_min_amount": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"changes\":{\"minAmount\":\"10\"}}}"
+      ],
+      "changes_min_percent": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"changes\":{\"minPercent\":5}}}"
+      ],
+      "chart_limit": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"chart\":{\"limit\":3}}}"
+      ],
+      "chart_show_legend": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"chart\":{\"showLegend\":true}}}"
+      ],
+      "display": [
+        "GET /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa",
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"display\":\"changes\"}"
+      ],
+      "kpi_calculation_id": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"kpi\":{\"calculationId\":\"clc_aaaaaaaaaaaaaaaaaaaaaa\"}}}"
+      ],
+      "kpi_figure": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"kpi\":{\"figure\":\"forecast\"}}}"
+      ],
+      "palette": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"palette\":\"monochrome\"}}"
+      ],
+      "position_height": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa position: {\"height\":3,\"width\":6,\"x\":1,\"y\":1}"
+      ],
+      "position_width": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa position: {\"height\":4,\"width\":3,\"x\":1,\"y\":1}"
+      ],
+      "position_x": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa position: {\"height\":4,\"width\":6,\"x\":3,\"y\":1}"
+      ],
+      "position_y": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa position: {\"height\":4,\"width\":6,\"x\":1,\"y\":3}"
+      ],
+      "range_comparison_mode": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"range\":{\"comparisonMode\":\"samePeriodLastYear\"}}}"
+      ],
+      "range_date_range": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"range\":{\"dateRange\":\"throughYearEnd\"}}}"
+      ],
+      "range_end_date": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"range\":{\"endDate\":\"2026-10-31\"}}}"
+      ],
+      "range_granularity": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"range\":{\"granularity\":\"hour\"}}}"
+      ],
+      "range_start_date": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"range\":{\"startDate\":\"2026-10-31\"}}}"
+      ],
+      "table_decimals": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"table\":{\"decimals\":3}}}"
+      ],
+      "table_hide_empty_rows": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"table\":{\"hideEmptyRows\":true}}}"
+      ],
+      "table_limit": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"table\":{\"limit\":3}}}"
+      ],
+      "table_show_change": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"table\":{\"showChange\":true}}}"
+      ],
+      "table_show_change_percent": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"table\":{\"showChangePercent\":true}}}"
+      ],
+      "table_show_previous_cost": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"table\":{\"showPreviousCost\":true}}}"
+      ],
+      "table_sort": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"table\":{\"sort\":\"name\"}}}"
+      ],
+      "table_sort_direction": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"table\":{\"sortDirection\":\"descending\"}}}"
+      ],
+      "table_view": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"table\":{\"view\":\"period\"}}}"
+      ],
+      "text_content": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa text: {\"content\":\"text_content\"}"
+      ],
+      "use_dashboard_grouping": [
+        "PATCH /v1/dashboards/dsh_aaaaaaaaaaaaaaaaaaaaaa/widgets/wdg_aaaaaaaaaaaaaaaaaaaaaa costReport: {\"options\":{\"useDashboardGrouping\":true}}"
+      ]
+    }
+  },
+  "update_folder": {
+    "call": [
+      "PATCH /v1/folders/fld_aaaaaaaaaaaaaaaaaaaaaa",
+      "PATCH /v1/folders/fld_aaaaaaaaaaaaaaaaaaaaaa name: \"Renamed\""
+    ],
+    "with": {
+      "clear": [
+        "PATCH /v1/folders/fld_aaaaaaaaaaaaaaaaaaaaaa savedFilterId: null"
+      ],
+      "parent_folder_id": [
+        "PATCH /v1/folders/fld_aaaaaaaaaaaaaaaaaaaaaa parentFolderId: \"fld_aaaaaaaaaaaaaaaaaaaaaa\""
+      ],
+      "saved_filter_id": [
+        "PATCH /v1/folders/fld_aaaaaaaaaaaaaaaaaaaaaa savedFilterId: \"flt_aaaaaaaaaaaaaaaaaaaaaa\""
+      ]
+    }
+  },
+  "update_note": {
+    "call": [
+      "PATCH /v1/notes/ann_aaaaaaaaaaaaaaaaaaaaaa",
+      "PATCH /v1/notes/ann_aaaaaaaaaaaaaaaaaaaaaa text: \"Rollback\""
+    ],
+    "with": {
+      "category": [
+        "PATCH /v1/notes/ann_aaaaaaaaaaaaaaaaaaaaaa category: \"provider\""
+      ],
+      "clear": [
+        "PATCH /v1/notes/ann_aaaaaaaaaaaaaaaaaaaaaa endDate: null"
+      ],
+      "cost_report_ids": [
+        "PATCH /v1/notes/ann_aaaaaaaaaaaaaaaaaaaaaa costReportIds: [\"crp_aaaaaaaaaaaaaaaaaaaaaa\"]"
+      ],
+      "end_date": [
+        "PATCH /v1/notes/ann_aaaaaaaaaaaaaaaaaaaaaa endDate: \"2026-10-31\""
+      ],
+      "is_resolved": [
+        "PATCH /v1/notes/ann_aaaaaaaaaaaaaaaaaaaaaa isResolved: true"
+      ],
+      "start_date": [
+        "PATCH /v1/notes/ann_aaaaaaaaaaaaaaaaaaaaaa startDate: \"2026-10-31\""
+      ]
+    }
+  },
+  "update_report_schedule": {
+    "call": [
+      "PATCH /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa",
+      "PATCH /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa name: \"Renamed\""
+    ],
+    "with": {
+      "add_channel_ids": [
+        "GET /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa",
+        "PATCH /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa channelIds: [\"app_aaaaaaaaaaaaaaaaaaaaaa\"]"
+      ],
+      "blocks": [
+        "PATCH /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa blocks: [{\"groupBy\":[{\"dimension\":\"serviceName\"}],\"limit\":5,\"type\":\"changes\"}]"
+      ],
+      "clear": [
+        "PATCH /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa blocks: []"
+      ],
+      "day_of_month": [
+        "PATCH /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa dayOfMonth: 15"
+      ],
+      "day_of_week": [
+        "PATCH /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa dayOfWeek: \"saturday\""
+      ],
+      "delivery_hour": [
+        "PATCH /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa deliveryHour: 9"
+      ],
+      "frequency": [
+        "PATCH /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa frequency: \"onDemand\""
+      ],
+      "is_enabled": [
+        "PATCH /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa isEnabled: true"
+      ],
+      "time_zone": [
+        "PATCH /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa timeZone: \"Europe/Berlin\""
+      ],
+      "week_of_month": [
+        "PATCH /v1/report-schedules/crs_aaaaaaaaaaaaaaaaaaaaaa weekOfMonth: \"last\""
+      ]
+    }
+  },
+  "update_saved_filter": {
+    "call": [
+      "PATCH /v1/saved-filters/flt_aaaaaaaaaaaaaaaaaaaaaa",
+      "PATCH /v1/saved-filters/flt_aaaaaaaaaaaaaaaaaaaaaa name: \"Renamed\""
+    ],
+    "with": {
+      "filter": [
+        "PATCH /v1/saved-filters/flt_aaaaaaaaaaaaaaaaaaaaaa filter: \"costs.provider = 'aws'\""
+      ]
+    }
+  },
+  "update_savings_finding": {
+    "call": [
+      "PATCH /v1/savings-findings/sav_aaaaaaaaaaaaaaaaaaaaaa",
+      "PATCH /v1/savings-findings/sav_aaaaaaaaaaaaaaaaaaaaaa ownerName: \"platform\""
+    ],
+    "with": {
+      "clear": [
+        "PATCH /v1/savings-findings/sav_aaaaaaaaaaaaaaaaaaaaaa ownerName: null",
+        "- PATCH /v1/savings-findings/sav_aaaaaaaaaaaaaaaaaaaaaa ownerName: \"platform\""
+      ]
+    }
+  },
+  "update_segment": {
+    "call": [
+      "PATCH /v1/segments/seg_aaaaaaaaaaaaaaaaaaaaaa",
+      "PATCH /v1/segments/seg_aaaaaaaaaaaaaaaaaaaaaa product: \"checkout\""
+    ],
+    "with": {
+      "cost_center": [
+        "PATCH /v1/segments/seg_aaaaaaaaaaaaaaaaaaaaaa costCenter: \"cost_center\""
+      ],
+      "name": [
+        "PATCH /v1/segments/seg_aaaaaaaaaaaaaaaaaaaaaa name: \"name\""
+      ],
+      "split_method": [
+        "PATCH /v1/segments/seg_aaaaaaaaaaaaaaaaaaaaaa split: {\"method\":\"percent\"}"
+      ],
+      "split_targets": [
+        "PATCH /v1/segments/seg_aaaaaaaaaaaaaaaaaaaaaa split: {\"targets\":[{\"segmentId\":\"seg_aaaaaaaaaaaaaaaaaaaaaa\"}]}"
+      ],
+      "team_id": [
+        "PATCH /v1/segments/seg_aaaaaaaaaaaaaaaaaaaaaa teamId: \"team_aaaaaaaaaaaaaaaaaaaaaa\""
+      ]
+    }
+  },
+  "update_virtual_tag": {
+    "call": [
+      "PATCH /v1/virtual-tags/vtag_aaaaaaaaaaaaaaaaaaaaaa",
+      "PATCH /v1/virtual-tags/vtag_aaaaaaaaaaaaaaaaaaaaaa key: \"squad\""
+    ],
+    "with": {
+      "add_rules": [
+        "GET /v1/virtual-tags/vtag_aaaaaaaaaaaaaaaaaaaaaa",
+        "PATCH /v1/virtual-tags/vtag_aaaaaaaaaaaaaaaaaaaaaa rules: [{\"filter\":\"text\",\"value\":\"text\"},{\"filter\":\"costs.provider = 'aws'\",\"value\":\"platform\"}]"
+      ],
+      "default_value": [
+        "PATCH /v1/virtual-tags/vtag_aaaaaaaaaaaaaaaaaaaaaa defaultValue: \"default_value\""
+      ],
+      "description": [
+        "PATCH /v1/virtual-tags/vtag_aaaaaaaaaaaaaaaaaaaaaa description: \"description\""
+      ],
+      "provider_tag_keys": [
+        "PATCH /v1/virtual-tags/vtag_aaaaaaaaaaaaaaaaaaaaaa providerTagKeys: [\"provider_tag_keys\"]"
+      ]
+    }
+  }
+}

@@ -1,0 +1,633 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.16.7",
+  "resource_changes": [
+    {
+      "address": "aws_autoscaling_group.web",
+      "mode": "managed",
+      "type": "aws_autoscaling_group",
+      "name": "web",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "availability_zones": [
+            "eu-central-1a"
+          ],
+          "capacity_rebalance": null,
+          "context": null,
+          "default_instance_warmup": null,
+          "desired_capacity_type": null,
+          "enabled_metrics": null,
+          "force_delete": false,
+          "force_delete_warm_pool": false,
+          "health_check_grace_period": 300,
+          "ignore_failed_scaling_activities": false,
+          "initial_lifecycle_hook": [],
+          "instance_maintenance_policy": [],
+          "instance_refresh": [],
+          "launch_configuration": "web",
+          "max_instance_lifetime": null,
+          "max_size": 2,
+          "metrics_granularity": "1Minute",
+          "min_elb_capacity": null,
+          "min_size": 1,
+          "name": "web",
+          "placement_group": null,
+          "protect_from_scale_in": false,
+          "region": "eu-central-1",
+          "suspended_processes": null,
+          "tag": [
+            {
+              "key": "environment",
+              "propagate_at_launch": true,
+              "value": "prod"
+            }
+          ],
+          "termination_policies": null,
+          "timeouts": null,
+          "wait_for_capacity_timeout": "10m",
+          "wait_for_elb_capacity": null,
+          "warm_pool": []
+        },
+        "after_unknown": {
+          "arn": true,
+          "availability_zone_distribution": true,
+          "availability_zones": [
+            false
+          ],
+          "capacity_reservation_specification": true,
+          "default_cooldown": true,
+          "desired_capacity": true,
+          "health_check_type": true,
+          "id": true,
+          "initial_lifecycle_hook": [],
+          "instance_lifecycle_policy": true,
+          "instance_maintenance_policy": [],
+          "instance_refresh": [],
+          "launch_template": true,
+          "load_balancers": true,
+          "mixed_instances_policy": true,
+          "name_prefix": true,
+          "predicted_capacity": true,
+          "service_linked_role_arn": true,
+          "tag": [
+            {}
+          ],
+          "target_group_arns": true,
+          "traffic_source": true,
+          "vpc_zone_identifier": true,
+          "warm_pool": [],
+          "warm_pool_size": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "availability_zone_distribution": [],
+          "availability_zones": [
+            false
+          ],
+          "capacity_reservation_specification": [],
+          "initial_lifecycle_hook": [],
+          "instance_lifecycle_policy": [],
+          "instance_maintenance_policy": [],
+          "instance_refresh": [],
+          "launch_template": [],
+          "load_balancers": [],
+          "mixed_instances_policy": [],
+          "tag": [
+            {}
+          ],
+          "target_group_arns": [],
+          "traffic_source": [],
+          "vpc_zone_identifier": [],
+          "warm_pool": []
+        },
+        "after_identity": {
+          "account_id": null,
+          "name": null,
+          "region": null
+        }
+      }
+    },
+    {
+      "address": "aws_ebs_volume.defaults",
+      "mode": "managed",
+      "type": "aws_ebs_volume",
+      "name": "defaults",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "availability_zone": "eu-central-1a",
+          "final_snapshot": false,
+          "multi_attach_enabled": null,
+          "outpost_arn": null,
+          "region": "eu-central-1",
+          "size": 100,
+          "tags": null,
+          "tags_all": {
+            "team": "web"
+          },
+          "timeouts": null,
+          "volume_initialization_rate": null
+        },
+        "after_unknown": {
+          "arn": true,
+          "create_time": true,
+          "encrypted": true,
+          "id": true,
+          "iops": true,
+          "kms_key_id": true,
+          "snapshot_id": true,
+          "tags_all": {},
+          "throughput": true,
+          "type": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags_all": {}
+        },
+        "after_identity": {
+          "account_id": null,
+          "id": null,
+          "region": null
+        }
+      }
+    },
+    {
+      "address": "aws_ebs_volume.each[\"a\"]",
+      "mode": "managed",
+      "type": "aws_ebs_volume",
+      "name": "each",
+      "index": "a",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "availability_zone": "eu-central-1a",
+          "final_snapshot": false,
+          "multi_attach_enabled": null,
+          "outpost_arn": null,
+          "region": "eu-central-1",
+          "size": 100,
+          "tags": {
+            "environment": "a"
+          },
+          "tags_all": {
+            "environment": "a",
+            "team": "web"
+          },
+          "timeouts": null,
+          "volume_initialization_rate": null
+        },
+        "after_unknown": {
+          "arn": true,
+          "create_time": true,
+          "encrypted": true,
+          "id": true,
+          "iops": true,
+          "kms_key_id": true,
+          "snapshot_id": true,
+          "tags": {},
+          "tags_all": {},
+          "throughput": true,
+          "type": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_identity": {
+          "account_id": null,
+          "id": null,
+          "region": null
+        }
+      }
+    },
+    {
+      "address": "aws_ebs_volume.each[\"b\"]",
+      "mode": "managed",
+      "type": "aws_ebs_volume",
+      "name": "each",
+      "index": "b",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "availability_zone": "eu-central-1a",
+          "final_snapshot": false,
+          "multi_attach_enabled": null,
+          "outpost_arn": null,
+          "region": "eu-central-1",
+          "size": 100,
+          "tags": {
+            "environment": "b"
+          },
+          "tags_all": {
+            "environment": "b",
+            "team": "web"
+          },
+          "timeouts": null,
+          "volume_initialization_rate": null
+        },
+        "after_unknown": {
+          "arn": true,
+          "create_time": true,
+          "encrypted": true,
+          "id": true,
+          "iops": true,
+          "kms_key_id": true,
+          "snapshot_id": true,
+          "tags": {},
+          "tags_all": {},
+          "throughput": true,
+          "type": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_identity": {
+          "account_id": null,
+          "id": null,
+          "region": null
+        }
+      }
+    },
+    {
+      "address": "aws_ebs_volume.late",
+      "mode": "managed",
+      "type": "aws_ebs_volume",
+      "name": "late",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "availability_zone": "eu-central-1a",
+          "final_snapshot": false,
+          "multi_attach_enabled": null,
+          "outpost_arn": null,
+          "region": "eu-central-1",
+          "size": 100,
+          "timeouts": null,
+          "volume_initialization_rate": null
+        },
+        "after_unknown": {
+          "arn": true,
+          "create_time": true,
+          "encrypted": true,
+          "id": true,
+          "iops": true,
+          "kms_key_id": true,
+          "snapshot_id": true,
+          "tags": true,
+          "tags_all": true,
+          "throughput": true,
+          "type": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        },
+        "after_identity": {
+          "account_id": null,
+          "id": null,
+          "region": null
+        }
+      }
+    },
+    {
+      "address": "terraform_data.late",
+      "mode": "managed",
+      "type": "terraform_data",
+      "name": "late",
+      "provider_name": "terraform.io/builtin/terraform",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "input": "x",
+          "store": null,
+          "triggers_replace": null
+        },
+        "after_unknown": {
+          "id": true,
+          "output": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "module.disks[\"eu-central-1a\"].aws_ebs_volume.this",
+      "module_address": "module.disks[\"eu-central-1a\"]",
+      "mode": "managed",
+      "type": "aws_ebs_volume",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "availability_zone": "eu-central-1a",
+          "final_snapshot": false,
+          "multi_attach_enabled": null,
+          "outpost_arn": null,
+          "region": "eu-central-1",
+          "size": 100,
+          "tags": null,
+          "tags_all": {
+            "team": "web"
+          },
+          "timeouts": null,
+          "volume_initialization_rate": null
+        },
+        "after_unknown": {
+          "arn": true,
+          "create_time": true,
+          "encrypted": true,
+          "id": true,
+          "iops": true,
+          "kms_key_id": true,
+          "snapshot_id": true,
+          "tags_all": {},
+          "throughput": true,
+          "type": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags_all": {}
+        },
+        "after_identity": {
+          "account_id": null,
+          "id": null,
+          "region": null
+        }
+      }
+    },
+    {
+      "address": "module.disks[\"eu-central-1b\"].aws_ebs_volume.this",
+      "module_address": "module.disks[\"eu-central-1b\"]",
+      "mode": "managed",
+      "type": "aws_ebs_volume",
+      "name": "this",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "availability_zone": "eu-central-1b",
+          "final_snapshot": false,
+          "multi_attach_enabled": null,
+          "outpost_arn": null,
+          "region": "eu-central-1",
+          "size": 100,
+          "tags": null,
+          "tags_all": {
+            "team": "web"
+          },
+          "timeouts": null,
+          "volume_initialization_rate": null
+        },
+        "after_unknown": {
+          "arn": true,
+          "create_time": true,
+          "encrypted": true,
+          "id": true,
+          "iops": true,
+          "kms_key_id": true,
+          "snapshot_id": true,
+          "tags_all": {},
+          "throughput": true,
+          "type": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags_all": {}
+        },
+        "after_identity": {
+          "account_id": null,
+          "id": null,
+          "region": null
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "expressions": {
+          "default_tags": [
+            {
+              "tags": {
+                "constant_value": {
+                  "team": "web"
+                }
+              }
+            }
+          ],
+          "region": {
+            "constant_value": "eu-central-1"
+          },
+          "skip_credentials_validation": {
+            "constant_value": true
+          },
+          "skip_metadata_api_check": {
+            "constant_value": true
+          },
+          "skip_requesting_account_id": {
+            "constant_value": true
+          }
+        }
+      },
+      "terraform": {
+        "name": "terraform",
+        "full_name": "terraform.io/builtin/terraform"
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_autoscaling_group.web",
+          "mode": "managed",
+          "type": "aws_autoscaling_group",
+          "name": "web",
+          "provider_config_key": "aws",
+          "expressions": {
+            "availability_zones": {
+              "constant_value": [
+                "eu-central-1a"
+              ]
+            },
+            "launch_configuration": {
+              "constant_value": "web"
+            },
+            "max_size": {
+              "constant_value": 2
+            },
+            "min_size": {
+              "constant_value": 1
+            },
+            "name": {
+              "constant_value": "web"
+            },
+            "tag": [
+              {
+                "key": {
+                  "constant_value": "environment"
+                },
+                "propagate_at_launch": {
+                  "constant_value": true
+                },
+                "value": {
+                  "constant_value": "prod"
+                }
+              }
+            ]
+          },
+          "schema_version": 1
+        },
+        {
+          "address": "aws_ebs_volume.defaults",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "defaults",
+          "provider_config_key": "aws",
+          "expressions": {
+            "availability_zone": {
+              "constant_value": "eu-central-1a"
+            },
+            "size": {
+              "constant_value": 100
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_ebs_volume.each",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "each",
+          "provider_config_key": "aws",
+          "expressions": {
+            "availability_zone": {
+              "constant_value": "eu-central-1a"
+            },
+            "size": {
+              "constant_value": 100
+            },
+            "tags": {
+              "references": [
+                "each.key"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_ebs_volume.late",
+          "mode": "managed",
+          "type": "aws_ebs_volume",
+          "name": "late",
+          "provider_config_key": "aws",
+          "expressions": {
+            "availability_zone": {
+              "constant_value": "eu-central-1a"
+            },
+            "size": {
+              "constant_value": 100
+            },
+            "tags": {
+              "references": [
+                "terraform_data.late.id",
+                "terraform_data.late"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "terraform_data.late",
+          "mode": "managed",
+          "type": "terraform_data",
+          "name": "late",
+          "provider_config_key": "terraform",
+          "expressions": {
+            "input": {
+              "constant_value": "x"
+            }
+          },
+          "schema_version": 0
+        }
+      ],
+      "module_calls": {
+        "disks": {
+          "source": "./disks",
+          "expressions": {
+            "zone": {
+              "references": [
+                "each.key"
+              ]
+            }
+          },
+          "module": {
+            "resources": [
+              {
+                "address": "aws_ebs_volume.this",
+                "mode": "managed",
+                "type": "aws_ebs_volume",
+                "name": "this",
+                "provider_config_key": "aws",
+                "expressions": {
+                  "availability_zone": {
+                    "references": [
+                      "var.zone"
+                    ]
+                  },
+                  "size": {
+                    "constant_value": 100
+                  }
+                },
+                "schema_version": 0
+              }
+            ],
+            "variables": {
+              "zone": {}
+            }
+          }
+        }
+      },
+      "variables": {
+        "owner": {
+          "default": "web"
+        }
+      }
+    }
+  }
+}

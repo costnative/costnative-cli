@@ -1,0 +1,25 @@
+{
+  "theme": "dark",
+  "mcpServers": {
+    "github": {
+      "command": "gh-mcp",
+      "env": {
+        "N": 1.50
+      }
+    },
+    "costnative": {
+      "command": "/opt/costnative/bin/costnative",
+      "args": [
+        "mcp",
+        "serve"
+      ],
+      "env": {
+        "COSTNATIVE_API_TOKEN": "${env:COSTNATIVE_API_TOKEN}"
+      }
+    }
+  },
+  "z": [
+    1,
+    2
+  ]
+}

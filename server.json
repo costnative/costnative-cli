@@ -1,0 +1,39 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.costnative/costnative-mcp",
+  "title": "Costnative",
+  "description": "Read and manage your Costnative cloud costs, reports, budgets, anomalies and savings.",
+  "websiteUrl": "https://docs.costnative.com/developers/mcp",
+  "icons": [
+    {
+      "src": "https://costnative.com/favicon/web-app-manifest-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    },
+    {
+      "src": "https://costnative.com/favicon/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/costnative/costnative-cli",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "COSTNATIVE_API_TOKEN",
+          "description": "A Costnative API token, best from the Read only preset.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

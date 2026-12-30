@@ -1,0 +1,7 @@
+[mcp_servers.other]
+command = "other"
+
+[mcp_servers.costnative]
+command = "/opt/costnative/bin/costnative"
+args = ["mcp", "serve"]
+env_vars = ["COSTNATIVE_API_TOKEN"]
